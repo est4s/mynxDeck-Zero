@@ -1,0 +1,6 @@
+# SolidCraft lock files (a design is open)
+.~*.lock
+
+# Python
+__pycache__/
+*.pyc

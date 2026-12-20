@@ -1,0 +1,13 @@
+[Unit]
+Description=Deck: the cyberdeck's screen and apps
+
+[Service]
+# 1 = picture turned by 180 degrees, 0 = not
+Environment=DECK_FLIP=1
+ExecStart=/usr/bin/python3 -u %h/deck/deck.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target
