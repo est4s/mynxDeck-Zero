@@ -13,9 +13,18 @@ Once, on the Pi, so the deck may manage Wi-Fi and power off without a password:
 
     sudo sh ~/deck/setup.sh
 
-Not in this folder: `~/deck/lib` (pip packages `segno` and `recurring-ical-events`) and the font
-`~/deck/CourierPrime-Bold.ttf`. On a new SD card, put them there again; `python3-dateutil`,
-`python3-pil`, `python3-smbus2`, `python3-spidev` and `python3-lgpio` come from the system.
+Not in this folder: `~/deck/lib`, the pip packages `segno`, `recurring-ical-events` and `pyte`
+(pure Python; `pip install --target lib ...` on any computer, then copy the folder over).
+`python3-dateutil`, `python3-pil`, `python3-smbus2`, `python3-spidev` and `python3-lgpio` come
+from the system. The fonts are in `fonts/`, each with its licence (SIL OFL 1.1).
+
+## Themes, settings and apps
+
+System > Settings switches the theme (Classic, or Pixel in mynx's style), turns the picture
+upside down, and turns apps on and off; an app that is off is left off the home screen.
+The choices are kept in `~/deck/data/settings.txt`, which can also be edited by hand.
+
+Shell and Timer are off at first. Your own apps go in `~/deck-apps/`: see [APPS.md](APPS.md).
 
 ## Online calendar
 
@@ -33,11 +42,14 @@ Anyone with that address can read the calendar, so treat it like a password.
 | Accents | Fn + a q o u s g i c e = ä å ö ü ş ğ ı ç é |
 | Notes list | type to search, Tab = QR code for your phone, Backspace deletes (to `~/notes/.trash`) |
 | Calendar | arrows day/week, `,` `.` month, t today, n new, Enter day, j journal, s sync |
+| Shell | Fn + a letter = Ctrl + it (Fn+C stops a command), Esc goes to the program, Fn+Esc leaves (the shell keeps running), Fn+Up/Down scroll back, `exit` ends it |
+| Timer | Up/Down minutes, Enter start/pause, Backspace reset |
 
 ## Files on the Pi
 
 `~/notes/*.txt` (journal days are `journal-DATE.txt`), and in `~/deck/data`: `events.txt`, `todo.txt`,
-`calendars.txt`, `battery.json`. Plain text; safe to edit while the app is closed.
+`calendars.txt`, `battery.json`, `settings.txt`, and `apps/` for app files' data. Plain text;
+safe to edit while the deck is stopped.
 
 ## Battery
 

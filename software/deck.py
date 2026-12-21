@@ -14,8 +14,13 @@ import threading
 import time
 from datetime import datetime
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.append(os.path.join(HERE, "lib"))
+
 import apps
+import registry
 import store
+import ui
 import wifi
 
 CLEAN_EVERY, CLEAN_IDLE = 120, 4.0  # full refresh after this many updates, in a pause
@@ -28,10 +33,47 @@ class Deck:
     def __init__(self, panel, inbox, stop):
         self.panel, self.inbox, self.stop = panel, inbox, stop
         self.calendar, self.battery = store.Calendar(), store.Battery()
+        self.settings = store.Settings()
+        ui.use(self.settings.get("theme", "classic"))
+        self.apply_flip()
+        self.apps = registry.load_all(registry.App(id, name, key, icon, True, opens, builtin=True)
+                                      for id, name, key, icon, opens in apps.BUILTIN)
         self.screens = [apps.Home(self)]
         self.clean = False  # a full refresh was asked for
         self.powering = False
+        self.poked = False  # a redraw is already asked for
         self.syncing, self.next_sync = False, time.monotonic() + 20
+
+    # apps and settings
+
+    def app_on(self, app):
+        return not app.error and self.settings.on("app." + app.id, app.default_on)
+
+    def shown_apps(self):
+        return [a for a in self.apps if a.id == "system" or self.app_on(a)]
+
+    def set_app(self, app, on):
+        self.settings.set("app." + app.id, on)
+
+    def launch(self, app):
+        self.open(app.open(self))
+
+    def set_theme(self, name):
+        ui.use(name)
+        self.settings.set("theme", ui.theme.name)
+        self.clean = True
+
+    def flipped(self):
+        return self.settings.on("flip", os.environ.get("DECK_FLIP") == "1")
+
+    def set_flip(self, on):
+        self.settings.set("flip", on)
+        self.apply_flip()
+        self.clean = True
+
+    def apply_flip(self):
+        if hasattr(self.panel, "angle"):
+            self.panel.angle = 270 if self.flipped() else 90
 
     # what apps use
 
@@ -52,6 +94,15 @@ class Deck:
     def status(self):
         return {"clock": f"{datetime.now():%H:%M}", "bars": wifi.bars(),
                 "battery": self.battery.percent()}
+
+    def redraw_soon(self):
+        """Draw again soon; any thread may call it (an app's output arriving, say)."""
+        if not self.poked:
+            self.poked = True
+            self.inbox.put(self._poked)
+
+    def _poked(self):
+        self.poked = False
 
     def background(self, job, done):
         """Run job() in a thread, then done(result, error) in the main loop."""
@@ -140,9 +191,13 @@ class Deck:
                 self, "Oops", "Something went wrong. Your text was saved.")]
 
     def run(self):
-        last_key, minute = time.monotonic(), None
+        last_key, minute, drawn = time.monotonic(), None, time.monotonic()
+        try:
+            self.panel.show(apps.Boot(self).draw(), full=True)
+        except Exception:
+            logging.exception("boot screen")
         self.panel.show(self.screens[-1].draw(), full=True)
-        logging.info("ready")
+        logging.info("ready: %s theme, apps %s", ui.theme.name, [a.id for a in self.shown_apps()])
         try:
             while not self.stop.is_set():
                 batch = []
@@ -169,8 +224,9 @@ class Deck:
                 if now > self.next_sync:
                     self.sync()
                 clock = datetime.now().strftime("%H:%M")
-                if batch or clock != minute or self.clean:
-                    minute = clock
+                every = self.screens[-1].every
+                if batch or clock != minute or self.clean or (every and now - drawn >= every):
+                    minute, drawn = clock, now
                     self.panel.show(self.screens[-1].draw(), full=self.clean)
                     self.clean = False
                 elif self.panel.recent:

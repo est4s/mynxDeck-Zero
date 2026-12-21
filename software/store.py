@@ -48,6 +48,46 @@ def long_date(day):
     return f"{day:%A} {day.day} {day:%B %Y}"
 
 
+# --- settings --------------------------------------------------------------
+
+class Settings:
+    """data/settings.txt: one "key = value" per line, editable by hand.
+
+    theme = classic | pixel
+    flip = on | off           (picture upside down)
+    app.NAME = on | off       (shown on the home screen)
+    """
+    PATH = os.path.join(DATA, "settings.txt")
+    HEADER = "# The deck's settings. Changed from System > Settings, or by hand.\n"
+
+    def __init__(self):
+        self.values = {}
+        for line in read(self.PATH).splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                key, value = line.split("=", 1)
+                self.values[key.strip()] = value.strip()
+
+    def get(self, key, default=None):
+        return self.values.get(key, default)
+
+    def on(self, key, default):
+        value = self.values.get(key)
+        return default if value not in ("on", "off") else value == "on"
+
+    def set(self, key, value):
+        if isinstance(value, bool):
+            value = "on" if value else "off"
+        self.values[key] = str(value)
+        write(self.PATH, self.HEADER + "".join(f"{k} = {v}\n" for k, v in sorted(self.values.items())))
+
+
+def app_data(name):
+    """A folder for an app's own files: ~/deck/data/apps/NAME."""
+    path = os.path.join(DATA, "apps", name)
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
 # --- notes -----------------------------------------------------------------
 
 def notes():
