@@ -1,3 +1,6 @@
 # The software runs on the Pi: keep Linux line endings, also when checked out on Windows
 software/** text eol=lf
 *.sh text eol=lf
+*.ttf binary
+*.otf binary
+*.png binary
