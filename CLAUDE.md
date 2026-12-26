@@ -38,7 +38,7 @@ Modelled in `archive/cyberdeck-layout-v2.sc`, which uses the prototype's keyboar
 - `software/`: the deck's software (see `software/README.md`)
 - `hardware/`: everything for the case and the components
   - `cyberdeck-case.sc`: case parts only, current design (53 travel, keyboard clamp, two separate rails)
-  - `cyberdeck-case-assembly.sc`: the same case with all the components, for collision checks (`travel` 0 to 53)
+  - `cyberdeck-case-assembly.sc`: the same case with all the components, for collision checks (`travel` 0 to 53). The slide is a working joint
   - `print/`: print files for the case, already in print orientation. The base, slide frame, shell and both rails are the new version 2, not printed yet. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
   - `parts/`: editable SolidCraft designs (`.sc`), one per component
   - `step/`: STEP files of the components for other CAD programs
@@ -256,6 +256,8 @@ Rules for every change to the 3D models. Follow them without asking, except wher
 ### Source of truth
 
 - `cyberdeck-case.sc` is the source of the printed parts. `cyberdeck-case-assembly.sc` holds its own copy of the same parts plus the components: **make every case change in both files**, then check that each part's volume is the same in both.
+- The slide works differently in the two files. The case file has a `Slide` move feature. The assembly has two components, `Base half` (grounded) and `Screen half` (with `Display` fixed to it), and a slider joint `Slide`, limits 0 to 53, whose value follows `travel`. New moving parts go into `Screen half`, fixed ones into `Base half`. The motion study `Open and close` plays the slide.
+- **Dragging the screen half or playing the study cuts the joint's link to `travel`.** If that gets saved, `--param travel=` no longer moves anything and the collision checks test one position only. Before checking, confirm that `Screen shell` moves in the report when `travel` changes; if not, restore the file from Git or set the joint's value to `travel` again.
 - `parts/*.sc` are the component models, `tests/*.sc` the test pieces.
 - STEP, STL and 3MF files made from these are exports. Never edit them by hand; change the source and export again.
 - Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own file: never change, regenerate or release it.
