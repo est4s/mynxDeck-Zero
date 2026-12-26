@@ -200,7 +200,7 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 Changed in both case files after the left rail test piece worked well. Where older sections disagree, this one is right.
 
 - **Left rail** is its own part, held by the two left M2 x 8 screws through the frame floor into the shell. Same shape as on the test piece.
-- **Stops on both sides** at 0 and 53, and a click near each end (`click` 0.5). The stop key and the `rail_tight` taper are gone.
+- **Stops on both sides** at 0 and 53, and a click near each end (`click` 0.5). The stop key and the `rail_tight` taper are gone. On the left, a ledge under the hook's path joins the two stop blocks (`Left stop ledge`, asked for by the user): 0.3 below the hook, outer edge blunted 0.6, underside 45°. The test piece doesn't have it.
 - **Assembly:** the right stop only goes into the base at the entry notch, 24 open. Join frame and shell with the two right screws, push the screen half in from the right, add the left rail, push it snug, tighten the two left screws.
 - **Screws:** six M2 x 8, all the same. Boss pilots in the shell 1.7 -> 1.8. The shell has no other change, so the printed one still fits.
 - **Base edges:** front upright corners R3, rear R1.5 (smaller, to keep rail contact when open), bottom 0.8 chamfer (test piece: 1; the walls around the back opening are too thin for that), top 0.4, port cutouts and front lip 0.5, back opening 0.3.

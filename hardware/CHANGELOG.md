@@ -8,7 +8,7 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 Major version: the new base, slide frame and left rail don't fit the old ones.
 
-- **Changed parts:** base (stops on both sides, click ridges, entry notch, softened edges), slide frame (left rail removed, right stop built in), left rail (new), screen shell (screw pilots 1.7 -> 1.8 only)
+- **Changed parts:** base (stops on both sides, ledge joining the left stops, click ridges, entry notch, softened edges), slide frame (left rail removed, right stop built in), left rail (new), screen shell (screw pilots 1.7 -> 1.8 only)
 - **Removed:** stop key
 - **Screws:** six M2 x 8 replace four M2 x 10, two M2 x 8 and one M2 x 6
 - **Reprint needed:** yes: base, slide frame and left rail. Screen shell optional, the old one still fits. Spacers and keyboard clamp: no
