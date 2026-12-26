@@ -205,6 +205,7 @@ Changed in both case files after the left rail test piece worked well. Where old
 - **Screws:** six M2 x 8, all the same. Boss pilots in the shell 1.7 -> 1.8. The shell has no other change, so the printed one still fits.
 - **Base edges:** front upright corners R3, rear R1.5 (smaller, to keep rail contact when open), bottom 0.8 chamfer (test piece: 1; the walls around the back opening are too thin for that), top 0.4, port cutouts and front lip 0.5, back opening 0.3.
 - **Button finger space** (outside only): 1 shorter at the front and 0.5 lower at the top, to keep the shelf under the right stop's channel 1.05 thick. The button tab is unchanged.
+- **Screen half corners below the frame floor:** R2 like the shell, easing into a 45° flat on the outer face, the same on both sides. The left rail needs the flat because its outer face prints on the bed; the right leg copies it to match (asked for by the user). Outer lower edges 0.55 chamfer.
 - **Slide frame:** no left leg, the rear stiffener starts at x -46.9 to clear the click ridge.
 - The user confirmed that the keyboard's Grove plug doesn't reach over the left wall, so the click finger is clear of it.
 - Checked in the model: collisions at 0, 12, 25, 37, 49 and 53, both stops, both clicks, and the sideways assembly path. Not checked: strength, slicing, and the swing at full width.
