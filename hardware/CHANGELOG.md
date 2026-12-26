@@ -4,12 +4,24 @@ Versions of the 3D models, tagged `cad-vMAJOR.MINOR.PATCH`. The rules are in `CL
 
 Print status: `untested`, `printed` or `fit confirmed`.
 
-## Unreleased
+## Unreleased (proposed: cad-v2.0.0)
 
-- **Changed parts:** none in the case. New test piece `tests/left-rail-test.sc`: separate left rail, stops on both sides, click. Revised before printing: overhangs sloped 45° so it needs no supports, entry notch added for the right stop
-- **Reprint needed:** no (test piece only)
+Major version: the new base, slide frame and left rail don't fit the old ones.
+
+- **Changed parts:** base (stops on both sides, click ridges, entry notch, softened edges), slide frame (left rail removed, right stop built in), left rail (new), screen shell (screw pilots 1.7 -> 1.8 only)
+- **Removed:** stop key
+- **Screws:** six M2 x 8 replace four M2 x 10, two M2 x 8 and one M2 x 6
+- **Reprint needed:** yes: base, slide frame and left rail. Screen shell optional, the old one still fits. Spacers and keyboard clamp: no
 - **Compatible software version:** TBD
-- **Print status:** test piece printed, the user confirmed it works well (2026-12-26)
+- **Test piece:** `tests/left-rail-test.sc`, printed, the user confirmed it works well (2026-12-26)
+
+| Part | Print file | Print status |
+|---|---|---|
+| Base | `print/1-base.3mf` | untested |
+| Slide frame | `print/2-slide-frame.3mf` | untested |
+| Left rail | `print/7-left-rail.3mf` | untested |
+| Screen shell | `print/3-screen-shell.3mf` | untested |
+| Spacers 1 to 4, keyboard clamp | `print/4-spacers.3mf`, `5-fourth-spacer.3mf`, `6-keyboard-clamp.3mf` | unchanged, fit confirmed |
 
 ## cad-v1.0.0 (baseline, not tagged yet)
 

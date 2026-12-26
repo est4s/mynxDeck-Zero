@@ -37,9 +37,9 @@ Modelled in `archive/cyberdeck-layout-v2.sc`, which uses the prototype's keyboar
 - `CLAUDE.md`: these notes
 - `software/`: the deck's software (see `software/README.md`)
 - `hardware/`: everything for the case and the components
-  - `cyberdeck-case.sc`: case parts only, current design (53 travel, keyboard clamp, tighter rail ends)
+  - `cyberdeck-case.sc`: case parts only, current design (53 travel, keyboard clamp, separate left rail)
   - `cyberdeck-case-assembly.sc`: the same case with all the components, for collision checks (`travel` 0 to 53)
-  - `print/`: print files for the case, already in print orientation, matching the printed and working case. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
+  - `print/`: print files for the case, already in print orientation. The base, slide frame, shell and left rail are the new version 2, not printed yet. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
   - `parts/`: editable SolidCraft designs (`.sc`), one per component
   - `step/`: STEP files of the components for other CAD programs
   - `tests/`: rail test prints
@@ -195,6 +195,20 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 - Too narrow to show the swing of the full-size case.
 - For the real case: the click finger passes 1.3 over the left wall's top, where the keyboard's Grove plug may stick out (measure first), and the frame's rear stiffener must be trimmed to clear the ridge.
 
+## Version 2: separate left rail (2026-12-26, not printed yet)
+
+Changed in both case files after the left rail test piece worked well. Where older sections disagree, this one is right.
+
+- **Left rail** is its own part, held by the two left M2 x 8 screws through the frame floor into the shell. Same shape as on the test piece.
+- **Stops on both sides** at 0 and 53, and a click near each end (`click` 0.5). The stop key and the `rail_tight` taper are gone.
+- **Assembly:** the right stop only goes into the base at the entry notch, 24 open. Join frame and shell with the two right screws, push the screen half in from the right, add the left rail, push it snug, tighten the two left screws.
+- **Screws:** six M2 x 8, all the same. Boss pilots in the shell 1.7 -> 1.8. The shell has no other change, so the printed one still fits.
+- **Base edges:** front upright corners R3, rear R1.5 (smaller, to keep rail contact when open), bottom 0.8 chamfer (test piece: 1; the walls around the back opening are too thin for that), top 0.4, port cutouts and front lip 0.5, back opening 0.3.
+- **Button finger space** (outside only): 1 shorter at the front and 0.5 lower at the top, to keep the shelf under the right stop's channel 1.05 thick. The button tab is unchanged.
+- **Slide frame:** no left leg, the rear stiffener starts at x -46.9 to clear the click ridge.
+- The user confirmed that the keyboard's Grove plug doesn't reach over the left wall, so the click finger is clear of it.
+- Checked in the model: collisions at 0, 12, 25, 37, 49 and 53, both stops, both clicks, and the sideways assembly path. Not checked: strength, slicing, and the swing at full width.
+
 ## Design constraints found so far
 
 - The screen (53.8) and keyboard (54) are almost the same depth, so fully exposing the keyboard needs about 54 of travel, with no overlap left for the rails. Partial exposure, longer rails or a deeper base are needed.
@@ -269,22 +283,25 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
    ```
 4. Check interference at travel 0, 12, 25, 37, 49 and 53 (about 20 s each; run them one at a time). `--param` does not change the file.
    ```bash
-   echo '[{"command":"inspect.interference","params":{"bodies":["Base","Slide frame","Screen shell","Spacer 1","Spacer 2","Spacer 3","Spacer 4","Keyboard clamp","Stop key"],"against":"*"}}]' > /tmp/interference.json
+   echo '[{"command":"inspect.interference","params":{"bodies":["Base","Slide frame","Screen shell","Spacer 1","Spacer 2","Spacer 3","Spacer 4","Keyboard clamp","Left rail"],"against":"*"}}]' > /tmp/interference.json
    solidcraft-cli run /tmp/interference.json --in cyberdeck-case-assembly.sc --param travel=0 --results --quiet --json-out /tmp/interference-0.json
    ```
    The check is complete only if `unchecked` is empty and `truncated` is false. Add new parts to the list. Known overlaps, in mm³ (anything else, or a larger one, is a problem):
    - Base and `Part 1` (keyboard plate) 1.01, and Keyboard clamp and `PCB` (CardKB) 0.85: intended press
    - Slide frame 8.86, and Base up to 0.39, with `pin_header_awl254-dg-g08d`: display header that is not fitted
-5. Export the affected print files again, in print orientation. The slide frame and screen shell are turned 180 degrees about Y; the other parts are exported as modelled. Nothing here saves the design. Keep only the entries for parts that changed:
+   - Base and Left rail 0.06 at travel 0 and 53: click finger resting against its ridge
+5. Export the affected print files again, in print orientation. The slide frame and screen shell are turned 180 degrees about Y, the left rail -90 (outer face down); the other parts are exported as modelled. Nothing here saves the design. Keep only the entries for parts that changed:
    ```bash
    solidcraft-cli run - --in cyberdeck-case.sc --quiet <<'JSON'
    [{"command":"file.export_3mf","params":{"path":"print/1-base.3mf","bodies":["Base"]}},
-    {"command":"file.export_3mf","params":{"path":"print/4-spacers-and-stop-key.3mf","bodies":["Spacer 1","Spacer 2","Spacer 3","Stop key"]}},
+    {"command":"file.export_3mf","params":{"path":"print/4-spacers.3mf","bodies":["Spacer 1","Spacer 2","Spacer 3"]}},
     {"command":"file.export_3mf","params":{"path":"print/5-fourth-spacer.3mf","bodies":["Spacer 4"]}},
     {"command":"file.export_3mf","params":{"path":"print/6-keyboard-clamp.3mf","bodies":["Keyboard clamp"]}},
     {"command":"solid.move","params":{"bodies":["Slide frame","Screen shell"],"axis":[0,1,0],"angle":180}},
     {"command":"file.export_3mf","params":{"path":"print/2-slide-frame.3mf","bodies":["Slide frame"]}},
-    {"command":"file.export_3mf","params":{"path":"print/3-screen-shell.3mf","bodies":["Screen shell"]}}]
+    {"command":"file.export_3mf","params":{"path":"print/3-screen-shell.3mf","bodies":["Screen shell"]}},
+    {"command":"solid.move","params":{"bodies":["Left rail"],"axis":[0,1,0],"angle":-90}},
+    {"command":"file.export_3mf","params":{"path":"print/7-left-rail.3mf","bodies":["Left rail"]}}]
    JSON
    ```
 6. Update `CHANGELOG.md`, and `bom.csv` if parts changed.
