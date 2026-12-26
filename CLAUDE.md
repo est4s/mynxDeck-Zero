@@ -183,6 +183,17 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 - V rails, 2 deep with 45 degree faces. Gap per face: 0.2 (one hole), 0.3 (two holes), 0.4 (three holes).
 - Planned position: in the space beside the base, under the overhanging screen half.
 
+### Separate left rail test (2026-12-26, not printed yet)
+
+`tests/left-rail-test.sc` (parameters `travel`, `rail_gap`, `click`) and `tests/left-rail-test-print.3mf`. A narrow slider, 40 wide instead of 97, with the real rail profile, depth and 53 travel. It tests the next rail design:
+
+- The left rail is a separate bar, squeezed between two M2 x 8 screw heads and the frame. Its 2.8 holes let it be pushed snug against the base before tightening. Small lips on the frame limit slipping to 0.3.
+- Solid stops on both sides, at 0 and 53. Left: a hook under the rail against blocks on the base's sloped side, so the wall beside the keyboard wires stays as it is. Right: like the old stop key, but part of the frame.
+- Click: a finger in the left bar (14 long, 1.4 thick) lifts 0.5 over a ridge on top of the base near each end.
+- Rails run the full depth, so 15 overlap when open instead of 12.8. No `rail_tight` taper.
+- Too narrow to show the swing of the full-size case.
+- For the real case: the click finger passes 1.3 over the left wall's top, where the keyboard's Grove plug may stick out (measure first), and the frame's rear stiffener must be trimmed to clear the ridge.
+
 ## Design constraints found so far
 
 - The screen (53.8) and keyboard (54) are almost the same depth, so fully exposing the keyboard needs about 54 of travel, with no overlap left for the rails. Partial exposure, longer rails or a deeper base are needed.

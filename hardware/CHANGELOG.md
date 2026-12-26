@@ -6,7 +6,10 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
-Nothing yet.
+- **Changed parts:** none in the case. New test piece `tests/left-rail-test.sc`: separate left rail, stops on both sides, click
+- **Reprint needed:** no (test piece only)
+- **Compatible software version:** TBD
+- **Print status:** untested
 
 ## cad-v1.0.0 (baseline, not tagged yet)
 
