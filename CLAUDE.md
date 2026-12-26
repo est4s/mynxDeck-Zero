@@ -183,7 +183,7 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 - V rails, 2 deep with 45 degree faces. Gap per face: 0.2 (one hole), 0.3 (two holes), 0.4 (three holes).
 - Planned position: in the space beside the base, under the overhanging screen half.
 
-### Separate left rail test (2026-12-26, not printed yet)
+### Separate left rail test (2026-12-26, printed, works well)
 
 `tests/left-rail-test.sc` (parameters `travel`, `rail_gap`, `click`) and `tests/left-rail-test-print.3mf`. A narrow slider, 40 wide instead of 97, with the real rail profile, depth and 53 travel. It tests the next rail design:
 
