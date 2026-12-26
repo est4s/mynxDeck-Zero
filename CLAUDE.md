@@ -220,6 +220,105 @@ In `software/`, installed on the Pi (`raspi.local`, user `est4s`) in `~/deck`. S
 - Something to hold the slide open and closed (magnets later)
 - Still to measure: X306 USB-C and button heights, panel position on the display PCB
 
+## CAD versioning
+
+Rules for every change to the 3D models. Follow them without asking, except where a step says to wait for the user. Paths are inside `hardware/`; run the commands from there. Commands were tested with SolidCraft 0.73.0.
+
+### Source of truth
+
+- `cyberdeck-case.sc` is the source of the printed parts. `cyberdeck-case-assembly.sc` holds its own copy of the same parts plus the components: **make every case change in both files**, then check that each part's volume is the same in both.
+- `parts/*.sc` are the component models, `tests/*.sc` the test pieces.
+- STEP, STL and 3MF files made from these are exports. Never edit them by hand; change the source and export again.
+- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own file: never change, regenerate or release it.
+
+### File names
+
+- Keep names stable. No `_v2`, `-new` or `_final`: Git holds the history.
+- `archive/` predates this rule. Leave it as it is and add nothing to it.
+
+### Version numbers
+
+CAD has its own versions, separate from the software: tags `cad-vMAJOR.MINOR.PATCH`.
+
+- **MAJOR**: breaks the fit with parts already printed or with existing hardware
+- **MINOR**: new part or feature, still compatible
+- **PATCH**: small fix with no fit or interface change
+
+If unsure between two levels, propose the higher one and say why. "Version 1" to "version 4" elsewhere in this file are print rounds from before this scheme, not CAD versions.
+
+### Every CAD change
+
+1. Check that no `.~name.sc.lock` file exists for the design, and that `git status` shows no changes you didn't make.
+2. Change the source files.
+3. Rebuild and check for errors. Exit status 1 means a feature failed. Exit status 0 only means that it built, so also compare volumes and sizes in the report with what you expected.
+   ```bash
+   solidcraft-cli eval cyberdeck-case.sc --quiet --json-out /tmp/case.json
+   solidcraft-cli eval cyberdeck-case-assembly.sc --quiet --json-out /tmp/assembly.json
+   ```
+4. Check interference at travel 0, 12, 25, 37, 49 and 53 (about 20 s each; run them one at a time). `--param` does not change the file.
+   ```bash
+   echo '[{"command":"inspect.interference","params":{"bodies":["Base","Slide frame","Screen shell","Spacer 1","Spacer 2","Spacer 3","Spacer 4","Keyboard clamp","Stop key"],"against":"*"}}]' > /tmp/interference.json
+   solidcraft-cli run /tmp/interference.json --in cyberdeck-case-assembly.sc --param travel=0 --results --quiet --json-out /tmp/interference-0.json
+   ```
+   The check is complete only if `unchecked` is empty and `truncated` is false. Add new parts to the list. Known overlaps, in mm³ (anything else, or a larger one, is a problem):
+   - Base and `Part 1` (keyboard plate) 1.01, and Keyboard clamp and `PCB` (CardKB) 0.85: intended press
+   - Slide frame 8.86, and Base up to 0.39, with `pin_header_awl254-dg-g08d`: display header that is not fitted
+5. Export the affected print files again, in print orientation. The slide frame and screen shell are turned 180 degrees about Y; the other parts are exported as modelled. Nothing here saves the design. Keep only the entries for parts that changed:
+   ```bash
+   solidcraft-cli run - --in cyberdeck-case.sc --quiet <<'JSON'
+   [{"command":"file.export_3mf","params":{"path":"print/1-base.3mf","bodies":["Base"]}},
+    {"command":"file.export_3mf","params":{"path":"print/4-spacers-and-stop-key.3mf","bodies":["Spacer 1","Spacer 2","Spacer 3","Stop key"]}},
+    {"command":"file.export_3mf","params":{"path":"print/5-fourth-spacer.3mf","bodies":["Spacer 4"]}},
+    {"command":"file.export_3mf","params":{"path":"print/6-keyboard-clamp.3mf","bodies":["Keyboard clamp"]}},
+    {"command":"solid.move","params":{"bodies":["Slide frame","Screen shell"],"axis":[0,1,0],"angle":180}},
+    {"command":"file.export_3mf","params":{"path":"print/2-slide-frame.3mf","bodies":["Slide frame"]}},
+    {"command":"file.export_3mf","params":{"path":"print/3-screen-shell.3mf","bodies":["Screen shell"]}}]
+   JSON
+   ```
+6. Update `CHANGELOG.md`, and `bom.csv` if parts changed.
+7. Commit source, exports, changelog and BOM together.
+
+**Never say a check passed if it wasn't run.** Report each check as passed, failed or not run, with the reason.
+
+### Commits
+
+- Prefix `cad(<part>):`, for example `cad(base):`. Use `cad(case):` when several parts change.
+- The message says which dimensions changed (old -> new, in mm), why, and which parts need reprinting.
+- Don't mix CAD and software changes unless they depend on each other.
+
+```text
+cad(base): widen keyboard wire gap
+
+Keyboard cable passage: 3.0 -> 4.1 mm
+Why: the cable pushed the keyboard up
+Reprint: base
+Checks: rebuild passed, interference passed at travel 0/12/25/37/49/53
+```
+
+### Comparing designs in Git
+
+- `.sc` files are binary to Git and can't be merged: SolidCraft 0.73.0 has no merge command. Change a design on one branch at a time. If a conflict happens, stop and ask the user which version to keep.
+- To read a change as text (needs bash):
+  ```bash
+  git show HEAD:./cyberdeck-case.sc > /tmp/old.sc
+  diff <(solidcraft-cli textconv /tmp/old.sc) <(solidcraft-cli textconv cyberdeck-case.sc)
+  ```
+- SolidCraft can also save a design as plain JSON (`solidcraft-cli run --in design.sc --save design.json`). The repo stays on `.sc`; don't convert without the user's approval.
+- A newer SolidCraft can rewrite unrelated fields on the first save. Mention it in the commit message.
+
+### Changelog and BOM
+
+- `CHANGELOG.md`: per version, the changed parts, reprint needed (yes/no), compatible software version, and print status: `untested`, `printed` or `fit confirmed`. New work goes under `Unreleased`.
+- **Only the user can confirm print or fit results.** A new or changed part starts as `untested` and stays so until the user says otherwise.
+- `bom.csv`: part, quantity, material or supplier, source file. Update it whenever a part or fastener is added, removed or changed. Write `TBD` for anything unknown; don't guess.
+
+### Releases
+
+1. Propose the version number with a reason, and **wait for the user's approval before tagging or pushing.**
+2. After approval, move `Unreleased` in the changelog to the new version, commit, tag it (`git tag -a cad-vX.Y.Z`) and push.
+3. Make the STEP file from the tagged source, outside the repo: `solidcraft-cli run --in cyberdeck-case.sc --out /tmp/cyberdeck-case-X.Y.Z.step --quiet`
+4. Create the GitHub release with that STEP file and `print/1-*.3mf` to `print/6-*.3mf`. Don't attach the assembly or the Pi model: the Pi board model has no stated licence.
+
 ## Working notes
 
 - CAD is done in SolidCraft. Its agent tools can only read and write their own temp folder, so copy designs in and out.

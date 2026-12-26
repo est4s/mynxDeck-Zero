@@ -1,0 +1,19 @@
+part,quantity,material_or_supplier,source_file
+Base,1,PLA,cyberdeck-case.sc
+Slide frame,1,PLA,cyberdeck-case.sc
+Screen shell,1,PLA,cyberdeck-case.sc
+Spacer 1 to 3,3,PLA,cyberdeck-case.sc
+Spacer 4 (flat side),1,PLA,cyberdeck-case.sc
+Keyboard clamp,1,PLA,cyberdeck-case.sc
+Stop key,1,PLA,cyberdeck-case.sc
+Keyboard plate (from the first prototype),1,TBD,reference/prototype/keyboard-base.step
+Raspberry Pi Zero 2 W with 2x20 pin header,1,Raspberry Pi,parts/pi-zero-2w-with-header.sc
+"E-paper module 3.7"", 416 x 240, black and white",1,WeAct Studio,parts/epaper-3.7.sc
+CardKB keyboard,1,M5Stack,parts/cardkb.sc
+X306 V1.5 UPS board,1,Geekworm,parts/geekworm-x306-v1.5.sc
+18650 Li-ion cell,1,TBD,parts/geekworm-x306-v1.5.sc
+"M2 x 10 self-tapping screw (frame to shell)",4,TBD,n/a
+"M2 x 8 self-tapping screw (keyboard clamp)",2,TBD,n/a
+"M2 x 6 self-tapping screw (stop key, optional)",1,TBD,n/a
+"Machine screw (keyboard plate to X306 standoffs, size TBD)",TBD,TBD,n/a
+Dupont cables (display and keyboard),TBD,TBD,n/a
