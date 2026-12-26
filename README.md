@@ -29,21 +29,21 @@ USB-C charging, both micro USB ports and mini HDMI can be reached with the case 
 
 ## The case
 
-A slider: the screen half runs on V-shaped rails along the base and opens 53 mm, enough to uncover all the keys and their labels. It stops on both sides and clicks near each end. The left rail is a separate part, so it can be set snug against the base.
+A slider: the screen half runs on V-shaped rails along the base and opens 53 mm, enough to uncover all the keys and their labels. It stops on both sides and clicks near each end. The rails are separate parts, and the left one can be set snug against the base.
 
 Print files are in [`hardware/print/`](hardware/print), already turned for printing. Printed in PLA on a Bambu Lab A1 mini, with no supports.
 
 | File | Part |
 |---|---|
 | `1-base.3mf` | Base: holds the keyboard, X306, Pi and battery |
-| `2-slide-frame.3mf` | Back of the screen half, with the rails |
+| `2-slide-frame.3mf` | Back of the screen half, a flat plate |
 | `3-screen-shell.3mf` | Front of the screen half, with the window |
 | `4-spacers.3mf` | Three spacers that press the display forward |
 | `5-fourth-spacer.3mf` | The fourth spacer, with a flat side, for the front left |
 | `6-keyboard-clamp.3mf` | Clamp bar that screws down behind the keyboard |
-| `7-left-rail.3mf` | Left rail, screwed to the slide frame |
+| `7-left-rail.3mf`, `8-right-rail.3mf` | The rails, screwed to the slide frame and shell |
 
-Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and left rail, and two hold the keyboard clamp. The X306 standoffs have machine threads: fix the keyboard plate to them with machine screws, never self-tapping ones.
+Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and rails, and two hold the keyboard clamp. The X306 standoffs have machine threads: fix the keyboard plate to them with machine screws, never self-tapping ones.
 
 ### Assembly
 
@@ -52,9 +52,9 @@ Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and
 3. Lower the keyboard, plate and X306 into the base about 1 mm back from the front wall, then slide them forward under the front lip.
 4. Fit the keyboard clamp with two M2 x 8 screws. Tighten them a little at a time until nothing moves.
 5. Put the display in the screen shell, on its four pins, then the spacers: the flat-sided one at the front left, beside the notch for the keyboard connector.
-6. Run the display cable through the slot on the right of the slide frame, and join the frame and shell with the two screws on the right.
-7. Hold the screen half about 24 mm open, so the stop on its right rail lines up with the notch in the base, and push it in from the right.
-8. Add the left rail, push it snug against the base and tighten its two screws.
+6. Run the display cable through the slot on the right of the slide frame, and lay the frame on the back of the shell.
+7. Set both rails on the base from the sides, lined up with each other, and lower the screen half onto them.
+8. Tighten the two screws on the right. Push the left rail snug against the base, then tighten its two screws.
 
 The screen shell fits either way round. Its notch for the keyboard connector goes at the front left, the side facing you when the deck is open.
 
@@ -92,7 +92,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 
 ## Status
 
-The previous version of the case is printed and in daily use. The files here are a new version with a separate left rail, stops on both sides and softer edges, to stop the screen half swinging when open. Its rail design worked well on a small test piece; the full case has not been printed yet.
+The previous version of the case is printed and in daily use. The files here are a new version with separate rails, stops on both sides and softer edges, to stop the screen half swinging when open. Its rail design worked well on a small test piece; the full case has not been printed yet.
 
 ## Credits
 
