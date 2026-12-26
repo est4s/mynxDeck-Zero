@@ -188,7 +188,8 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 `tests/left-rail-test.sc` (parameters `travel`, `rail_gap`, `click`) and `tests/left-rail-test-print.3mf`. A narrow slider, 40 wide instead of 97, with the real rail profile, depth and 53 travel. It tests the next rail design:
 
 - The left rail is a separate bar, squeezed between two M2 x 8 screw heads and the frame. Its 2.8 holes let it be pushed snug against the base before tightening. Small lips on the frame limit slipping to 0.3.
-- Solid stops on both sides, at 0 and 53. Left: a hook under the rail against blocks on the base's sloped side, so the wall beside the keyboard wires stays as it is. Right: like the old stop key, but part of the frame.
+- Solid stops on both sides, at 0 and 53. Left: a hook under the rail against blocks on the base's sloped side, so the wall beside the keyboard wires stays as it is. Right: like the old stop key, but part of the frame. It only goes into the base at the entry notch in the right groove, about 24 mm open.
+- Prints without supports: the right stop, the roof of its channel, and the bar's ledges and the frame's lips are sloped 45°. Keep this in the full case.
 - Click: a finger in the left bar (14 long, 1.4 thick) lifts 0.5 over a ridge on top of the base near each end.
 - Rails run the full depth, so 15 overlap when open instead of 12.8. No `rail_tight` taper.
 - Too narrow to show the swing of the full-size case.

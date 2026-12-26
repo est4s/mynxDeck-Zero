@@ -6,7 +6,7 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
-- **Changed parts:** none in the case. New test piece `tests/left-rail-test.sc`: separate left rail, stops on both sides, click
+- **Changed parts:** none in the case. New test piece `tests/left-rail-test.sc`: separate left rail, stops on both sides, click. Revised before printing: overhangs sloped 45° so it needs no supports, entry notch added for the right stop
 - **Reprint needed:** no (test piece only)
 - **Compatible software version:** TBD
 - **Print status:** untested
