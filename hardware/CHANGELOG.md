@@ -11,6 +11,7 @@ Proposed version: `cad-v2.0.1`.
 - **Why:** in use, the click was too soft: held upright while open, the screen half slid shut after a while
 - **Changed parts:** left rail and right rail. Click fingers 1.1 -> 1.4 thick (new parameter `click_finger`) and 1 shorter: about 2.6 times as stiff (calculated, not tested). The lift stays 0.5
 - **Added print file:** `print/9-keyboard-plate.3mf`, the first prototype's keyboard plate, unchanged
+- **Added print file:** `print/all-parts.3mf`, all 11 current parts on one A1 mini plate. Test-sliced, not printed
 - **Reprint needed:** yes: both rails. Everything else: no
 - **Compatible software version:** TBD
 - **Note:** the user's project `print/full print(0.2mm, PLA silk).3mf` still holds the version 2.0.0 rails

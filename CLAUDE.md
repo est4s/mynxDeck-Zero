@@ -316,6 +316,7 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
     {"command":"file.export_3mf","params":{"path":"print/8-right-rail.3mf","bodies":["Right rail"]}}]
    JSON
    ```
+   `print/all-parts.3mf` is a Bambu Studio project made from the other print files (0.2 mm, 3 walls, gyroid, no brim, no supports, textured PEI). Make it again when any part changes: the parts are only 1 mm apart, so keep the positions and check the gaps and a test slice.
 6. Update `CHANGELOG.md`, and `bom.csv` if parts changed.
 7. Commit source, exports, changelog and BOM together.
 
