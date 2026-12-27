@@ -6,9 +6,9 @@ menu, in the Apps folder (or the folder its `FOLDER` names), and can be moved fr
 
 A bigger app can be a folder instead: `~/deck-apps/NAME/app.py`, with its other files beside it.
 
-`~/deck/plugins/` holds the apps that come with the deck: Shell, Timer, Letters and Blocks.
-`plugins/timer.py` is a short, complete example to copy from. The games, `plugins/letters/`
-and `plugins/blocks.py`, are bigger ones.
+`~/deck/plugins/` holds the apps that come with the deck: Shell, Timer, and the games Letters, Blocks and Star Guard.
+`plugins/timer.py` is a short, complete example to copy from. The games, `plugins/letters/`,
+`plugins/blocks.py` and `plugins/starguard.py`, are bigger ones.
 
 ## The smallest app
 

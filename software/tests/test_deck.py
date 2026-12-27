@@ -184,7 +184,7 @@ assert "SyntaxError, line 2" in app["bad"].error and not app["good"].error and a
 m = d.menu; root = m.root.items
 def names(items): return [m.name(i) for i in items]
 assert names(root) == ["Notes", "Journal", "Calendar", "To-do", "Apps", "Games", "System"], names(root)
-assert root[4].items == ["shell", "timer", "bad", "good"] and root[5].items == ["blocks", "letters"]
+assert root[4].items == ["shell", "timer", "bad", "good"] and root[5].items == ["blocks", "letters", "starguard"]
 assert m.keys(root) == ["n", "j", "c", "t", "a", "g", "s"], m.keys(root)
 assert "folder: Apps\n  shell\n" in store.read(menu.PATH)
 send("a"); assert top().path and top().folder is root[4]; shot("home-apps")
@@ -251,6 +251,44 @@ assert b.state == "over"; send(" ", ENTER); assert b.state == "over", "no restar
 assert json.load(open(bl.App.PATH))["game"] is None and json.load(open(bl.App.PATH))["best"] >= b.game.score
 shot("blocks-over"); send(ESC); is_(Home)
 
+# the shooter
+sg = sys.modules["deck_app_starguard"]
+def quiet(seed):  # a game whose aliens don't fire
+    g = sg.Game(_r.Random(seed)); g.rng.random = lambda: 1.0; return g
+g = quiet(1); g.x = 76                            # under column 1, in the gap between two shields
+assert g.fire() and not g.fire(), "one shot at a time"
+while g.shot: g.step()
+assert not g.alive[4][1] and g.count() == 39 and g.score == 10, "the lowest alien in the column"
+g = quiet(1); n = len(g.shields); g.x = 48; g.fire()
+while g.shot: g.step()
+assert len(g.shields) == n - 1 and g.count() == 40, "a shield takes the shot"
+g = quiet(1); g.drops = [(g.x + 12, sg.PY - 20)]; assert g.step() == "hit" and g.lives == 2 and not g.drops
+g = quiet(1); n = len(g.shields); g.drops = [(sg.SHIELDS[2][0] + 17, sg.SHIELD_Y - 10)]; g.step()
+assert len(g.shields) == n - 1 and g.lives == 3
+g = quiet(1); g.fx = kit_W = 416 - 4 - (7 * sg.GAP_X + sg.AW); y0 = g.fy; g.march()
+assert g.fy == y0 + sg.STEP_Y and g.dir == -1, "turns and drops at the edge"
+g.march(); assert g.fx == kit_W - sg.STEP_X
+g = quiet(1); g.fy = sg.PY - 4 * sg.GAP_Y - sg.AH; g.march(); assert g.over, "landing ends the game"
+g = quiet(1); g.alive = [[False] * sg.COLS for _ in range(sg.ROWS)]; g.alive[4][1] = True; g.fy = 104; g.x = 76; g.fire()  # the last one, just above
+while g.wave == 1: r = g.step()
+assert r == "wave" and g.wave == 2 and g.count() == 40 and g.score == 10 + 50 and g.fy > sg.TOP + 10
+g2 = sg.Game(); g2.load(json.loads(json.dumps(g.save()))); assert g2.save() == g.save()
+
+send("u"); a = top(); assert a.state == "ready" and type(a).__module__ == "deck_app_starguard"
+send(ENTER); assert a.state == "playing" and a.every == sg.TICK and not a.auto_clean
+a.game.rng.random = lambda: 1.0
+t0 = a.game.ticks; time.sleep(1.2); done(); assert a.game.ticks >= t0 + 2, "steps by itself"
+x0 = a.game.x; send(LEFT); assert a.game.x == x0 - sg.MOVE; send(" "); assert a.game.shot
+shot("starguard")
+send(TAB); assert a.state == "paused" and a.every is None and a.auto_clean; send(ENTER)
+send(ESC); is_(Home); saved = json.load(open(sg.App.PATH)); assert saved["game"]
+send("u"); a = top(); assert a.state == "paused" and a.game.score == saved["game"]["score"]
+send(ENTER); a.game.rng.random = lambda: 1.0; a.game.shot = None; a.game.drops = [(a.game.x + 12, sg.PY - 10)]
+until(lambda: a.state != "playing", "hit"); assert a.state == "paused" and a.flash.startswith("Hit") and a.game.lives == 2
+shot("starguard-hit"); send(ENTER); a.game.lives = 1; a.game.shot = None; a.game.drops = [(a.game.x + 12, sg.PY - 10)]
+until(lambda: a.state == "over", "game over"); assert json.load(open(sg.App.PATH))["game"] is None
+send(ENTER); assert a.state == "over", "no restart straight after"; shot("starguard-over"); send(ESC); is_(Home)
+
 # the shell: a real bash
 send(ESC, "a", "x"); sh = sys.modules["deck_app_shell"]
 def term(): 
@@ -276,9 +314,9 @@ send(TAB); assert h.editing; shot("home-edit")
 h.at = 5; send(FN_UP); assert names(root) == ["Notes", "Journal", "Calendar", "To-do", "Games", "Apps", "System"]
 h.at = 0; send("x"); assert h.cut == "notes"; shot("home-cut")
 h.at = 4; send(ENTER); assert h.folder.name == "Games"; send("v")
-assert names(root)[:3] == ["Journal", "Calendar", "To-do"] and root[3].items == ["blocks", "notes", "letters"]
+assert names(root)[:3] == ["Journal", "Calendar", "To-do"] and root[3].items == ["blocks", "notes", "letters", "starguard"]
 assert h.cut is None and h.at == 1
-send(FN_UP); assert root[3].items == ["notes", "blocks", "letters"]
+send(FN_UP); assert root[3].items == ["notes", "blocks", "letters", "starguard"]
 send(FN_UP); assert not h.path and names(root)[3:5] == ["Notes", "Games"] and h.at == 3, "out of the folder"
 send("n"); is_(Prompt); send("Tools", ENTER); is_(Home); assert names(root)[3:6] == ["Notes", "Tools", "Games"] and h.at == 4
 send("r", DELETE, "Kit", ENTER); assert root[4].name == "Kit" and "folder: Kit" in store.read(menu.PATH)
@@ -305,7 +343,7 @@ hand = menu.Menu(d.apps, tmp + "/m.txt")
 assert hand.root.items[0].items == ["blocks"] and hand.root.items[-1] == "system"
 text = "".join(menu.dump(hand.root)); assert "wifi" not in text and text.count("blocks") == 1, text
 assert "journal" in hand.root.items and any(isinstance(i, menu.Folder) and i.name == "Games" for i in hand.root.items)
-assert [i for i in hand.root.items if isinstance(i, menu.Folder) and i.name == "Games"][0].items == ["letters"]
+assert [i for i in hand.root.items if isinstance(i, menu.Folder) and i.name == "Games"][0].items == ["letters", "starguard"]
 
 send("n"); panel.img = None
 def boom(key): raise RuntimeError("test")
@@ -333,7 +371,8 @@ for name in ui.FACES:
                ("system", System(d)), ("settings", apps.Settings(d)), ("standby", StandBy(d)),
                ("off", Off(d, "poweroff")), ("restart", Off(d, "reboot")),
                ("timer", sys.modules["deck_app_timer"].App(d)),
-               ("letters", sys.modules["deck_app_letters"].App(d)), ("blocks", sys.modules["deck_app_blocks"].App(d))]
+               ("letters", sys.modules["deck_app_letters"].App(d)), ("blocks", sys.modules["deck_app_blocks"].App(d)),
+               ("starguard", sys.modules["deck_app_starguard"].App(d))]
     imgs = [(n, s.draw()) for n, s in screens]
     for k in range(0, len(imgs), 8):
         sheet = Image.new("L", (852, 4 * 274 + 10), 150); dr = ImageDraw.Draw(sheet)

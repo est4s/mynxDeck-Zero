@@ -21,7 +21,7 @@ from the system. The fonts are in `fonts/`, each with its licence (SIL OFL 1.1).
 ## The menu
 
 The home screen's menu starts as Notes, Journal, Calendar, To-do, the folders Apps (Shell,
-Timer) and Games (Letters, Blocks), and System, which holds Wi-Fi, Settings, the battery,
+Timer) and Games (Letters, Blocks, Star Guard), and System, which holds Wi-Fi, Settings, the battery,
 Restart and Power off.
 
 **Tab** on the home screen edits the menu, like a file manager:
@@ -64,6 +64,7 @@ Anyone with that address can read the calendar, so treat it like a password.
 | Timer | Up/Down minutes, Enter start/pause, Backspace reset |
 | Letters | type a five-letter word, Enter guesses; black = right place, grey frame = elsewhere, no tile = not in it; Tab = practice word when done |
 | Blocks | Left/Right move, Up turn (z the other way), Down one row, Space/Enter drop, Tab pause, Esc leaves (the game is kept) |
+| Star Guard | Left/Right move, Space or Up fires, Tab pause, Esc leaves (the game is kept); after a hit or a cleared wave, Enter goes on |
 
 ## Files on the Pi
 
