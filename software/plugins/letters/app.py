@@ -14,7 +14,7 @@ import appkit as kit
 
 NAME = "Letters"
 KEY = "l"
-ON = True
+FOLDER = "Games"
 ICON = """
 ##########
 #........#

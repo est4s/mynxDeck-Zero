@@ -8,7 +8,6 @@ import appkit as kit
 
 NAME = "Timer"
 KEY = "m"
-ON = False  # an example: turn it on in System > Settings
 ICON = """
 ...####...
 ....##....

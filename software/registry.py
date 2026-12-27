@@ -20,9 +20,10 @@ USER_APPS = os.environ.get("DECK_APPS", os.path.join(store.HOME, "deck-apps"))
 class App:
     """One app: what Home lists and opens."""
 
-    def __init__(self, id, name, key="", icon=None, on=True, open=None, error="", builtin=False):
+    def __init__(self, id, name, key="", icon=None, open=None, error="", builtin=False, folder=None):
         self.id, self.name, self.key, self.icon = id, name, key, icon
-        self.default_on, self.open, self.error, self.builtin = on, open, error, builtin
+        self.open, self.error, self.builtin = open, error, builtin
+        self.folder = folder  # where a new app goes in the menu (None: the top level)
 
     def __repr__(self):
         return f"<app {self.id}{' broken' if self.error else ''}>"
@@ -54,13 +55,13 @@ def load(id, path):
             raise TypeError("it has no App class")
         return App(id, getattr(module, "NAME", id.replace("_", " ").title()),
                    str(getattr(module, "KEY", ""))[:1].lower(), getattr(module, "ICON", None),
-                   bool(getattr(module, "ON", True)), module.App)
+                   module.App, folder=str(getattr(module, "FOLDER", "Apps")) or None)
     except Exception as e:
         logging.warning("app %s is broken:\n%s", id, traceback.format_exc())
         line = ""
         if isinstance(e, SyntaxError) and e.lineno:
             line = f", line {e.lineno}"
-        return App(id, id.replace("_", " ").title(), error=f"{type(e).__name__}{line}: {e}")
+        return App(id, id.replace("_", " ").title(), error=f"{type(e).__name__}{line}: {e}", folder="Apps")
 
 
 def load_all(builtin):

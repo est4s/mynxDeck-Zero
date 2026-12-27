@@ -53,9 +53,8 @@ def long_date(day):
 class Settings:
     """data/settings.txt: one "key = value" per line, editable by hand.
 
-    theme = classic | pixel
+    font = courier | jetbrains
     flip = on | off           (picture upside down)
-    app.NAME = on | off       (shown on the home screen)
     """
     PATH = os.path.join(DATA, "settings.txt")
     HEADER = "# The deck's settings. Changed from System > Settings, or by hand.\n"
@@ -74,10 +73,21 @@ class Settings:
         value = self.values.get(key)
         return default if value not in ("on", "off") else value == "on"
 
+    def forget(self, *starts):
+        """Remove the settings whose names start with any of these."""
+        old = [k for k in self.values if k.startswith(starts)]
+        for k in old:
+            del self.values[k]
+        if old:
+            self.save()
+
     def set(self, key, value):
         if isinstance(value, bool):
             value = "on" if value else "off"
         self.values[key] = str(value)
+        self.save()
+
+    def save(self):
         write(self.PATH, self.HEADER + "".join(f"{k} = {v}\n" for k, v in sorted(self.values.items())))
 
 

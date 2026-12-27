@@ -5,7 +5,7 @@
     NAME = "Hello"          # shown on the home screen
     KEY = "h"               # its shortcut there (optional)
     ICON = "notes"          # a built-in icon's name, or 10 lines of 10 '#'/'.' blocks
-    ON = True               # shown before anyone changes it in Settings
+    FOLDER = "Apps"         # the menu folder it first appears in ("" for the top level)
 
     class App(kit.Screen):
         def draw(self):

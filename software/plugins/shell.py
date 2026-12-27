@@ -18,7 +18,6 @@ import appkit as kit
 
 NAME = "Shell"
 KEY = "x"
-ON = False  # turn it on in System > Settings
 ICON = """
 ##########
 #........#
@@ -177,21 +176,14 @@ class App(kit.Screen):
                 if ch.strip():
                     p.d.text((left, base), ch, font=f, fill=1, anchor="ls")
             scrolled = s.scrolled()
-        line = 2 if p.t.pixel else 1
-        p.d.line((0, 212, kit.W, 212), fill=0, width=line)
-        hints = [("fn+c", "ctrl-c"), ("fn+d", "ctrl-d"), ("fn+↑↓", "scroll"), ("fn+esc", "leave")]
+        p.d.line((0, 212, kit.W, 212), fill=0)
+        hints = [("fn+c", "ctrl-c"), ("fn+d", "ctrl-d"), ("fn+up/dn", "scroll"), ("fn+esc", "leave")]
         if scrolled:
-            hints = [("fn+↓", "back down"), ("any key", "type")]
+            hints = [("fn+down", "back down"), ("any key", "type")]
         x = 6
         for key, what in hints:
-            kw = kit.ui.width(key, "small")
-            if p.t.pixel:
-                p.d.rectangle((x, 218, x + kw + 7, 235), fill=0)
-                p.text(x + 4, 231, key, "small", 1)
-                x += kw + 11
-            else:
-                p.text(x, 233, key, "small")
-                x += kw + 6
-            p.text(x, 231 if p.t.pixel else 233, what, "small")
-            x += kit.ui.width(what, "small") + (9 if p.t.pixel else 14)
+            p.text(x, 233, key, "small")
+            x += kit.ui.width(key, "small") + 6
+            p.text(x, 233, what, "small")
+            x += kit.ui.width(what, "small") + 14
         return p.img

@@ -240,8 +240,9 @@ The user's design, after the left rail test piece worked well: symmetrical, with
 In `software/`, installed on the Pi (`raspi.local`, user `est4s`) in `~/deck`. See `software/README.md`.
 
 - A Python shell with apps: Notes, Journal, Calendar, To-do, Wi-Fi, System, and a stand-by clock. It replaced the typewriter script in `~/typewriter` (service disabled, files kept).
-- Two themes (2026-12-21): Classic (Courier Prime) and Pixel (mynx's style: Pixelify Sans, JetBrains Mono, block icons, checker shadow, the mynx logo on boot and off screens; layouts kept as Classic's, "option B"). Chosen in System > Settings.
-- Apps can be added as files: `plugins/` holds Shell and Timer (both off by default) and the games Letters and Blocks (on; added 2026-12-27, our own versions of the word-a-day and falling-blocks genres, not copies of named games), the user's own go in `~/deck-apps/` on the Pi. `APPS.md` is the guide; `appkit.py` is what apps import.
+- **One look, a choice of font (decided 2026-12-27):** the themes are gone. The layout is the old Classic one; System > Settings picks Courier Prime or JetBrains Mono. Pixelify Sans was dropped: its B reads as G at every size. The mynx logo shows on the boot screen only.
+- **The home menu is editable like a file manager (2026-12-27):** apps and folders, kept in `data/menu.txt` (`menu.py`). Tab edits: Fn+Up/Down move (out of a folder at its ends), x/v cut and paste, n new folder, r rename, Backspace deletes a folder and its items take its place. System is last, fixed, and not editable; Wi-Fi is inside it. Items can't be deleted, only folders. The apps' on/off switches are gone.
+- Apps can be added as files: `plugins/` holds Shell, Timer, and the games Letters and Blocks (added 2026-12-27, our own versions of the word-a-day and falling-blocks genres, not copies of named games); the user's own go in `~/deck-apps/` on the Pi. A file's `FOLDER` says which menu folder it first appears in. `APPS.md` is the guide; `appkit.py` is what apps import.
 - **The X306 has no data connection to the Pi**, so battery charge is only estimated from running time. A real gauge would need an extra chip on I2C, such as a MAX17048.
 - The panel's chip swaps its old and new image memories after every refresh. `panel.py` tracks this; don't simplify it away.
 

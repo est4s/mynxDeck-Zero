@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.join(HERE, "lib"))
 
 import apps
+import menu
 import registry
 import store
 import ui
@@ -34,10 +35,12 @@ class Deck:
         self.panel, self.inbox, self.stop = panel, inbox, stop
         self.calendar, self.battery = store.Calendar(), store.Battery()
         self.settings = store.Settings()
-        ui.use(self.settings.get("theme", "classic"))
+        self.settings.forget("theme", "app.")  # from before fonts and the editable menu
+        ui.use(self.settings.get("font", "courier"))
         self.apply_flip()
-        self.apps = registry.load_all(registry.App(id, name, key, icon, True, opens, builtin=True)
+        self.apps = registry.load_all(registry.App(id, name, key, icon, opens, builtin=True)
                                       for id, name, key, icon, opens in apps.BUILTIN)
+        self.menu = menu.Menu(self.apps)
         self.screens = [apps.Home(self)]
         self.clean = False  # a full refresh was asked for
         self.powering = False
@@ -46,21 +49,16 @@ class Deck:
 
     # apps and settings
 
-    def app_on(self, app):
-        return not app.error and self.settings.on("app." + app.id, app.default_on)
-
-    def shown_apps(self):
-        return [a for a in self.apps if a.id == "system" or self.app_on(a)]
-
-    def set_app(self, app, on):
-        self.settings.set("app." + app.id, on)
-
     def launch(self, app):
-        self.open(app.open(self))
+        if app.error:
+            self.open(apps.Message(self, app.name, f"This app file doesn't work: {app.error}. "
+                                   "The log has the details."))
+        else:
+            self.open(app.open(self))
 
-    def set_theme(self, name):
+    def set_font(self, name):
         ui.use(name)
-        self.settings.set("theme", ui.theme.name)
+        self.settings.set("font", ui.face)
         self.clean = True
 
     def flipped(self):
@@ -197,7 +195,7 @@ class Deck:
         except Exception:
             logging.exception("boot screen")
         self.panel.show(self.screens[-1].draw(), full=True)
-        logging.info("ready: %s theme, apps %s", ui.theme.name, [a.id for a in self.shown_apps()])
+        logging.info("ready: font %s, menu %s", ui.face, [self.menu.name(i) for i in self.menu.root.items])
         try:
             while not self.stop.is_set():
                 batch = []

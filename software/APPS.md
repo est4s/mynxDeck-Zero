@@ -1,8 +1,8 @@
 # Making an app for the deck
 
 An app is one Python file. Put it in `~/deck-apps/` on the Pi and restart the deck
-(System > Restart, or `systemctl --user restart deck`). It then appears in
-System > Settings, where it can be turned on and off, and on the home screen when it's on.
+(System > Restart, or `systemctl --user restart deck`). It then appears in the home screen's
+menu, in the Apps folder (or the folder its `FOLDER` names), and can be moved from there.
 
 A bigger app can be a folder instead: `~/deck-apps/NAME/app.py`, with its other files beside it.
 
@@ -19,7 +19,7 @@ import appkit as kit
 NAME = "Hello"     # shown on the home screen; the file name is used if left out
 KEY = "h"          # its shortcut on the home screen (optional; a taken key is dropped)
 ICON = "notes"     # optional, see Icons
-ON = True          # shown until someone turns it off in Settings
+FOLDER = "Apps"    # the menu folder it first appears in; "" for the top level (optional)
 
 class App(kit.Screen):
     def __init__(self, deck):
@@ -61,10 +61,11 @@ The deck makes one `App` each time the app is opened, and draws it after every k
   `self.deck.clean = True`. `plugins/blocks.py` does both. A fast update takes about 0.2 s,
   so `every` much below 0.3 doesn't help.
 
-## Drawing so that themes work
+## Drawing so that the font setting works
 
-The deck has two themes, Classic and Pixel. Name fonts by role and use the Page's parts,
-and your app follows whichever is chosen:
+System > Settings chooses the font: Courier Prime or JetBrains Mono. Name fonts by role and
+use the Page's parts, and your app follows it. Both fonts are 0.6 em wide, so a layout that
+fits one fits the other.
 
 | Page | What it draws |
 |---|---|
@@ -75,12 +76,12 @@ and your app follows whichever is chosen:
 | `p.paragraph(x, y, text, width, role, lines)` | wrapped text |
 | `p.label(x, y, text)` | a section heading |
 | `p.rule(x0, y, x1)` | a dividing line |
-| `p.card(box, main=False)` | a box; `main=True` adds the pixel theme's shadow |
+| `p.card(box)` | a box with a white inside |
 | `p.icon(icon, x, y, fill)` | a 20 x 20 icon |
 
 Font roles: `text` (20 px, for writing), `row`, `small` (hints), `title`, `subhead`, `head`,
-`label`, `name`, `big`, `clock`, `huge` (the stand-by clock), `term` (8 px wide cells).
-`kit.ui.theme.pixel` is `True` in the Pixel theme, if a screen needs to differ.
+`label`, `name`, `big`, `clock`, `huge` (the stand-by clock), `term` (8 px wide cells,
+always JetBrains Mono).
 
 Sizes: `kit.W`, `kit.H` (416, 240), `kit.MARGIN` (8), `kit.HEAD` (header height),
 `kit.FOOT` (footer line), `kit.ROW` (row height).
@@ -88,7 +89,7 @@ Sizes: `kit.W`, `kit.H` (416, 240), `kit.MARGIN` (8), `kit.HEAD` (header height)
 ## Icons
 
 `ICON` is the name of a built-in icon (`notes`, `journal`, `calendar`, `todo`, `wifi`,
-`system`, `settings`, `power`), or your own as 10 lines of 10 characters, `#` for a block:
+`system`, `folder`, `settings`, `power`), or your own as 10 lines of 10 characters, `#` for a block:
 
 ```python
 ICON = """
@@ -120,8 +121,7 @@ ICON = """
 
 ## When something is wrong
 
-An app that fails to load is listed as broken in Settings, with the error in the footer,
-and is left off the home screen. An error while the app runs closes it with "Something went
+An app that fails to load stays in the menu with a `!` beside it; opening it shows the error. An error while the app runs closes it with "Something went
 wrong". Either way the full error is in the log:
 
     journalctl _SYSTEMD_USER_UNIT=deck.service -e

@@ -1,11 +1,8 @@
-"""Drawing: the themes, and the parts every screen shares.
+"""Drawing: the fonts, and the parts every screen shares.
 
 Screens draw through a Page and name fonts by role ("text", "small", "clock"...),
-so the chosen theme decides how everything looks:
-
-    classic  Courier Prime, thin lines: the deck's first look
-    pixel    mynx's style: Pixelify Sans and JetBrains Mono, block icons,
-             a checker "shadow" on a screen's main box
+so the font chosen in Settings is used everywhere: Courier Prime (the deck's first
+look) or JetBrains Mono. Both are 0.6 em wide, so every layout fits either.
 """
 import os
 
@@ -21,9 +18,17 @@ FOOT = H - 20   # footer line
 MARGIN = 8
 ROW = 24        # list row height
 LIST_ROWS = (FOOT - HEAD - 2) // ROW
-CHAR = 12       # editor character width: the same in both themes
+CHAR = 12       # editor character width: the same in both fonts
 
-COURIER, PIXELIFY, JETBRAINS = "CourierPrime-Bold.ttf", "PixelifySans.ttf", "JetBrainsMono.ttf"
+COURIER, JETBRAINS = "CourierPrime-Bold.ttf", "JetBrainsMono.ttf"
+
+# name: (label, file, weight); weight is for variable fonts
+FACES = {"courier": ("Courier Prime", COURIER, None), "jetbrains": ("JetBrains Mono", JETBRAINS, 700)}
+SIZES = {
+    "text": 20, "row": 20, "small": 15, "head": 18, "name": 22, "clock": 62, "huge": 120,
+    "day": 22, "date": 18, "title": 18, "subhead": 18, "grid": 18, "big": 30, "off": 36, "label": 15,
+}
+face = "courier"
 
 _fonts = {}
 
@@ -38,53 +43,21 @@ def load(file, size, weight=None):
     return _fonts[key]
 
 
-class Theme:
-    name = label = ""
-    pixel = False
-    line = 1                     # width of rules and dividers
-    roles = {}                   # role: (file, size, weight)
-
-    def font(self, role):
-        return load(*self.roles[role])
-
-
-class Classic(Theme):
-    name, label = "classic", "Classic"
-    roles = {
-        "text": (COURIER, 20), "row": (COURIER, 20), "small": (COURIER, 15),
-        "head": (COURIER, 18), "name": (COURIER, 22), "clock": (COURIER, 62),
-        "huge": (COURIER, 120), "day": (COURIER, 22), "date": (COURIER, 18),
-        "title": (COURIER, 18), "subhead": (COURIER, 18), "grid": (COURIER, 18),
-        "big": (COURIER, 30), "off": (COURIER, 36), "label": (COURIER, 15),
-        "term": (JETBRAINS, 14, 600),
-    }
-
-
-class Pixel(Theme):
-    name, label = "pixel", "Pixel"
-    pixel, line = True, 2
-    roles = {
-        "text": (JETBRAINS, 20, 700), "row": (JETBRAINS, 16, 700), "small": (JETBRAINS, 13, 600),
-        "head": (PIXELIFY, 20, 700), "name": (PIXELIFY, 20, 700), "clock": (PIXELIFY, 60, 700),
-        "huge": (PIXELIFY, 100, 700), "day": (PIXELIFY, 20, 700), "date": (JETBRAINS, 15, 700),
-        "title": (JETBRAINS, 16, 700), "subhead": (PIXELIFY, 20, 700), "grid": (PIXELIFY, 16, 700),
-        "big": (PIXELIFY, 24, 700), "off": (PIXELIFY, 24, 700), "label": (PIXELIFY, 16, 700),
-        "term": (JETBRAINS, 14, 600),
-    }
-
-
-THEMES = {t.name: t for t in (Classic(), Pixel())}
-theme = THEMES["classic"]
-
-
 def use(name):
-    """Switch themes; unknown names keep the current one."""
-    global theme
-    theme = THEMES.get(name, theme)
+    """Switch fonts; unknown names keep the current one."""
+    global face
+    face = name if name in FACES else face
+
+
+def label():
+    return FACES[face][0]
 
 
 def font(role):
-    return theme.font(role)
+    if role == "term":  # the shell's cells: always JetBrains, for its box-drawing characters
+        return load(JETBRAINS, 14, 600)
+    _, file, weight = FACES[face]
+    return load(file, SIZES[role], weight)
 
 
 _known = {}
@@ -92,7 +65,7 @@ _known = {}
 
 def clean(text):
     """Leave out characters the text font lacks, such as emoji."""
-    known = _known.setdefault(theme.name, {" ": " ", "\t": " "})
+    known = _known.setdefault(face, {" ": " ", "\t": " "})
     f = font("text")
     missing = known.get("\uffff")
     if missing is None:
@@ -104,20 +77,8 @@ def clean(text):
     return "".join(known[c] for c in text)
 
 
-def _spaced(f):
-    """Pixelify's space is narrow: such text is drawn word by word."""
-    return f.path.endswith(PIXELIFY)
-
-
-def gap(f):
-    return f.getlength(" ") + round(f.size * 0.15)
-
-
 def width(text, role):
-    f = font(role)
-    if _spaced(f):
-        return sum(f.getlength(w) for w in text.split(" ")) + gap(f) * text.count(" ")
-    return f.getlength(text)
+    return font(role).getlength(text)
 
 
 def fit(text, room, role):
@@ -157,26 +118,17 @@ CHECKER.putdata([255 if (x + y) % 2 == 0 else 0 for y in range(H) for x in range
 
 
 class Page:
-    """One 416x240 screen being drawn, in the current theme."""
+    """One 416x240 screen being drawn."""
 
     def __init__(self):
         self.img = Image.new("1", (W, H), 1)
         self.d = ImageDraw.Draw(self.img)
-        self.t = theme
 
     # text
 
     def text(self, x, y, text, role="text", fill=0, anchor="ls", width=None):
         text = fit(text, width, role) if width else clean(text)
-        f = font(role)
-        if _spaced(f) and " " in text:
-            x -= {"l": 0, "m": globals()["width"](text, role) / 2,
-                  "r": globals()["width"](text, role)}[anchor[0]]
-            for word in text.split(" "):
-                self.d.text((x, y), word, font=f, fill=fill, anchor="l" + anchor[1])
-                x += f.getlength(word) + gap(f)
-            return
-        self.d.text((x, y), text, font=f, fill=fill, anchor=anchor)
+        self.d.text((x, y), text, font=font(role), fill=fill, anchor=anchor)
 
     def paragraph(self, x, y, text, room, role="text", lines=9):
         """Wrapped text from baseline y. Returns the baseline after it."""
@@ -194,17 +146,11 @@ class Page:
         self.img.paste(fill, (x0, y0, x1, y1), CHECKER.crop((x0, y0, x1, y1)))
 
     def rule(self, x0, y, x1):
-        """A dividing line: thin, or a checker band in the pixel theme."""
-        if self.t.pixel:
-            self.checker((x0, y, x1, y + 2))
-        else:
-            self.d.line((x0, y, x1, y), fill=0)
+        """A thin dividing line."""
+        self.d.line((x0, y, x1, y), fill=0)
 
     def card(self, box, main=False):
-        """A box; the screen's main one gets mynx's hard shadow in the pixel theme."""
-        x0, y0, x1, y1 = box
-        if main and self.t.pixel:
-            self.checker((x0 + 4, y0 + 4, x1 + 5, y1 + 5))
+        """A box with a white inside. (main is kept for app files written for the old themes.)"""
         self.d.rectangle(box, fill=1, outline=0, width=2)
 
     def logo(self, x, y, scale, shadow=True, fill=0):
@@ -227,55 +173,36 @@ class Page:
         """Black bar: title left; clock, Wi-Fi and battery right."""
         self.d.rectangle((0, 0, W, HEAD - 2), fill=0)
         right = self.status(W - MARGIN, 17, status, 1)
-        x = MARGIN
-        if icon and self.t.pixel:
-            self.icon(icon, x, 1, 1)
-            x += 28
-        self.text(x, 17, title, "head", 1, width=right - x - MARGIN)
+        self.text(MARGIN, 17, title, "head", 1, width=right - 2 * MARGIN)
 
     def status(self, right, base, status, fill):
         """Clock, Wi-Fi and battery, ending at `right`. Returns its left edge."""
         d, x = self.d, right
         if status.get("battery") is not None:
             x -= 26
-            if self.t.pixel:
-                d.rectangle((x, base - 11, x + 20, base), outline=fill, width=2)
-                d.rectangle((x + 21, base - 7, x + 23, base - 4), fill=fill)
-                for k in range(round(4 * status["battery"] / 100)):
-                    d.rectangle((x + 3 + 4 * k, base - 8, x + 5 + 4 * k, base - 3), fill=fill)
-            else:
-                d.rectangle((x, base - 11, x + 22, base), outline=fill)
-                d.rectangle((x + 23, base - 8, x + 25, base - 3), fill=fill)
-                level = round(18 * status["battery"] / 100)
-                if level:
-                    d.rectangle((x + 2, base - 9, x + 1 + level, base - 2), fill=fill)
+            d.rectangle((x, base - 11, x + 22, base), outline=fill)
+            d.rectangle((x + 23, base - 8, x + 25, base - 3), fill=fill)
+            level = round(18 * status["battery"] / 100)
+            if level:
+                d.rectangle((x + 2, base - 9, x + 1 + level, base - 2), fill=fill)
             x -= 10
         bars = status.get("bars")
         x -= 18
         for i in range(4):
-            if self.t.pixel:
-                h = 3 + 3 * i
-                box = (x + 5 * i, base - h + 1, x + 5 * i + 2, base)
-                if bars is not None and i < bars:
-                    d.rectangle(box, fill=fill)
-                else:
-                    d.rectangle((box[0], base - 1, box[2], base), fill=fill)
+            box = (x + i * 5, base - 2 - i * 3, x + i * 5 + 2, base)
+            if bars is not None and i < bars:
+                d.rectangle(box, fill=fill)
             else:
-                box = (x + i * 5, base - 2 - i * 3, x + i * 5 + 2, base)
-                if bars is not None and i < bars:
-                    d.rectangle(box, fill=fill)
-                else:
-                    d.rectangle((box[0], base - 1, box[2], base), fill=fill)
+                d.rectangle((box[0], base - 1, box[2], base), fill=fill)
         clock = status.get("clock", "")
         if clock:
-            role = "small" if self.t.pixel else "head"
-            x -= 8 if self.t.pixel else 10
-            self.text(x, base, clock, role, fill, "rs")
-            x -= round(font(role).getlength(clock))
+            x -= 10
+            self.text(x, base, clock, "head", fill, "rs")
+            x -= round(font("head").getlength(clock))
         return x
 
     def footer(self, left, right=""):
-        self.d.line((0, FOOT, W, FOOT), fill=0, width=self.t.line)
+        self.d.line((0, FOOT, W, FOOT), fill=0)
         used = width(right, "small") + MARGIN if right else 0
         self.text(MARGIN, H - 5, left, "small", width=W - 2 * MARGIN - used)
         if right:
@@ -289,13 +216,11 @@ class Page:
         return 1
 
     def row(self, i, text, right="", selected=False, struck=False, x=0, w=W, top=HEAD + 2, indent=0):
-        """One list row: black when selected (and marked with ▶ in the pixel theme)."""
+        """One list row: black when selected."""
         y = top + i * ROW
         ink = self.bar(y, selected, x, w)
-        base = y + (16 if self.t.pixel else 17)
-        if selected and self.t.pixel:
-            self.text(x + 4, base - 1, "▶", "small", ink)
-        left = x + (20 if self.t.pixel else MARGIN) + indent
+        base = y + 17
+        left = x + MARGIN + indent
         used = 0
         if right:
             used = width(clean(right), "small") + MARGIN
@@ -304,23 +229,17 @@ class Page:
         self.text(left, base, text, "row", ink)
         if struck:
             length = width(text, "row")
-            mid = base - (5 if self.t.pixel else 5)
-            self.d.line((left, mid, left + length, mid), fill=ink, width=self.t.line)
+            self.d.line((left, base - 5, left + length, base - 5), fill=ink)
         return left
 
     def label(self, x, y, text, right=W - MARGIN):
-        """A section label: spaced capitals and a checker rule in the pixel theme."""
-        if self.t.pixel:
-            text = " ".join(text.upper())
-            self.text(x, y, text, "label")
-            self.checker((x + width(text, "label") + 6, y - 6, right, y - 4))
-        else:
-            self.text(x, y, text, "small")
-            self.d.line((x + width(text, "small") + 6, y - 5, right, y - 5), fill=0)
+        """A section label with a thin rule after it."""
+        self.text(x, y, text, "small")
+        self.d.line((x + width(text, "small") + 6, y - 5, right, y - 5), fill=0)
 
     def icon(self, name, x, y, fill):
         """A 20x20 icon with its top left corner at x, y: a built-in name or block art."""
-        art = BLOCKS.get(name, name) if self.t.pixel or name not in LINE_ICONS else None
+        art = None if name in LINE_ICONS else BLOCKS.get(name, name)
         if art is None:
             LINE_ICONS[name](self.d, x, y, fill)
         elif "\n" in art:
@@ -372,77 +291,17 @@ def _system(d, x, y, fill):
     d.ellipse((x + 7, y + 7, x + 12, y + 12), fill=1 - fill)
 
 
-LINE_ICONS = {"notes": _notes, "journal": _journal, "calendar": _calendar, "todo": _todo,
-              "wifi": _wifi, "system": _system}
+def _folder(d, x, y, fill):
+    d.polygon((x + 1, y + 4, x + 7, y + 4, x + 9, y + 6, x + 18, y + 6, x + 18, y + 17, x + 1, y + 17),
+              outline=fill, width=2)
+    d.line((x + 2, y + 9, x + 17, y + 9), fill=fill, width=2)
 
-# 10 x 10 cells of 2 px: mynx's block icons (a 20-unit grid, filled, no curves)
+
+LINE_ICONS = {"notes": _notes, "journal": _journal, "calendar": _calendar, "todo": _todo,
+              "wifi": _wifi, "system": _system, "folder": _folder}
+
+# 10 x 10 cells of 2 px, for icons without a line drawing
 BLOCKS = {
-    "notes": """
-.########.
-.#......#.
-.#.####.#.
-.#......#.
-.#.####.#.
-.#......#.
-.#.##...#.
-.#......#.
-.########.
-""",
-    "journal": """
-.########.
-.###....#.
-.###.##.#.
-.###....#.
-.###.##.#.
-.###....#.
-.###....#.
-.###....#.
-.########.
-""",
-    "calendar": """
-..#....#..
-##########
-##########
-#........#
-#.##.##..#
-#........#
-#.##.##.##
-#.......##
-##########
-""",
-    "todo": """
-#########.
-#.......#.
-#......###
-#.....##.#
-#.#..##..#
-#.####...#
-#..##....#
-#........#
-##########
-""",
-    "wifi": """
-..........
-..######..
-.##....##.
-##..##..##
-...####...
-..##..##..
-..........
-....##....
-....##....
-""",
-    "system": """
-....##....
-.#.####.#.
-..######..
-.###..###.
-####..####
-.###..###.
-..######..
-.#.####.#.
-....##....
-""",
     "settings": """
 ##########
 ..........

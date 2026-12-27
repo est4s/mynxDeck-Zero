@@ -154,47 +154,50 @@ assert len(store.notes()) == 1 and os.listdir(store.NOTES + "/.trash"); send(ESC
 send("j"); is_(Editor); send(ESC); is_(Home); assert not os.path.exists(store.journal_path(today))
 send("j", "It works."); shot("journal"); send(ESC); assert store.read(store.journal_path(today)).endswith("\n\nIt works.")
 
-send("w"); until(lambda: top().nets, "scan"); shot("wifi")
+send("s", ENTER); is_(Wifi); until(lambda: top().nets, "scan"); shot("wifi")  # Wi-Fi is in System
 send(DOWN, DOWN, ENTER); is_(Prompt); send("bad"); shot("password"); send(ENTER); until(lambda: type(top()) is Message, "refusal"); shot("wrong")
 send(ESC); is_(Wifi); send(ENTER, "good", ENTER); until(lambda: type(top()) is Wifi, "join")
 send(DOWN, ENTER); until(lambda: type(top()) is Wifi, "known"); send(UP, UP, ENTER); until(lambda: type(top()) is Wifi, "open")
 assert calls == [("Library", "bad"), ("Library", "good"), "u2", ("Café Regatta", "")], calls
-send(ESC); is_(Home)
+send(ESC); is_(System); send(ESC); is_(Home)
 
-send("s", DOWN, ENTER, DOWN, *[RIGHT] * 16); assert d.battery.life == 8; d.battery.used = 3 * 3600; d.battery.save(); shot("system")
+send("s", DOWN, DOWN, ENTER, DOWN, *[RIGHT] * 16); assert d.battery.life == 8; d.battery.used = 3 * 3600; d.battery.save(); shot("system")
 assert d.battery.percent() in (62, 63); send(DOWN, ENTER); done(); assert not d.clean; send(ESC)
 shot("home"); send(ESC); is_(StandBy); shot("standby"); send("x"); is_(Home); assert type(top()) is Home
 b = store.Battery(); assert b.cut > 3 * 3600 - 5 and b.percent() in (62, 63)  # as after a power cut
 
-# --- settings, themes and app files
-send("s", ENTER); is_(apps.Settings); shot("settings")
+# --- settings, the menu and app files
+send("s", DOWN, ENTER); is_(apps.Settings); shot("settings")
+send(RIGHT); assert ui.face == "jetbrains" and "font = jetbrains" in store.read(store.Settings.PATH)
+assert "theme" not in store.read(store.Settings.PATH) and "app." not in store.read(store.Settings.PATH)
+shot("settings-jetbrains"); send(LEFT); assert ui.face == "courier"; send(RIGHT)
+send(DOWN, ENTER); assert panel.angle == 270 and d.flipped(); send(ENTER); assert panel.angle == 90
+send(DOWN); assert top().at == 0
+send(ESC, ESC); is_(Home); shot("home-jetbrains")
+
+import menu
 ids = [a.id for a in d.apps]
-assert ids[:5] == ["notes", "journal", "calendar", "todo", "wifi"] and ids[-1] == "system", ids
-assert {"shell", "timer", "good", "bad"} <= set(ids), ids
+assert ids[:4] == ["notes", "journal", "calendar", "todo"] and "wifi" not in ids and ids[-1] == "system", ids
+assert {"shell", "timer", "good", "bad", "letters", "blocks"} <= set(ids), ids
 app = {a.id: a for a in d.apps}
 assert "SyntaxError, line 2" in app["bad"].error and not app["good"].error and app["good"].key == "g"
-shown = [a.id for a in d.shown_apps()]
-assert "good" in shown and not {"shell", "timer", "bad"} & set(shown), shown
-def goto(app_id):
-    top().at = next(i for i, (k, v) in enumerate(top().rows()) if k == "app" and v.id == app_id); done()
-goto("bad"); shot("settings-broken"); send(ENTER); assert not d.app_on(app["bad"])
-goto("shell"); send(ENTER); assert d.app_on(app["shell"])
-goto("timer"); send(ENTER); assert d.app_on(app["timer"])
-top().at = 0; send(RIGHT); assert ui.theme.name == "pixel"
-assert "theme = pixel" in store.read(store.Settings.PATH) and "app.shell = on" in store.read(store.Settings.PATH)
-shot("settings-pixel")
-send(DOWN, ENTER); assert panel.angle == 270 and d.flipped(); send(ENTER); assert panel.angle == 90
-send(UP, UP); assert top().at == len(top().rows()) - 1  # wraps, skipping the label
-send(ESC, ESC); is_(Home); shot("home-pixel")
-assert [a.key for a in d.shown_apps()] == ["n", "j", "c", "t", "w", "b", "l", "x", "m", "g", "s"], [a.key for a in d.shown_apps()]
+m = d.menu; root = m.root.items
+def names(items): return [m.name(i) for i in items]
+assert names(root) == ["Notes", "Journal", "Calendar", "To-do", "Apps", "Games", "System"], names(root)
+assert root[4].items == ["shell", "timer", "bad", "good"] and root[5].items == ["blocks", "letters"]
+assert m.keys(root) == ["n", "j", "c", "t", "a", "g", "s"], m.keys(root)
+assert "folder: Apps\n  shell\n" in store.read(menu.PATH)
+send("a"); assert top().path and top().folder is root[4]; shot("home-apps")
 send("g"); assert type(top()).__module__ == "deck_app_good"; shot("good"); send(ESC); is_(Home)
+top().at = 2; send(ENTER); is_(Message); assert "SyntaxError" in top().text; send(ESC)   # the broken one
+send(ESC); assert not top().path; send(LEFT); assert not top().path
 
 # the word game
 lt = sys.modules["deck_app_letters"]
 assert lt.score("speed", "crepe") == [0, 1, 2, 1, 0] and lt.score("eerie", "there") == [1, 0, 1, 0, 2]
 assert lt.score("crane", "crane") == [2] * 5 and len(lt.ANSWERS) > 2000 and "crane" in lt.ALLOWED
 assert all(len(w) == 5 and w in lt.ALLOWED for w in lt.ANSWERS) and len(set(lt.ANSWERS)) == len(lt.ANSWERS)
-send("l"); w = top(); assert type(w).__module__ == "deck_app_letters" and w.answer in lt.ANSWERS
+send("g", "l"); w = top(); assert type(w).__module__ == "deck_app_letters" and w.answer in lt.ANSWERS
 w.answer = "crane"
 send("sto", BACKSPACE, "ole"); assert w.typed == "stole"; send("x"); assert w.typed == "stole"
 send(ENTER); assert w.guesses == ["stole"]
@@ -249,7 +252,7 @@ assert json.load(open(bl.App.PATH))["game"] is None and json.load(open(bl.App.PA
 shot("blocks-over"); send(ESC); is_(Home)
 
 # the shell: a real bash
-send("x"); sh = sys.modules["deck_app_shell"]
+send(ESC, "a", "x"); sh = sys.modules["deck_app_shell"]
 def term(): 
     with sh.session.lock: return "\n".join(sh.session.screen.display)
 send("echo hi-$((6*7))\r"); until(lambda: "hi-42" in term(), "shell output"); shot("shell")
@@ -266,6 +269,43 @@ assert not sh.session.alive
 send("m"); t = top(); send(*[DOWN] * 24); assert t.minutes == 1; send(ENTER); assert t.every == 1
 n = panel.updates; time.sleep(2.6); assert panel.updates >= n + 2, (n, panel.updates)
 shot("timer"); send(ENTER); assert t.every is None and t.left is not None; send(BACKSPACE, ESC); is_(Home)
+send(ESC); h = top(); assert not h.path
+
+# editing the menu, like a file manager
+send(TAB); assert h.editing; shot("home-edit")
+h.at = 5; send(FN_UP); assert names(root) == ["Notes", "Journal", "Calendar", "To-do", "Games", "Apps", "System"]
+h.at = 0; send("x"); assert h.cut == "notes"; shot("home-cut")
+h.at = 4; send(ENTER); assert h.folder.name == "Games"; send("v")
+assert names(root)[:3] == ["Journal", "Calendar", "To-do"] and root[3].items == ["blocks", "notes", "letters"]
+assert h.cut is None and h.at == 1
+send(FN_UP); assert root[3].items == ["notes", "blocks", "letters"]
+send(FN_UP); assert not h.path and names(root)[3:5] == ["Notes", "Games"] and h.at == 3, "out of the folder"
+send("n"); is_(Prompt); send("Tools", ENTER); is_(Home); assert names(root)[3:6] == ["Notes", "Tools", "Games"] and h.at == 4
+send("r", DELETE, "Kit", ENTER); assert root[4].name == "Kit" and "folder: Kit" in store.read(menu.PATH)
+h.at = 6; send(ENTER); assert h.folder.name == "Apps"; h.at = 0; send("x", ESC); assert not h.path
+h.at = 4; send(ENTER, "v"); assert root[4].items == ["shell"] and "shell" not in root[6].items; shot("home-kit")
+send(ESC); h.at = 4; send("x", ENTER, "v"); assert "inside itself" in h.note and h.cut is root[4]; send(ESC)
+send(TAB); assert not h.editing and h.cut is None; send(TAB)
+h.at = 4; send(BACKSPACE); is_(Confirm); assert "1 item in it" in top().text; send(ENTER)
+assert names(root)[3:6] == ["Notes", "Shell", "Games"] and root[4] == "shell", names(root)
+h.at = len(root) - 1; send(FN_UP); assert root[-1] == "system" and "stays" in h.note
+send("x"); assert h.cut is None and "can't" in h.note
+send(BACKSPACE); assert "Only folders" in h.note and root[-1] == "system"
+send("r"); assert "Only folders" in h.note
+h.at = len(root) - 2; send(FN_DOWN); assert root[-1] == "system", "nothing goes after System"
+h.at = 0; send("n", "Empty", ENTER); e = root[1]; assert e.name == "Empty" and not e.items
+send(ENTER); shot("home-empty"); send(ESC, BACKSPACE, ENTER); assert "Empty" not in names(root)
+saved = store.read(menu.PATH)
+again = menu.Menu(d.apps); assert menu.dump(again.root) == menu.dump(m.root) and store.read(menu.PATH) == saved
+send(TAB); assert not h.editing
+send("n"); is_(Notes); send(ESC); is_(Home)   # the shortcut follows Notes to its new place
+# a menu file edited by hand: unknown, repeated and misplaced entries are tidied
+store.write(tmp + "/m.txt", "folder: Fun\n  blocks\n  nonsense\n  system\nwifi\nblocks\nnotes\n    journal\n")
+hand = menu.Menu(d.apps, tmp + "/m.txt")
+assert hand.root.items[0].items == ["blocks"] and hand.root.items[-1] == "system"
+text = "".join(menu.dump(hand.root)); assert "wifi" not in text and text.count("blocks") == 1, text
+assert "journal" in hand.root.items and any(isinstance(i, menu.Folder) and i.name == "Games" for i in hand.root.items)
+assert [i for i in hand.root.items if isinstance(i, menu.Folder) and i.name == "Games"][0].items == ["letters"]
 
 send("n"); panel.img = None
 def boom(key): raise RuntimeError("test")
@@ -279,13 +319,14 @@ assert any(n[3] == "Typed just before the end" for n in store.notes())
 assert not json.load(open(store.Battery.PATH))["running"]
 panel.close()
 
-# every screen, in both themes
+# every screen, in both fonts
 from PIL import Image, ImageDraw
 d.screens = d.screens[:1]
 w = Wifi.__new__(Wifi); Screen.__init__(w, d); w.nets, w.at, w.on, w.note = [dict(n) for n in NETS], 2, True, ""
-for name in ui.THEMES:
+h = Home(d); h.editing = True; h.cut = d.menu.root.items[0]
+for name in ui.FACES:
     ui.use(name)
-    screens = [("boot", apps.Boot(d)), ("home", Home(d)), ("notes", Notes(d)), ("editor", apps.journal(d)),
+    screens = [("boot", apps.Boot(d)), ("home", Home(d)), ("home-edit", h), ("notes", Notes(d)), ("editor", apps.journal(d)),
                ("calendar", CalendarApp(d)), ("day", Day(d, today)), ("todo", Todo(d)), ("wifi", w),
                ("password", Prompt(d, "Library", "Password", None, value="correct-horse")),
                ("delete", Confirm(d, "Delete note", "Shopping", None, "delete")),
@@ -300,6 +341,6 @@ for name in ui.THEMES:
             x, y = 10 + (i % 2) * 426, 10 + (i // 2) * 274
             dr.text((x, y + 4), n, fill=0); sheet.paste(img.convert("L"), (x, y + 20))
         sheet.save(f"{SHOTS}/gallery-{name}-{k // 8 + 1}.png")
-print("both themes drawn")
+print("both fonts drawn")
 if panel.times: print(f"{len(panel.times)} updates, avg {sum(panel.times)/len(panel.times):.2f}s, max {max(panel.times):.2f}s")
 print("ALL PASSED")

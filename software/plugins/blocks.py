@@ -16,7 +16,7 @@ import appkit as kit
 
 NAME = "Blocks"
 KEY = "b"
-ON = True
+FOLDER = "Games"
 ICON = """
 ....##....
 ....##....
@@ -274,7 +274,7 @@ class App(kit.Screen):
 
         # the left panel: score
         x = kit.MARGIN
-        p.text(x, 30, NAME, "text" if kit.ui.theme.pixel else "big")
+        p.text(x, 30, NAME, "big")
         for i, (label, value) in enumerate((("Score", g.score), ("Lines", g.lines), ("Level", g.level))):
             y = 64 + i * 48
             p.label(x, y, label, right=X0 - 16)

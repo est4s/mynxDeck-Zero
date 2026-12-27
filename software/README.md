@@ -18,13 +18,31 @@ Not in this folder: `~/deck/lib`, the pip packages `segno`, `recurring-ical-even
 `python3-dateutil`, `python3-pil`, `python3-smbus2`, `python3-spidev` and `python3-lgpio` come
 from the system. The fonts are in `fonts/`, each with its licence (SIL OFL 1.1).
 
-## Themes, settings and apps
+## The menu
 
-System > Settings switches the theme (Classic, or Pixel in mynx's style), turns the picture
-upside down, and turns apps on and off; an app that is off is left off the home screen.
-The choices are kept in `~/deck/data/settings.txt`, which can also be edited by hand.
+The home screen's menu starts as Notes, Journal, Calendar, To-do, the folders Apps (Shell,
+Timer) and Games (Letters, Blocks), and System, which holds Wi-Fi, Settings, the battery,
+Restart and Power off.
 
-Two games come on: Letters (a word a day) and Blocks. Shell and Timer are off at first. Your own apps go in `~/deck-apps/`: see [APPS.md](APPS.md).
+**Tab** on the home screen edits the menu, like a file manager:
+
+| Key | Does |
+|---|---|
+| Fn+Up/Down | move the item; at the top or bottom of a folder, out of it |
+| x, then v | cut the item, then paste it after the one chosen (open a folder first to put it inside) |
+| n | new folder |
+| r | rename a folder |
+| Backspace | delete a folder; what was in it goes where the folder was |
+| Tab or Esc | done |
+
+System stays last and can't be moved, renamed or changed. Items can be moved but not deleted.
+The menu is kept in `~/deck/data/menu.txt`, which can be edited by hand while the deck is stopped.
+New app files appear in the Apps folder (see [APPS.md](APPS.md) for your own).
+
+## Settings
+
+System > Settings chooses the font (Courier Prime or JetBrains Mono) and turns the picture
+upside down. The choices are kept in `~/deck/data/settings.txt`, which can also be edited by hand.
 
 ## Online calendar
 
@@ -37,7 +55,7 @@ Anyone with that address can read the calendar, so treat it like a password.
 | Where | Keys |
 |---|---|
 | Everywhere | Esc back (on the home screen: stand-by clock) |
-| Home | arrows + Enter, or the letter beside the app |
+| Home | arrows + Enter, or the letter beside the item; Left/Esc leaves a folder; Tab edits the menu |
 | Writing | arrows, Fn+Up/Down page, Fn+Left/Right line start/end, Shift+Backspace delete forward |
 | Accents | Fn + a q o u s g i c e = ä å ö ü ş ğ ı ç é |
 | Notes list | type to search, Tab = QR code for your phone, Backspace deletes (to `~/notes/.trash`) |
@@ -50,7 +68,7 @@ Anyone with that address can read the calendar, so treat it like a password.
 ## Files on the Pi
 
 `~/notes/*.txt` (journal days are `journal-DATE.txt`), and in `~/deck/data`: `events.txt`, `todo.txt`,
-`calendars.txt`, `battery.json`, `settings.txt`, and `apps/` for app files' data. Plain text;
+`calendars.txt`, `battery.json`, `settings.txt`, `menu.txt`, and `apps/` for app files' data. Plain text;
 safe to edit while the deck is stopped.
 
 ## Battery

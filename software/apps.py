@@ -1,7 +1,7 @@
 """The built-in apps. Each is a Screen: draw() makes the picture, key() handles a key.
 
 self.deck is the shell (deck.py): open/close screens, status, background work.
-Fonts are named by role (see ui.py), so every screen follows the theme.
+Fonts are named by role (see ui.py), so every screen follows the font chosen in Settings.
 """
 import os
 import socket
@@ -10,6 +10,7 @@ import time
 from calendar import Calendar as MonthGrid
 from datetime import date, datetime, timedelta
 
+import menu as menu_
 import store
 import ui
 import wifi
@@ -95,13 +96,7 @@ class Confirm(Message):
     def draw(self):
         p = Page()
         p.header(self.title, self.deck.status())
-        if p.t.pixel:
-            rows = ui.wrap(ui.clean(self.text), (W - 48) // 9)[:3]
-            p.card((MARGIN, 44, W - 12, 64 + 24 * len(rows)), main=True)
-            for i, (_, row) in enumerate(rows):
-                p.text(20, 72 + 24 * i, row, "title")
-        else:
-            p.paragraph(MARGIN, 60, self.text, W - 2 * MARGIN, lines=6)
+        p.paragraph(MARGIN, 60, self.text, W - 2 * MARGIN, lines=6)
         p.footer(self.foot)
         return p.img
 
@@ -123,10 +118,10 @@ class Prompt(Screen):
     def draw(self):
         p = Page()
         p.header(self.title, self.deck.status())
-        p.text(MARGIN, 60, self.label, "label" if p.t.pixel else "small", width=W - 2 * MARGIN)
+        p.text(MARGIN, 60, self.label, "small", width=W - 2 * MARGIN)
         cols = (W - 4 * MARGIN) // CHAR
         rows = ui.wrap(self.value + "_", cols)[-4:]
-        p.card((MARGIN, 72, W - MARGIN - (4 if p.t.pixel else 0), 72 + 24 * len(rows) + 8), main=True)
+        p.card((MARGIN, 72, W - MARGIN, 72 + 24 * len(rows) + 8))
         for i, (_, row) in enumerate(rows):
             p.text(2 * MARGIN, 94 + 24 * i, row)
         p.footer(self.hint)
@@ -150,23 +145,82 @@ class Prompt(Screen):
 # --- home ------------------------------------------------------------------
 
 class Home(Screen):
+    """The clock and what's coming up, beside the menu of apps and folders.
+
+    Tab turns on editing: move items (Fn+Up/Down, and out of a folder at its ends),
+    cut and paste them into other folders, and make, rename and delete folders.
+    """
+    EDIT_KEYS = [("up/down", "choose"), ("enter/esc", "in/out of folder"), ("fn+up/down", "move"),
+                 ("x", "cut"), ("v", "paste here"),
+                 ("n", "new folder"), ("r", "rename folder"), ("bksp", "delete folder"),
+                 ("tab", "done")]
+
     def __init__(self, deck):
         super().__init__(deck)
         self.at = 0
+        self.path = []        # (folder, at) of each folder we came through
+        self.editing, self.cut, self.note = False, None, ""
+
+    @property
+    def folder(self):
+        return self.path[-1][0] if self.path else self.deck.menu.root
+
+    def items(self):
+        return self.folder.items
+
+    def selected(self):
+        items = self.items()
+        return items[self.at] if items else None
+
+    # drawing
 
     def draw(self):
-        p, now, split = Page(), datetime.now(), 236 if ui.theme.pixel else 238
-        if p.t.pixel:
-            p.text(6, 60, f"{now:%H:%M}", "clock")
-            p.text(8, 90, f"{now:%a} {now.day} {now:%B}", "day")
-            p.rule(MARGIN, 104, split - 12)
-            y, step, gap = 132, 44, 18
+        p, now, split = Page(), datetime.now(), 238
+        if self.editing:
+            self.draw_help(p, split)
         else:
-            p.text(MARGIN, 54, f"{now:%H:%M}", "clock")
-            p.text(MARGIN + 2, 80, f"{now:%A}", "day")
-            p.text(MARGIN + 2, 102, f"{now.day} {now:%B %Y}", "date")
-            p.rule(MARGIN, 114, split - 14)
-            y, step, gap = 133, 42, 19
+            self.draw_day(p, now, split)
+        p.d.line((split, 0, split, H), fill=0)
+
+        menu, items = self.deck.menu, self.items()
+        y0 = 0
+        if self.path:  # a folder: its name on top
+            y0 = 26
+            p.text(split + 10, 18, "‹ " + self.folder.name, "title", width=W - split - 18)
+            p.d.line((split, y0 - 2, W, y0 - 2), fill=0)
+        self.at = max(0, min(self.at, len(items) - 1))
+        tall = max(30, min(40, (H - y0) // max(1, len(items))))
+        rows = (H - y0) // tall
+        top = ui.window(self.at, len(items), rows)
+        keys = menu.keys(items)
+        for i, item in enumerate(items[top:top + rows]):
+            n = top + i
+            y = y0 + i * tall
+            ink = p.bar(y, n == self.at, split + 1, W - split - 1, tall - 1)
+            folder = isinstance(item, menu_.Folder)
+            app = None if folder else menu.apps[item]
+            p.icon("folder" if folder else app.icon or "notes", split + 14, y + (tall - 20) // 2, ink)
+            p.text(split + 46, y + tall // 2 + 7, menu.name(item), "name", ink, width=W - split - 70)
+            if self.editing:
+                right = "›" if folder else ""
+            else:
+                right = "!" if app and app.error else keys[n]
+            p.text(W - 10, y + tall // 2 + 6, right, "small", ink, "rs")
+            if self.cut is not None and item is self.cut:
+                for x in range(split + 4, W - 4, 6):  # a dashed line under the cut item
+                    p.d.line((x, y + tall - 4, x + 2, y + tall - 4), fill=ink)
+        if not items:
+            p.text(split + 14, y0 + 24, "Empty folder", "small")
+        if top + rows < len(items):
+            p.d.polygon([(W - 14, H - 6), (W - 6, H - 6), (W - 10, H - 2)], fill=0)
+        return p.img
+
+    def draw_day(self, p, now, split):
+        p.text(MARGIN, 54, f"{now:%H:%M}", "clock")
+        p.text(MARGIN + 2, 80, f"{now:%A}", "day")
+        p.text(MARGIN + 2, 102, f"{now.day} {now:%B %Y}", "date")
+        p.rule(MARGIN, 114, split - 14)
+        y, step, gap = 133, 42, 19
         events = self.deck.calendar.upcoming(now, 2)
         for day, at, title in events:
             p.text(MARGIN, y, when(day, at, now.date()), "small")
@@ -177,37 +231,106 @@ class Home(Screen):
         left = sum(not done for done, _ in store.todos())
         p.text(MARGIN, H - 6, f"{left} to do" if left else "All done", "small")
         p.status(split - 12, H - 6, dict(self.deck.status(), clock=""), 0)
-        p.d.line((split, 0, split, H), fill=0, width=p.t.line)
-        apps = self.deck.shown_apps()
-        self.at = min(self.at, len(apps) - 1)
-        tall = max(30, min(40, H // max(1, len(apps))))
-        rows = H // tall
-        top = ui.window(self.at, len(apps), rows)
-        for i, app in enumerate(apps[top:top + rows]):
-            y = i * tall + (1 if p.t.pixel else 0)
-            ink = p.bar(y, top + i == self.at, split + 1, W - split - 1, tall - 1)
-            p.icon(app.icon or "notes", split + (12 if p.t.pixel else 14), y + (tall - 20) // 2, ink)
-            p.text(split + (42 if p.t.pixel else 46), y + tall // 2 + 7, app.name, "name", ink,
-                   width=W - split - 66)
-            p.text(W - 10, y + tall // 2 + 6, app.key, "small", ink, "rs")
-        if top + rows < len(apps):
-            p.d.polygon([(W - 14, H - 6), (W - 6, H - 6), (W - 10, H - 2)], fill=0)
-        return p.img
+
+    def draw_help(self, p, split):
+        p.d.rectangle((0, 0, split, HEAD - 2), fill=0)
+        p.text(MARGIN, 17, "Editing the menu", "head", 1)
+        for i, (keys, what) in enumerate(self.EDIT_KEYS):
+            y = 44 + i * 19
+            p.text(MARGIN, y, keys, "small")
+            p.text(112, y, what, "small")
+        note = self.note or (f"Cut: {self.deck.menu.name(self.cut)}" if self.cut is not None else "")
+        if note:
+            p.rule(MARGIN, 200, split - 14)
+            p.text(MARGIN, 222, note, "small", width=split - 2 * MARGIN)
+
+    # keys
 
     def key(self, key):
-        apps = self.deck.shown_apps()
-        letters = [a.key for a in apps]
-        if key == UP:
-            self.at = (self.at - 1) % len(apps)
-        elif key == DOWN:
-            self.at = (self.at + 1) % len(apps)
+        items, item = self.items(), self.selected()
+        c = char(key).lower()
+        self.note = ""
+        if key == UP and items:
+            self.at = (self.at - 1) % len(items)
+        elif key == DOWN and items:
+            self.at = (self.at + 1) % len(items)
+        elif key in (ENTER, RIGHT) and isinstance(item, menu_.Folder):
+            self.path.append((item, self.at))
+            self.at = 0
+        elif key in (ESC, LEFT) and self.path:
+            _, self.at = self.path.pop()
+        elif key == TAB:
+            self.editing, self.cut = not self.editing, None
+        elif self.editing:
+            if key == ESC:
+                self.editing, self.cut = False, None
+            else:
+                self.edit(key, c, item)
         elif key == ESC:
             self.deck.stand_by()
-        elif key in (ENTER, RIGHT):
-            self.deck.launch(apps[self.at])
-        elif char(key) and char(key).lower() in letters:
-            self.at = letters.index(char(key).lower())
-            self.deck.launch(apps[self.at])
+        elif key in (ENTER, RIGHT) and item is not None:
+            self.deck.launch(self.deck.menu.apps[item])
+        elif c and c in self.deck.menu.keys(items):
+            self.at = self.deck.menu.keys(items).index(c)
+            item = items[self.at]
+            if isinstance(item, menu_.Folder):
+                self.path.append((item, self.at))
+                self.at = 0
+            else:
+                self.deck.launch(self.deck.menu.apps[item])
+
+    def edit(self, key, c, item):
+        menu, folder = self.deck.menu, self.folder
+        folder_item = isinstance(item, menu_.Folder)
+        if key in (FN_UP, FN_DOWN) and item is not None:
+            step = -1 if key == FN_UP else 1
+            if menu.fixed(item):
+                self.note = "System stays where it is"
+                return
+            to = menu.move(folder, self.at, step)
+            if to is not None:
+                self.at = to
+            elif self.path:  # at the end of a folder: out of it
+                parent = self.path[-2][0] if len(self.path) > 1 else menu.root
+                self.path.pop()
+                self.at = menu.move_out(folder, self.at, parent, step)
+        elif c == "x" and item is not None:
+            if menu.fixed(item):
+                self.note = "System can't be moved"
+            else:
+                self.cut = item
+        elif c == "v" and self.cut is not None:
+            if menu.inside(folder, self.cut):
+                self.note = "A folder can't go inside itself"
+                return
+            self.at = menu.put(self.cut, folder, self.at + 1 if self.items() else 0)
+            self.cut = None
+        elif c == "n":
+            at = self.at + 1 if self.items() else 0
+            self.deck.open(Prompt(self.deck, "New folder", "Name of the new folder",
+                                  lambda name: setattr(self, "at", menu.new_folder(folder, at, name))))
+        elif c == "r":
+            if folder_item:
+                def rename(name):
+                    item.name = name.strip()
+                    menu.save()
+                self.deck.open(Prompt(self.deck, "Rename folder", "New name", rename, value=item.name))
+            else:
+                self.note = "Only folders can be renamed"
+        elif key == BACKSPACE:
+            if folder_item:
+                at = self.at
+                n = len(item.items)
+                text = (f"Delete the folder {item.name}?" +
+                        (f" The {n} item{'s' if n != 1 else ''} in it will go where it is." if n else ""))
+
+                def remove():
+                    if self.cut is item:
+                        self.cut = None
+                    menu.remove_folder(folder, at)
+                self.deck.open(Confirm(self.deck, "Delete folder", text, remove, "delete"))
+            elif item is not None:
+                self.note = "Only folders can be deleted"
 
 
 def when(day, at, today):
@@ -225,15 +348,14 @@ class StandBy(Screen):
 
     def draw(self):
         p, now = Page(), datetime.now()
-        pixel = p.t.pixel
-        p.text(W // 2, 96 if pixel else 92, f"{now:%H:%M}", "huge", anchor="ms")
-        p.text(W // 2, 126 if pixel else 124, store.long_date(now), "day", anchor="ms")
+        p.text(W // 2, 92, f"{now:%H:%M}", "huge", anchor="ms")
+        p.text(W // 2, 124, store.long_date(now), "day", anchor="ms")
         p.rule(60, 138, W - 60)
-        y, events = 162 if pixel else 161, self.deck.calendar.upcoming(now, 3)
+        y, events = 161, self.deck.calendar.upcoming(now, 3)
         for day, at, title in events:
             p.text(MARGIN, y, when(day, at, now.date()), "small")
-            p.text(150 if pixel else 160, y, title, "title", width=W - 160 - MARGIN)
-            y += 20 if pixel else 23
+            p.text(160, y, title, "title", width=W - 160 - MARGIN)
+            y += 23
         if not events:
             p.text(W // 2, y + 10, "Nothing coming up", "title", anchor="ms")
         p.status(W - MARGIN, H - 5, dict(self.deck.status(), clock=""), 0)
@@ -249,11 +371,8 @@ class Boot(Screen):
 
     def draw(self):
         p = Page()
-        if p.t.pixel:
-            w, h = p.logo((W - 404 * 0.5) / 2, 42, 0.5)
-            p.text(W // 2, 42 + h + 30, "d e c k   m i n i", "day", anchor="ms")
-        else:
-            p.text(W // 2, 110, "deck", "off", anchor="ms")
+        w, h = p.logo((W - 404 * 0.5) / 2, 42, 0.5)
+        p.text(W // 2, 42 + h + 30, "deck mini", "day", anchor="ms")
         version = store.read("/etc/debian_version").strip().split(".")[0]
         s = os.statvfs(store.HERE)
         parts = [f"Debian {version}" if version else "", f"{s.f_bavail * s.f_frsize / 1e9:.0f} GB free",
@@ -484,11 +603,9 @@ class CalendarApp(Screen):
 
     def draw(self):
         p, cal, today = Page(), self.deck.calendar, date.today()
-        pixel = p.t.pixel
         p.header(f"{self.day:%B %Y}", self.deck.status(), "calendar")
         for i, name in enumerate("MTWTFSS"):
-            p.text(4 + i * self.CELL_W + 16, 40 if pixel else 38, name, "label" if pixel else "small",
-                   anchor="ms")
+            p.text(4 + i * self.CELL_W + 16, 38, name, "small", anchor="ms")
         for w, week in enumerate(MonthGrid().monthdatescalendar(self.day.year, self.day.month)):
             for i, day in enumerate(week):
                 if day.month != self.day.month:
@@ -496,24 +613,20 @@ class CalendarApp(Screen):
                 x, y = 4 + i * self.CELL_W, 43 + w * self.CELL_H
                 ink = 0
                 if day == self.day:
-                    if pixel:
-                        p.checker((x + 5, y + 4, x + self.CELL_W + 1, y + self.CELL_H + 1))
                     p.d.rectangle((x + 1, y, x + self.CELL_W - 2, y + self.CELL_H - 2), fill=0)
                     ink = 1
                 elif day == today:
-                    p.d.rectangle((x + 1, y, x + self.CELL_W - 2, y + self.CELL_H - 2), outline=0,
-                                  width=p.t.line)
+                    p.d.rectangle((x + 1, y, x + self.CELL_W - 2, y + self.CELL_H - 2), outline=0)
                 p.text(x + 16, y + 17, str(day.day), "grid", ink, "ms")
                 count = min(3, len(cal.on(day)))
                 for n in range(count):
                     left = x + 15 - 3 * (count - 1) + n * 6
                     p.d.rectangle((left, y + 20, left + 2, y + 22), fill=ink)
-        p.d.line((self.SPLIT, HEAD, self.SPLIT, FOOT), fill=0, width=p.t.line)
+        p.d.line((self.SPLIT, HEAD, self.SPLIT, FOOT), fill=0)
         x, width = self.SPLIT + 8, W - self.SPLIT - 12
-        p.text(x, 44 if pixel else 42, f"{self.day:%a} {self.day.day}" if pixel
-               else f"{self.day:%A} {self.day.day}", "subhead")
-        events, y = cal.on(self.day), 64 if pixel else 62
-        per_row = width // (10 if pixel else 11)
+        p.text(x, 42, f"{self.day:%A} {self.day.day}", "subhead")
+        events, y = cal.on(self.day), 62
+        per_row = width // 11
         for n, (at, title, _) in enumerate(events):
             rows = ui.wrap(ui.clean(title), per_row)
             if len(rows) > 2:
@@ -583,7 +696,7 @@ class Day(Screen):
             p.rule(0, HEAD + 122, W)
             p.paragraph(MARGIN, HEAD + 140, events[self.at][1], W - 2 * MARGIN, "title", 2)
             p.text(MARGIN, FOOT - 6, "your own event" if events[self.at][2]
-                   else "from your online calendar", "label" if p.t.pixel else "small")
+                   else "from your online calendar", "small")
         else:
             p.text(MARGIN, 60, "Nothing planned")
         p.footer("n: new  j: journal  bksp: delete")
@@ -628,20 +741,13 @@ class Todo(Screen):
             selected = top + i == self.at
             y = HEAD + 2 + i * ui.ROW
             ink = p.bar(y, selected)
-            if p.t.pixel:
-                p.d.rectangle((MARGIN, y + 4, MARGIN + 14, y + 18), outline=ink, width=2)
-                if done:
-                    p.d.rectangle((MARGIN + 4, y + 8, MARGIN + 10, y + 14), fill=ink)
-            else:
-                p.d.rectangle((MARGIN, y + 4, MARGIN + 14, y + 18), outline=ink, width=2)
-                if done:
-                    p.d.line((MARGIN + 3, y + 10, MARGIN + 6, y + 14, MARGIN + 12, y + 6), fill=ink, width=2)
-            text = ui.fit(text, W - 36 - MARGIN, "row")
-            p.text(36, y + (16 if p.t.pixel else 17), text, "row", ink)
+            p.d.rectangle((MARGIN, y + 4, MARGIN + 14, y + 18), outline=ink, width=2)
             if done:
-                end = 36 + ui.width(text, "row")
-                mid = y + (11 if p.t.pixel else 12)
-                p.d.line((36, mid, end, mid), fill=ink, width=p.t.line)
+                p.d.line((MARGIN + 3, y + 10, MARGIN + 6, y + 14, MARGIN + 12, y + 6), fill=ink, width=2)
+            text = ui.fit(text, W - 36 - MARGIN, "row")
+            p.text(36, y + 17, text, "row", ink)
+            if done:
+                p.d.line((36, y + 12, 36 + ui.width(text, "row"), y + 12), fill=ink)
         if not self.items:
             p.text(MARGIN, 60, "Nothing to do. Press n to add.", "row")
         p.footer("n: new  enter: done  c: clear", "bksp: delete")
@@ -769,8 +875,8 @@ class Wifi(Screen):
 # --- system and settings ---------------------------------------------------
 
 class System(Screen):
-    ROWS = ["Settings", "Battery is charged now", "Battery life", "Clean the screen", "Restart",
-            "Power off"]
+    ROWS = ["Wi-Fi", "Settings", "Battery is charged now", "Battery life", "Clean the screen",
+            "Restart", "Power off"]
 
     def __init__(self, deck):
         super().__init__(deck)
@@ -779,115 +885,90 @@ class System(Screen):
     def draw(self):
         p, b = Page(), self.deck.battery
         p.header("System", self.deck.status(), "system")
+        row = self.ROWS[self.at]
         for i, name in enumerate(self.ROWS):
-            right = ""
-            if i == 0:
-                right = f"{ui.theme.label} theme"
-            if i == 1:
-                right = f"{store.hours(b.used)} ago" if b.counting else "not set"
-            if i == 2:
-                right = f"‹ {b.life:g} h ›" if b.life else "‹ not set ›"
+            right = {"Wi-Fi": wifi_state(),
+                     "Settings": ui.label(),
+                     "Battery is charged now": f"{store.hours(b.used)} ago" if b.counting else "not set",
+                     "Battery life": f"‹ {b.life:g} h ›" if b.life else "‹ not set ›"}.get(name, "")
             p.row(i, name, right, i == self.at)
-        if self.at == 2 and b.cut:
+        if row == "Battery life" and b.cut:
             note = f"Power last ran out after {store.hours(b.cut)}"
-        elif self.at in (1, 2):
+        elif row.startswith("Battery"):
             note = "Charge is estimated from running time"
         else:
             synced = os.path.exists("/run/systemd/timesync/synchronized")
             note = socket.gethostname() + "  " + address() + ("" if synced else "  clock may be wrong")
-        p.text(MARGIN, 186, note, "small", width=W - 2 * MARGIN)
-        s = os.statvfs(store.HERE)
-        p.text(MARGIN, 204, f"up {store.hours(uptime())}  {temperature()}  {memory()}  "
-               f"{s.f_bavail * s.f_frsize / 1e9:.0f} GB free", "small", width=W - 2 * MARGIN)
-        p.footer({1: "enter: start counting from full",
-                  2: "left/right: change" + ("  enter: use last run" if b.cut else "")}
-                 .get(self.at, "enter: choose"))
+        p.text(MARGIN, 212, note, "small", width=W - 2 * MARGIN)
+        hint = {"Battery is charged now": "enter: start counting from full",
+                "Battery life": "left/right: change" + ("  enter: use last run" if b.cut else "")}.get(row)
+        if not hint:
+            s = os.statvfs(store.HERE)
+            hint = (f"up {store.hours(uptime())}  {temperature()}  {memory()}  "
+                    f"{s.f_bavail * s.f_frsize / 1e9:.0f} GB free")
+        p.footer(hint)
         return p.img
 
     def key(self, key):
-        b = self.deck.battery
+        b, row = self.deck.battery, self.ROWS[self.at]
         if key == ESC:
             self.deck.close()
         elif key == UP:
             self.at = (self.at - 1) % len(self.ROWS)
         elif key == DOWN:
             self.at = (self.at + 1) % len(self.ROWS)
-        elif self.at == 2 and key in (LEFT, RIGHT):
+        elif row == "Battery life" and key in (LEFT, RIGHT):
             b.set_life(round(b.life * 2) / 2 + (0.5 if key == RIGHT else -0.5))
+        elif key in (ENTER, RIGHT) and row in ("Wi-Fi", "Settings"):
+            self.deck.open(Wifi(self.deck) if row == "Wi-Fi" else Settings(self.deck))
         elif key == ENTER:
-            if self.at == 0:
-                self.deck.open(Settings(self.deck))
-            elif self.at == 1:
+            if row == "Battery is charged now":
                 b.charged()
-            elif self.at == 2 and b.cut:
+            elif row == "Battery life" and b.cut:
                 b.set_life(round(b.cut / 360) / 10)
-            elif self.at == 3:
+            elif row == "Clean the screen":
                 self.deck.clean = True
-            elif self.at == 4:
+            elif row == "Restart":
                 self.deck.open(Confirm(self.deck, "Restart", "Restart the deck?",
                                        lambda: self.deck.power("reboot"), "restart"))
-            elif self.at == 5:
+            elif row == "Power off":
                 self.deck.open(Confirm(self.deck, "Power off", "Shut down? To start again, "
                                        "switch the power off and on.",
                                        lambda: self.deck.power("poweroff"), "power off"))
 
 
+def wifi_state():
+    return "not connected" if wifi.bars() is None else "connected"
+
+
 class Settings(Screen):
-    """Theme, screen direction, and which apps are on the home screen."""
+    """The font, and which way up the screen is."""
+    ROWS = ["Font", "Screen"]
 
     def __init__(self, deck):
         super().__init__(deck)
         self.at = 0
 
-    def rows(self):
-        """(kind, value) for each row; 'label' rows can't be chosen."""
-        apps = [a for a in self.deck.apps if a.id != "system"]
-        return [("theme", None), ("flip", None), ("label", "Apps")] + [("app", a) for a in apps]
-
     def draw(self):
-        p, rows, s = Page(), self.rows(), self.deck.settings
+        p = Page()
         p.header("Settings", self.deck.status(), "settings")
-        self.at = max(0, min(self.at, len(rows) - 1))
-        top = ui.window(self.at, len(rows))
-        for i, (kind, value) in enumerate(rows[top:top + ui.LIST_ROWS]):
-            selected = top + i == self.at
-            if kind == "theme":
-                p.row(i, "Theme", f"‹ {ui.theme.label} ›", selected)
-            elif kind == "flip":
-                p.row(i, "Screen", "‹ upside down ›" if self.deck.flipped() else "‹ normal ›", selected)
-            elif kind == "label":
-                p.label(MARGIN, HEAD + 2 + i * ui.ROW + 17, value)
-            else:
-                state = "broken" if value.error else "on" if self.deck.app_on(value) else "off"
-                p.row(i, value.name, state, selected)
-        kind, value = rows[self.at]
-        if kind == "app" and value.error:
-            hint = value.error
-        elif kind == "app":
-            hint = "enter: on/off" + ("" if value.builtin else "  (app file)")
-        else:
-            hint = "left/right: change"
-        p.footer(hint)
+        p.row(0, "Font", f"‹ {ui.label()} ›", self.at == 0)
+        p.row(1, "Screen", "‹ upside down ›" if self.deck.flipped() else "‹ normal ›", self.at == 1)
+        p.paragraph(MARGIN, 110, "The quick brown fox jumps over the lazy dog. 0123456789",
+                    W - 2 * MARGIN, "text", 3)
+        p.footer("left/right: change")
         return p.img
 
     def key(self, key):
-        rows = self.rows()
-        kind, value = rows[self.at]
         if key == ESC:
             self.deck.close()
         elif key in (UP, DOWN):
-            step = -1 if key == UP else 1
-            self.at = (self.at + step) % len(rows)
-            if rows[self.at][0] == "label":
-                self.at = (self.at + step) % len(rows)
-        elif kind == "theme" and key in (LEFT, RIGHT, ENTER):
-            names = list(ui.THEMES)
-            index = names.index(ui.theme.name) + (-1 if key == LEFT else 1)
-            self.deck.set_theme(names[index % len(names)])
-        elif kind == "flip" and key in (LEFT, RIGHT, ENTER):
+            self.at = 1 - self.at
+        elif key in (LEFT, RIGHT, ENTER) and self.at == 0:
+            names = list(ui.FACES)
+            self.deck.set_font(names[(names.index(ui.face) + (-1 if key == LEFT else 1)) % len(names)])
+        elif key in (LEFT, RIGHT, ENTER):
             self.deck.set_flip(not self.deck.flipped())
-        elif kind == "app" and key == ENTER and not value.error:
-            self.deck.set_app(value, not self.deck.app_on(value))
 
 
 def address():
@@ -927,22 +1008,10 @@ class Off(Screen):
         if self.action == "reboot":
             p.text(W // 2, 120, "Restarting…", "big", anchor="ms")
             return p.img
-        if p.t.pixel:
-            p.d.rectangle((0, 0, W, 56), fill=0)
-            name = "deck mini"
-            w = 404 * 0.35
-            x = (W - w - 10 - ui.width(name, "off")) / 2
-            _, h = p.logo(x, 28 - 88 * 0.35 / 2, 0.35, shadow=False, fill=1)
-            p.text(x + w + 10, 28 + h / 2 - 2, name, "off", 1)
-            p.icon("power", 12, 68, 0)
-            p.text(42, 86, "is off", "off")
-            p.checker((42 + ui.width("is off", "off") + 12, 78, W - MARGIN, 80))
-            y, step = 116, 24
-        else:
-            p.d.rectangle((0, 0, W, 78), fill=0)
-            p.text(W // 2, 48, "deck is off", "off", 1, "ms")
-            y, step = 104, 24
-        events, x = self.deck.calendar.upcoming(now, 4), 160 if p.t.pixel else 172
+        p.d.rectangle((0, 0, W, 78), fill=0)
+        p.text(W // 2, 48, "deck is off", "off", 1, "ms")
+        y, step = 104, 24
+        events, x = self.deck.calendar.upcoming(now, 4), 172
         for day, at, title in events:  # full dates: nobody knows when this is read
             p.text(MARGIN, y, f"{day:%a} {day.day} {day:%b} {at}", "small")
             p.text(x, y, title, "title", width=W - x - MARGIN)
@@ -958,6 +1027,5 @@ BUILTIN = [  # (id, name, key, icon, opens)
     ("journal", "Journal", "j", "journal", journal),
     ("calendar", "Calendar", "c", "calendar", CalendarApp),
     ("todo", "To-do", "t", "todo", Todo),
-    ("wifi", "Wi-Fi", "w", "wifi", Wifi),
     ("system", "System", "s", "system", System),
 ]
