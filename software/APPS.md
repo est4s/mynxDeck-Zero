@@ -6,8 +6,9 @@ System > Settings, where it can be turned on and off, and on the home screen whe
 
 A bigger app can be a folder instead: `~/deck-apps/NAME/app.py`, with its other files beside it.
 
-`~/deck/plugins/` holds the apps that come with the deck: Shell and Timer.
-`plugins/timer.py` is a short, complete example to copy from.
+`~/deck/plugins/` holds the apps that come with the deck: Shell, Timer, Letters and Blocks.
+`plugins/timer.py` is a short, complete example to copy from. The games, `plugins/letters/`
+and `plugins/blocks.py`, are bigger ones.
 
 ## The smallest app
 
@@ -54,6 +55,11 @@ The deck makes one `App` each time the app is opened, and draws it after every k
 - `leave()` is called when the screen closes, and when the deck stops.
 - `every = 1` (seconds) redraws the screen that often while it is on top, for clocks and
   timers. Leave it `None` otherwise: each redraw is an e-paper update.
+- Fast updates leave a faint trace behind, so after many of them the deck does a full
+  refresh (2 to 3 s, the screen flashes) in the next pause of a few seconds. A game can set
+  `auto_clean = False` while it is played, and ask for one at a good moment instead with
+  `self.deck.clean = True`. `plugins/blocks.py` does both. A fast update takes about 0.2 s,
+  so `every` much below 0.3 doesn't help.
 
 ## Drawing so that themes work
 

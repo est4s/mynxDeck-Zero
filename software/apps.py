@@ -39,6 +39,7 @@ def char(key):
 
 class Screen:
     every = None  # seconds: redraw this often while on top (for clocks, timers)
+    auto_clean = True  # False: no full refresh to clear ghosting while on top (games)
 
     def __init__(self, deck):
         self.deck = deck

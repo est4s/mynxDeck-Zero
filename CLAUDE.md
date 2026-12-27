@@ -241,7 +241,7 @@ In `software/`, installed on the Pi (`raspi.local`, user `est4s`) in `~/deck`. S
 
 - A Python shell with apps: Notes, Journal, Calendar, To-do, Wi-Fi, System, and a stand-by clock. It replaced the typewriter script in `~/typewriter` (service disabled, files kept).
 - Two themes (2026-12-21): Classic (Courier Prime) and Pixel (mynx's style: Pixelify Sans, JetBrains Mono, block icons, checker shadow, the mynx logo on boot and off screens; layouts kept as Classic's, "option B"). Chosen in System > Settings.
-- Apps can be added as files: `plugins/` holds Shell and Timer (both off by default), the user's own go in `~/deck-apps/` on the Pi. `APPS.md` is the guide; `appkit.py` is what apps import.
+- Apps can be added as files: `plugins/` holds Shell and Timer (both off by default) and the games Letters and Blocks (on; added 2026-12-27, our own versions of the word-a-day and falling-blocks genres, not copies of named games), the user's own go in `~/deck-apps/` on the Pi. `APPS.md` is the guide; `appkit.py` is what apps import.
 - **The X306 has no data connection to the Pi**, so battery charge is only estimated from running time. A real gauge would need an extra chip on I2C, such as a MAX17048.
 - The panel's chip swaps its old and new image memories after every refresh. `panel.py` tracks this; don't simplify it away.
 

@@ -231,7 +231,7 @@ class Deck:
                     self.clean = False
                 elif self.panel.recent:
                     self.panel.strengthen()
-                elif self.panel.updates >= CLEAN_EVERY and idle > CLEAN_IDLE:
+                elif self.panel.updates >= CLEAN_EVERY and idle > CLEAN_IDLE and self.screens[-1].auto_clean:
                     self.panel.show(self.screens[-1].draw(), full=True)  # clears ghosting
                 elif idle > SLEEP_AFTER:
                     self.panel.sleep()

@@ -186,8 +186,67 @@ shot("settings-pixel")
 send(DOWN, ENTER); assert panel.angle == 270 and d.flipped(); send(ENTER); assert panel.angle == 90
 send(UP, UP); assert top().at == len(top().rows()) - 1  # wraps, skipping the label
 send(ESC, ESC); is_(Home); shot("home-pixel")
-assert [a.key for a in d.shown_apps()] == ["n", "j", "c", "t", "w", "g", "x", "m", "s"], [a.key for a in d.shown_apps()]
+assert [a.key for a in d.shown_apps()] == ["n", "j", "c", "t", "w", "b", "l", "x", "m", "g", "s"], [a.key for a in d.shown_apps()]
 send("g"); assert type(top()).__module__ == "deck_app_good"; shot("good"); send(ESC); is_(Home)
+
+# the word game
+lt = sys.modules["deck_app_letters"]
+assert lt.score("speed", "crepe") == [0, 1, 2, 1, 0] and lt.score("eerie", "there") == [1, 0, 1, 0, 2]
+assert lt.score("crane", "crane") == [2] * 5 and len(lt.ANSWERS) > 2000 and "crane" in lt.ALLOWED
+assert all(len(w) == 5 and w in lt.ALLOWED for w in lt.ANSWERS) and len(set(lt.ANSWERS)) == len(lt.ANSWERS)
+send("l"); w = top(); assert type(w).__module__ == "deck_app_letters" and w.answer in lt.ANSWERS
+w.answer = "crane"
+send("sto", BACKSPACE, "ole"); assert w.typed == "stole"; send("x"); assert w.typed == "stole"
+send(ENTER); assert w.guesses == ["stole"]
+send("qzxjv", ENTER); assert len(w.guesses) == 1 and "not in the word list" in w.note
+send(*[BACKSPACE] * 5, "cr", ENTER); assert "Five" in w.note and len(w.guesses) == 1
+send(BACKSPACE, BACKSPACE, "brain", ENTER); assert w.letters()["n"] == lt.ELSEWHERE and w.letters()["s"] == lt.NOT
+shot("letters")
+send(ESC, "l"); w = top(); assert w.guesses == ["stole", "brain"], "kept for the day"
+w.answer = "crane"; send("CRANE", ENTER); assert w.won() and w.over(); shot("letters-won")
+st = w.stats.s; assert st["played"] == 1 and st["won"] == 1 and st["tries"][2] == 1 and w.stats.streak(today) == 1
+send("abc"); assert w.typed == "" and w.guesses[-1] == "crane", "no typing once done"
+send(TAB); assert w.practice and not w.guesses and w.answer != lt.puzzle(today)[1]
+for g in ["stole", "brain", "pound", "light", "fuzzy", "mercy"]:
+    if g == w.answer: g = "crane"
+    send(g, ENTER)
+assert w.over() and w.stats.s["played"] == 1, "practice doesn't count"
+send(ESC); is_(Home)
+assert lt.puzzle(lt.FIRST_DAY) == (1, lt.ANSWERS[0]) and lt.puzzle(lt.FIRST_DAY + timedelta(days=1))[0] == 2
+
+# the falling blocks
+bl = sys.modules["deck_app_blocks"]; import random as _r
+g = bl.Game(_r.Random(1)); first = g.kind
+assert sorted([first] + [g.take() for _ in range(5)] + [g.next]) == sorted(bl.SHAPES), "a full bag of seven"
+g = bl.Game(_r.Random(2))
+g.board[19] = [1] * 9 + [0]; g.board[18] = [1] * 9 + [0]
+g.kind, g.turn, g.x, g.y = "I", 1, 7, 0          # upright I down the gap on the right
+assert g.piece()[0][0] == 9 and g.drop() == 2 and g.lines == 2 and g.score > 300
+assert g.board[18] == g.board[19] == [0] * 9 + [1] and not any(map(any, g.board[:18]))  # the I's top half came down
+g = bl.Game(_r.Random(3)); g.kind, g.turn, g.x, g.y = "T", 0, 0, 5
+assert not g.move(-1) and g.rotate(1) and g.rotate(1) and g.x >= 0, "kicks off the wall"
+g2 = bl.Game(); g2.load(json.loads(json.dumps(g.save()))); assert g2.save() == g.save()
+g = bl.Game(_r.Random(4)); n = 0
+while not g.over and n < 500: g.drop(); n += 1
+assert g.over and n < 500, "stacking to the top ends the game"
+
+send("b"); b = top(); assert b.state == "ready" and b.every is None
+send(ENTER); assert b.state == "playing" and b.every == 0.8 and not b.auto_clean
+y0 = b.game.y; time.sleep(1.9); done(); assert b.game.y >= y0 + 1, "falls by itself"
+x0 = b.game.x; send(LEFT); assert b.game.x == x0 - 1; send(RIGHT, RIGHT); assert b.game.x == x0 + 1
+send(UP); assert b.game.turn == 1 or b.game.kind == "O"
+k = b.game.kind; s0 = b.game.score; send(" "); assert b.game.score > s0 and (b.game.kind != k or b.game.next)
+shot("blocks")
+d.clean = False; send(TAB); assert b.state == "paused" and b.every is None and b.auto_clean and d.clean is False  # drawn clean
+send(ENTER); assert b.state == "playing"
+send(ESC); is_(Home); saved = json.load(open(bl.App.PATH)); assert saved["game"] and saved["game"]["score"] == b.game.score
+send("b"); b = top(); assert b.state == "paused" and b.game.score == saved["game"]["score"]
+b.game.board = [[1] * 9 + [0] for _ in range(20)]; send(ENTER)
+for _ in range(5):
+    if b.state == "playing": send(" ")
+assert b.state == "over"; send(" ", ENTER); assert b.state == "over", "no restart straight after"
+assert json.load(open(bl.App.PATH))["game"] is None and json.load(open(bl.App.PATH))["best"] >= b.game.score
+shot("blocks-over"); send(ESC); is_(Home)
 
 # the shell: a real bash
 send("x"); sh = sys.modules["deck_app_shell"]
@@ -232,7 +291,8 @@ for name in ui.THEMES:
                ("delete", Confirm(d, "Delete note", "Shopping", None, "delete")),
                ("system", System(d)), ("settings", apps.Settings(d)), ("standby", StandBy(d)),
                ("off", Off(d, "poweroff")), ("restart", Off(d, "reboot")),
-               ("timer", sys.modules["deck_app_timer"].App(d))]
+               ("timer", sys.modules["deck_app_timer"].App(d)),
+               ("letters", sys.modules["deck_app_letters"].App(d)), ("blocks", sys.modules["deck_app_blocks"].App(d))]
     imgs = [(n, s.draw()) for n, s in screens]
     for k in range(0, len(imgs), 8):
         sheet = Image.new("L", (852, 4 * 274 + 10), 150); dr = ImageDraw.Draw(sheet)

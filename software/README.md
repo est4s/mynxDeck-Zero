@@ -24,7 +24,7 @@ System > Settings switches the theme (Classic, or Pixel in mynx's style), turns 
 upside down, and turns apps on and off; an app that is off is left off the home screen.
 The choices are kept in `~/deck/data/settings.txt`, which can also be edited by hand.
 
-Shell and Timer are off at first. Your own apps go in `~/deck-apps/`: see [APPS.md](APPS.md).
+Two games come on: Letters (a word a day) and Blocks. Shell and Timer are off at first. Your own apps go in `~/deck-apps/`: see [APPS.md](APPS.md).
 
 ## Online calendar
 
@@ -44,6 +44,8 @@ Anyone with that address can read the calendar, so treat it like a password.
 | Calendar | arrows day/week, `,` `.` month, t today, n new, Enter day, j journal, s sync |
 | Shell | Fn + a letter = Ctrl + it (Fn+C stops a command), Esc goes to the program, Fn+Esc leaves (the shell keeps running), Fn+Up/Down scroll back, `exit` ends it |
 | Timer | Up/Down minutes, Enter start/pause, Backspace reset |
+| Letters | type a five-letter word, Enter guesses; black = right place, grey frame = elsewhere, no tile = not in it; Tab = practice word when done |
+| Blocks | Left/Right move, Up turn (z the other way), Down one row, Space/Enter drop, Tab pause, Esc leaves (the game is kept) |
 
 ## Files on the Pi
 
