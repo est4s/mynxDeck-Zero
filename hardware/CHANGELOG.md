@@ -6,13 +6,14 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
-Proposed version: `cad-v2.0.1`.
+Proposed version: `cad-v2.1.0` (was 2.0.1; the optional tighter rails are a new, compatible part option).
 
 - **Why:** in use, the click was too soft: held upright while open, the screen half slid shut after a while
 - **Changed parts:** left rail and right rail. Click fingers 1.1 -> 1.4 thick (new parameter `click_finger`) and 1 shorter: about 2.6 times as stiff (calculated, not tested). The lift stays 0.5
+- **Added option:** tighter rails, `rail_gap` 0.10 -> 0.05 per face, because the user still sees a little swing (2026-12-27). Print files `print/7-left-rail-tight.3mf` and `print/8-right-rail-tight.3mf`, with the same click fingers. They replace the standard rails and fit the same base, slide frame and shell. The design itself stays at 0.10
 - **Added print file:** `print/9-keyboard-plate.3mf`, the first prototype's keyboard plate, unchanged
 - **Added print file:** `print/all-parts.3mf`, all 11 current parts on one A1 mini plate. The user adjusted its print profile (supports on the base, brim on the spacers). The slide frame sits 13 behind the base to leave room for the supports. Test-sliced without conflicts, not printed
-- **Reprint needed:** yes: both rails. Everything else: no
+- **Reprint needed:** yes: both rails, either standard or tight. Everything else: no
 - **Compatible software version:** TBD
 - **Removed print file:** `print/full print(0.2mm, PLA silk).3mf`, replaced by `all-parts.3mf`
 
@@ -20,6 +21,8 @@ Proposed version: `cad-v2.0.1`.
 |---|---|---|
 | Left rail | `print/7-left-rail.3mf` | untested |
 | Right rail | `print/8-right-rail.3mf` | untested |
+| Left rail, tight (option) | `print/7-left-rail-tight.3mf` | untested |
+| Right rail, tight (option) | `print/8-right-rail-tight.3mf` | untested |
 | Keyboard plate | `print/9-keyboard-plate.3mf` | file untested, the part itself is in use |
 
 ## cad-v2.0.0 (2026-12-27)
