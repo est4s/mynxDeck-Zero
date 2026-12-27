@@ -92,7 +92,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 
 ## Status
 
-The case is printed and works well: fully open, the screen half no longer swings, and it clicks and stops firmly at both ends. The pictures still show the previous version of the case.
+The case is printed and works well: fully open, the screen half no longer swings, and it clicks and stops firmly at both ends.
 
 ## Credits
 
