@@ -265,7 +265,7 @@ Rules for every change to the 3D models. Follow them without asking, except wher
 - **Dragging the screen half or playing the study cuts the joint's link to `travel`.** If that gets saved, `--param travel=` no longer moves anything and the collision checks test one position only. Before checking, confirm that `Screen shell` moves in the report when `travel` changes; if not, restore the file from Git or set the joint's value to `travel` again.
 - `parts/*.sc` are the component models, `tests/*.sc` the test pieces.
 - STEP, STL and 3MF files made from these are exports. Never edit them by hand; change the source and export again.
-- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/cyberdeck-case-assembly-m2 bambu project.3mf` and `print/full print(0.2mm, PLA silk).3mf` (all version 2 parts on one plate) are the user's own files: never change, regenerate or release them. The second one contains the user's Bambu account ID: remove it before making the repo public.
+- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/cyberdeck-case-assembly-m2 bambu project.3mf` and `print/all-parts.3mf` (all current parts on one plate, with the user's print profile) are the user's own files: never change, regenerate or release them without asking. `all-parts.3mf` contains the user's Bambu account ID, and so does the deleted `full print(0.2mm, PLA silk).3mf` in the Git history: deal with both before making the repo public.
 
 ### File names
 
@@ -316,7 +316,7 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
     {"command":"file.export_3mf","params":{"path":"print/8-right-rail.3mf","bodies":["Right rail"]}}]
    JSON
    ```
-   `print/all-parts.3mf` is a Bambu Studio project made from the other print files (0.2 mm, 3 walls, gyroid, no brim, no supports, textured PEI). Make it again when any part changes: the parts are only 1 mm apart, so keep the positions and check the gaps and a test slice.
+   `print/all-parts.3mf` is a Bambu Studio project made from the other print files (0.2 mm, 3 walls, gyroid, textured PEI), then adjusted by the user: supports on the base, brim on the spacers (set per part, so the project-wide settings still say off). When any part changes it is out of date: tell the user and ask before replacing it, and keep their settings. The parts are only 1 mm apart, so keep the positions and check the gaps and a test slice.
 6. Update `CHANGELOG.md`, and `bom.csv` if parts changed.
 7. Commit source, exports, changelog and BOM together.
 

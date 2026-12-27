@@ -11,10 +11,10 @@ Proposed version: `cad-v2.0.1`.
 - **Why:** in use, the click was too soft: held upright while open, the screen half slid shut after a while
 - **Changed parts:** left rail and right rail. Click fingers 1.1 -> 1.4 thick (new parameter `click_finger`) and 1 shorter: about 2.6 times as stiff (calculated, not tested). The lift stays 0.5
 - **Added print file:** `print/9-keyboard-plate.3mf`, the first prototype's keyboard plate, unchanged
-- **Added print file:** `print/all-parts.3mf`, all 11 current parts on one A1 mini plate. Test-sliced, not printed
+- **Added print file:** `print/all-parts.3mf`, all 11 current parts on one A1 mini plate. The user adjusted its print profile (supports on the base, brim on the spacers). Not printed. **Known problem:** with those supports, Bambu Studio's command line reports a conflict between the base and the slide frame, which are 1 mm apart; the frame needs to move back
 - **Reprint needed:** yes: both rails. Everything else: no
 - **Compatible software version:** TBD
-- **Note:** the user's project `print/full print(0.2mm, PLA silk).3mf` still holds the version 2.0.0 rails
+- **Removed print file:** `print/full print(0.2mm, PLA silk).3mf`, replaced by `all-parts.3mf`
 
 | Part | Print file | Print status |
 |---|---|---|
