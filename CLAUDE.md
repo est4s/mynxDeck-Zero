@@ -262,7 +262,7 @@ Rules for every change to the 3D models. Follow them without asking, except wher
 - **Dragging the screen half or playing the study cuts the joint's link to `travel`.** If that gets saved, `--param travel=` no longer moves anything and the collision checks test one position only. Before checking, confirm that `Screen shell` moves in the report when `travel` changes; if not, restore the file from Git or set the joint's value to `travel` again.
 - `parts/*.sc` are the component models, `tests/*.sc` the test pieces.
 - STEP, STL and 3MF files made from these are exports. Never edit them by hand; change the source and export again.
-- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own file: never change, regenerate or release it.
+- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/cyberdeck-case-assembly-m2 bambu project.3mf` and `print/full print(0.2mm, PLA silk).3mf` (all version 2 parts on one plate) are the user's own files: never change, regenerate or release them. The second one contains the user's Bambu account ID: remove it before making the repo public.
 
 ### File names
 
