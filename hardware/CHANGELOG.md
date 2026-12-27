@@ -6,7 +6,20 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
-Nothing yet.
+Proposed version: `cad-v2.0.1`.
+
+- **Why:** in use, the click was too soft: held upright while open, the screen half slid shut after a while
+- **Changed parts:** left rail and right rail. Click fingers 1.1 -> 1.4 thick (new parameter `click_finger`) and 1 shorter: about 2.6 times as stiff (calculated, not tested). The lift stays 0.5
+- **Added print file:** `print/9-keyboard-plate.3mf`, the first prototype's keyboard plate, unchanged
+- **Reprint needed:** yes: both rails. Everything else: no
+- **Compatible software version:** TBD
+- **Note:** the user's project `print/full print(0.2mm, PLA silk).3mf` still holds the version 2.0.0 rails
+
+| Part | Print file | Print status |
+|---|---|---|
+| Left rail | `print/7-left-rail.3mf` | untested |
+| Right rail | `print/8-right-rail.3mf` | untested |
+| Keyboard plate | `print/9-keyboard-plate.3mf` | file untested, the part itself is in use |
 
 ## cad-v2.0.0 (2026-12-27)
 

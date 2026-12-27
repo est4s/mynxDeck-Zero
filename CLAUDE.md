@@ -197,14 +197,16 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 
 ## Version 2: two separate rails (2026-12-26, printed)
 
-**Result (2026-12-27, confirmed by the user):** fully open, the screen doesn't swing at all. The click with two 1.1 thick fingers is good, and both stops feel solid. Keep the rails, stops and click as they are.
+**Result (2026-12-27, confirmed by the user):** fully open, the screen doesn't swing at all. The click with two 1.1 thick fingers is good, and both stops feel solid. Keep the rails and stops as they are.
+
+**After some use (2026-12-27, the user):** the click is too soft; held upright while open, the screen half slides shut after a while. Fingers made 1.4 thick (`click_finger`) and 1 shorter, about 2.6 times as stiff by calculation. Not printed yet. If still too soft: raise `click_finger` (at most 1.5, the gap below is then 0.4) before raising `click`, which needs a new base.
 
 The user's design, after the left rail test piece worked well: symmetrical, with the stop slots in the rails instead of the base. Where older sections disagree, this one is right.
 
 - **Parts:** base, flat slide frame (1.2 plate with the rear stiffener), left rail, right rail, screen shell. No stop key, no `rail_tight` taper.
 - **Rails:** mirrored, bottom at z -4.4 so the power button stays clear. Each is held by two M2 x 8 screws through the frame into the shell. Heads seat at z 1.2.
 - **Stops, 0 and 53:** a solid stop on each side of the base, in the groove at y 57.2 to 62.2 (behind the keyboard wire opening), runs in a closed slot in the rail (frame y 4.2 to 62.2). 45° underside, prints without supports. A slot in the base is not possible on the left: only 0.8 of wall to the wires.
-- **Click:** a finger in each rail and ridges on both sides of the base, `click` 0.5. Fingers are 1.1 thick, not 1.4 as on the test piece: about half as stiff (calculated, not tested), because there are two.
+- **Click:** a finger in each rail and ridges on both sides of the base, `click` 0.5. Fingers were 1.1 thick in 2.0.0; now 1.4 (`click_finger`) and 1 shorter.
 - **Sideways fit:** right rail close (holes 2.4, 0.1 to the frame's lips), left rail adjustable (holes 2.8, 0.3).
 - **Assembly:** set both rails on the base from the sides, lower the screen half onto them, tighten the right screws first, push the left rail snug, tighten the left screws. The frame's lips hang outside the rails, so the rails can't be slid in under a mounted frame.
 - **Screws:** six M2 x 8, all the same. Boss pilots in the shell 1.7 -> 1.8. The shell has no other change, so the printed one still fits.
@@ -283,7 +285,7 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
 ### Every CAD change
 
 1. Check that no `.~name.sc.lock` file exists for the design, and that `git status` shows no changes you didn't make.
-2. Change the source files.
+2. Change the source files. In the assembly, editing a rail feature (SolidCraft 0.73.0) drops the frame, shell, spacers, base and clamp out of their components, so they stop moving with `travel`. Put them back with `component.move_bodies` (`Base half`, `Screen half`) in the same script, then check that the parts move.
 3. Rebuild and check for errors. Exit status 1 means a feature failed. Exit status 0 only means that it built, so also compare volumes and sizes in the report with what you expected.
    ```bash
    solidcraft-cli eval cyberdeck-case.sc --quiet --json-out /tmp/case.json
@@ -296,7 +298,7 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
    ```
    The check is complete only if `unchecked` is empty and `truncated` is false. Add new parts to the list. Known overlaps, in mm³ (anything else, or a larger one, is a problem):
    - Base and `Part 1` (keyboard plate) 1.01, and Keyboard clamp and `PCB` (CardKB) 0.85: intended press
-   - Slide frame 3.93, Right rail 2.93, and Base up to 0.39, with `pin_header_awl254-dg-g08d`: display header that is not fitted
+   - Slide frame 3.93, Right rail 3.38, and Base up to 0.39, with `pin_header_awl254-dg-g08d`: display header that is not fitted
    - Base and each rail 0.06 at travel 0 and 53: click finger resting against its ridge
 5. Export the affected print files again, in print orientation. The slide frame and screen shell are turned 180 degrees about Y, the left rail -90 and the right rail +90 (outer face down); the other parts are exported as modelled. Nothing here saves the design. Keep only the entries for parts that changed:
    ```bash

@@ -42,7 +42,8 @@ Print files are in [`hardware/print/`](hardware/print), already turned for print
 | `5-fourth-spacer.3mf` | The fourth spacer, with a flat side, for the front left |
 | `6-keyboard-clamp.3mf` | Clamp bar that screws down behind the keyboard |
 | `7-left-rail.3mf`, `8-right-rail.3mf` | The rails, screwed to the slide frame and shell |
-| `full print(0.2mm, PLA silk).3mf` | Bambu Studio project with all the parts on one plate |
+| `9-keyboard-plate.3mf` | The plate that carries the keyboard, X306 and Pi |
+| `full print(0.2mm, PLA silk).3mf` | Bambu Studio project of version 2.0.0 on one plate: older rails, no keyboard plate |
 
 Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and rails, and two hold the keyboard clamp. The X306 standoffs have machine threads: fix the keyboard plate to them with machine screws, never self-tapping ones.
 
