@@ -92,7 +92,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 
 ## Status
 
-The previous version of the case is printed and in daily use. The files here are a new version with separate rails, stops on both sides and softer edges, to stop the screen half swinging when open. Its rail design worked well on a small test piece; the full case has not been printed yet.
+The case is printed and works well: fully open, the screen half no longer swings, and it clicks and stops firmly at both ends. The pictures still show the previous version of the case.
 
 ## Credits
 

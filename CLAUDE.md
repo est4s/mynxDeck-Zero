@@ -39,7 +39,7 @@ Modelled in `archive/cyberdeck-layout-v2.sc`, which uses the prototype's keyboar
 - `hardware/`: everything for the case and the components
   - `cyberdeck-case.sc`: case parts only, current design (53 travel, keyboard clamp, two separate rails)
   - `cyberdeck-case-assembly.sc`: the same case with all the components, for collision checks (`travel` 0 to 53). The slide is a working joint
-  - `print/`: print files for the case, already in print orientation. The base, slide frame, shell and both rails are the new version 2, not printed yet. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
+  - `print/`: print files for the case, already in print orientation. The base, slide frame, shell and both rails are version 2, printed 2026-12-27. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
   - `parts/`: editable SolidCraft designs (`.sc`), one per component
   - `step/`: STEP files of the components for other CAD programs
   - `tests/`: rail test prints
@@ -195,7 +195,9 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 - Too narrow to show the swing of the full-size case.
 - For the real case: the click finger passes 1.3 over the left wall's top, where the keyboard's Grove plug may stick out (measure first), and the frame's rear stiffener must be trimmed to clear the ridge.
 
-## Version 2: two separate rails (2026-12-26, not printed yet)
+## Version 2: two separate rails (2026-12-26, printed)
+
+**Result (2026-12-27, confirmed by the user):** fully open, the screen doesn't swing at all. The click with two 1.1 thick fingers is good, and both stops feel solid. Keep the rails, stops and click as they are.
 
 The user's design, after the left rail test piece worked well: symmetrical, with the stop slots in the rails instead of the base. Where older sections disagree, this one is right.
 
@@ -210,7 +212,7 @@ The user's design, after the left rail test piece worked well: symmetrical, with
 - **Rail corners:** R2 like the shell, easing into a 45° flat on the outer face, which prints on the bed. Outer lower edges 0.55 chamfer.
 - **Button finger space** (outside only): starts 1 further back, to keep the rounded corner beside it solid. The button tab is unchanged.
 - The user confirmed that the keyboard's Grove plug doesn't reach over the left wall, so the click finger is clear of it.
-- Checked in the model: collisions at 0, 12, 25, 37, 49 and 53, both stops, both clicks, and the assembly path. Not checked: strength, slicing, and the swing at full width. The slot stops and thinner fingers were not on the test piece.
+- Checked in the model: collisions at 0, 12, 25, 37, 49 and 53, both stops, both clicks, and the assembly path. Strength was not analysed.
 
 ## Design constraints found so far
 
