@@ -4,7 +4,11 @@ Versions of the 3D models, tagged `cad-vMAJOR.MINOR.PATCH`. The rules are in `CL
 
 Print status: `untested`, `printed` or `fit confirmed`.
 
-## Unreleased (proposed: cad-v2.0.0)
+## Unreleased
+
+Nothing yet.
+
+## cad-v2.0.0 (2026-12-27)
 
 Major version: the new base, slide frame and rails don't fit the old ones.
 
@@ -25,7 +29,7 @@ Major version: the new base, slide frame and rails don't fit the old ones.
 | Screen shell | `print/3-screen-shell.3mf` | untested |
 | Spacers 1 to 4, keyboard clamp | `print/4-spacers.3mf`, `5-fourth-spacer.3mf`, `6-keyboard-clamp.3mf` | unchanged, fit confirmed |
 
-## cad-v1.0.0 (baseline, not tagged yet)
+## cad-v1.0.0 (2026-12-26, baseline)
 
 First versioned state of the case: the design that is printed, assembled and in use. Earlier print rounds are described in `CLAUDE.md`.
 
