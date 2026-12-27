@@ -39,7 +39,7 @@ Modelled in `archive/cyberdeck-layout-v2.sc`, which uses the prototype's keyboar
 - `hardware/`: everything for the case and the components
   - `cyberdeck-case.sc`: case parts only, current design (53 travel, keyboard clamp, two separate rails)
   - `cyberdeck-case-assembly.sc`: the same case with all the components, for collision checks (`travel` 0 to 53). The slide is a working joint
-  - `print/`: print files for the case, already in print orientation. The base, slide frame, shell and both rails are version 2, printed 2026-12-27. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
+  - `print/`: print files for the case, already in print orientation. Version 2; the base, slide frame and both rails are printed and confirmed (2026-12-27). Not known yet whether the version 2 shell (1.8 pilots) was printed or the old one reused. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
   - `parts/`: editable SolidCraft designs (`.sc`), one per component
   - `step/`: STEP files of the components for other CAD programs
   - `tests/`: rail test prints
