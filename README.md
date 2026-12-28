@@ -52,7 +52,7 @@ Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and
 
 ### Assembly
 
-In short, below. The full guide, with an exploded view, wiring and fixes, is in [`docs/assembly.md`](docs/assembly.md).
+In short, below. The step-by-step guide, with a picture for every step, is in [`docs/assembly.md`](docs/assembly.md).
 
 1. Screw the X306 to the keyboard plate, and the Pi onto the X306's standoffs. Connect the wiring.
 2. Feed the keyboard wires through the opening on the left of the base.
