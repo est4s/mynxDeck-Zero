@@ -44,6 +44,7 @@ Print files are in [`hardware/print/`](hardware/print), already turned for print
 | `7-left-rail.3mf`, `8-right-rail.3mf` | The rails, screwed to the slide frame and shell |
 | `7-left-rail-tight.3mf`, `8-right-rail-tight.3mf` | Optional replacements for both rails, with half the gap (0.05 instead of 0.10) |
 | `rails-tight.3mf` | Both tighter rails on one plate |
+| `rails-zero-gap.3mf` | Both rails on one plate with no gap (0.00), a tighter option still to be tried |
 | `9-keyboard-plate.3mf` | The plate that carries the keyboard, X306 and Pi |
 | `all-parts.3mf` | Bambu Studio project with all the current parts on one A1 mini plate, about 1 mm apart. Supports are on for the base, and the spacers have a brim; don't add brims to the other parts |
 

@@ -201,7 +201,7 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 
 **After some use (2026-12-27, the user):** the click is too soft; held upright while open, the screen half slides shut after a while. Fingers made 1.4 thick (`click_finger`) and 1 shorter, about 2.6 times as stiff by calculation. Not printed yet. If still too soft: raise `click_finger` (at most 1.5, the gap below is then 0.4) before raising `click`, which needs a new base.
 
-**Tighter rails, an option (2026-12-27, not printed yet):** the user now sees a little swing after all. `print/7-left-rail-tight.3mf` and `print/8-right-rail-tight.3mf` have `rail_gap` 0.05 instead of 0.10; only the rails differ. `print/rails-tight.3mf` has both on one plate, the right one moved 20 in x. The design stays at 0.10: export these with `--param rail_gap=0.05`, and again whenever a rail changes.
+**Tighter rails, an option (2026-12-27, printed):** the user now sees a little swing after all. `print/7-left-rail-tight.3mf` and `print/8-right-rail-tight.3mf` have `rail_gap` 0.05 instead of 0.10; only the rails differ. `print/rails-tight.3mf` has both on one plate, the right one moved 20 in x. The design stays at 0.10: export these with `--param rail_gap=0.05`, and again whenever a rail changes. **Result (2026-12-28, the user): 0.05 slides easily**; whether it still swings was not said. The user wants less clearance, so `print/rails-zero-gap.3mf` has both rails at `rail_gap` 0.00, not printed yet.
 
 The user's design, after the left rail test piece worked well: symmetrical, with the stop slots in the rails instead of the base. Where older sections disagree, this one is right.
 
