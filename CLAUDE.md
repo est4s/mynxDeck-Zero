@@ -199,11 +199,13 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 
 **Result (2026-12-27, confirmed by the user):** fully open, the screen doesn't swing at all. The click with two 1.1 thick fingers is good, and both stops feel solid. Keep the rails and stops as they are.
 
-**After some use (2026-12-27, the user):** the click is too soft; held upright while open, the screen half slides shut after a while. Fingers made 1.4 thick (`click_finger`) and 1 shorter, about 2.6 times as stiff by calculation. Not printed yet. If still too soft: raise `click_finger` (at most 1.5, the gap below is then 0.4) before raising `click`, which needs a new base.
+**After some use (2026-12-27, the user):** the click is too soft; held upright while open, the screen half slides shut after a while. Fingers made 1.4 thick (`click_finger`) and 1 shorter, about 2.6 times as stiff by calculation. **Printed (2026-12-29, the user): it stays open.** If still too soft: raise `click_finger` (at most 1.5, the gap below is then 0.4) before raising `click`, which needs a new base.
 
 **Tighter rails (2026-12-28, printed):** the user saw a little swing after all, so rails with `rail_gap` 0.05 and then 0.00 were made. **The user: 0.05 slides easily**, and later "this clearance works great", without saying which of the two. These rails had no key and no marks.
 
-**Assembly keys and clearance marks (2026-12-29, not printed yet):**
+**Assembly keys and clearance marks (2026-12-29, printed):**
+
+**Result (2026-12-29, confirmed by the user):** the keys drop in easily, the slide stays open, and the 0.00 rails are the best for the user's setup. Keep the keys and `click_finger` 1.4.
 
 - **Rail key:** on top of the right rail, x 50 to 53.4, y 42 to 48, 1 tall, with a 45° slope on the side facing the print bed. It goes through a hole in the slide frame. The screw holes are symmetric, so before this a rail turned 180° fitted the wrong side, with its stops about 2.8 off. Only the right rail has a key: it is the fixed one, and the left one has to move sideways. A left rail alone still fits on the right.
 - **Shell key:** a post inside the shell's rear wall, x -20 to -14, reaching 0.9 into a pocket in the frame above the rear stiffener. It stops the shell going on turned 180°, which happened once.

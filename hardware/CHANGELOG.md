@@ -15,21 +15,24 @@ Proposed version: `cad-v3.0.0` (was 2.1.0). The new right rail and screen shell 
 - **Both rails:** clearance mark on the underside, 0.6 deep: a bar for the decimal point, then dots for tenths and hundredths of `rail_gap`
 - **Both rails:** click fingers 1.1 -> 1.4 thick (new parameter `click_finger`) and 1 shorter: about 2.6 times as stiff (calculated, not tested). The lift stays 0.5
 - **Clearance options:** both rails on one plate with `rail_gap` 0.00, 0.05, 0.10 and 0.15. The design itself stays at 0.10
-- **Added print file:** `print/new-parts-plate.3mf`, slide frame, screen shell and the 0.00 and 0.05 rails on one plate. Test-sliced without supports, not printed
+- **Added print file:** `print/new-parts-plate.3mf`, slide frame, screen shell and the 0.00 and 0.05 rails on one plate. Test-sliced without supports, then printed
 - **Assembly file:** removed eight leftover `BodyTransfer` features that failed on every rebuild
 - **Added print file:** `print/9-keyboard-plate.3mf`, the first prototype's keyboard plate, unchanged
 - **Added print file:** `print/all-parts.3mf`, all 11 parts on one A1 mini plate, with the user's print profile. **Out of date:** its slide frame, screen shell and rails are from before the keys and marks
 - **Reprint needed:** slide frame and both rails. Screen shell optional: the old one still fits, but can be mounted the wrong way round. The old rails also fit the new frame. Everything else: no
 - **Compatible software version:** TBD
+- **Result (2026-12-29, confirmed by the user):** printed from `new-parts-plate.3mf`. The keys drop in easily, the screen half stays open, and the 0.00 rails are the best on the user's printer
 - **Removed print files:** `full print(0.2mm, PLA silk).3mf`, replaced by `all-parts.3mf`; `7-left-rail-tight.3mf`, `8-right-rail-tight.3mf`, `rails-tight.3mf` and `rails-zero-gap.3mf`, replaced by the `rails-gap` files. The 0.05 rails without key and marks were printed and slid easily
 
 | Part | Print file | Print status |
 |---|---|---|
-| Slide frame | `print/2-slide-frame.3mf` | untested |
-| Screen shell | `print/3-screen-shell.3mf` | untested |
+| Slide frame | `print/2-slide-frame.3mf` | fit confirmed |
+| Screen shell | `print/3-screen-shell.3mf` | fit confirmed |
 | Left rail | `print/7-left-rail.3mf` | untested |
 | Right rail | `print/8-right-rail.3mf` | untested |
-| Both rails, four clearances | `print/rails-gap-0.00.3mf`, `-0.05`, `-0.10`, `-0.15` | untested |
+| Both rails, 0.00 | `print/rails-gap-0.00.3mf` | fit confirmed |
+| Both rails, 0.05 | `print/rails-gap-0.05.3mf` | printed |
+| Both rails, 0.10 and 0.15 | `print/rails-gap-0.10.3mf`, `-0.15` | untested |
 | Keyboard plate | `print/9-keyboard-plate.3mf` | file untested, the part itself is in use |
 
 ## cad-v2.0.0 (2026-12-27)
