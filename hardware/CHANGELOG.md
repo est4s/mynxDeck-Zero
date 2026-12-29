@@ -6,7 +6,7 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
-Nothing yet.
+- **Removed folders:** `tests/` (rail test pieces) and `archive/` (superseded designs). Both are in the tag `cad-v3.0.0`. No part changed, no reprint needed
 
 ## cad-v3.0.0 (2026-12-29)
 

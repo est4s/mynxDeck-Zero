@@ -102,9 +102,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 | `hardware/` | `cyberdeck-case.sc` (case parts) and `cyberdeck-case-assembly.sc` (case with all components), SolidCraft CAD files |
 | `hardware/print/` | Print files |
 | `hardware/parts/`, `hardware/step/` | Component models, as SolidCraft designs and STEP files |
-| `hardware/tests/` | Rail test prints from earlier versions |
 | `hardware/reference/` | X306 drawing and the first prototype |
-| `hardware/archive/` | Earlier versions of the case |
 | `software/` | The deck's software |
 | `docs/` | Renders and screen pictures for this README |
 | `CLAUDE.md` | Detailed design notes and the print-test history |

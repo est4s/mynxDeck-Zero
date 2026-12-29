@@ -13,7 +13,7 @@ A pocket cyberdeck: Raspberry Pi Zero 2 W, e-paper screen, small keyboard, and a
 
 ### Layout (follows the user's working prototype)
 
-Modelled in `archive/cyberdeck-layout-v2.sc`, which uses the prototype's keyboard base as the plate. `archive/cyberdeck-layout-v1.sc` is the older version with a plain 2 mm plate. From front (facing the user) to back:
+Modelled in `archive/cyberdeck-layout-v2.sc` (removed, see Folder layout), which uses the prototype's keyboard base as the plate. `archive/cyberdeck-layout-v1.sc` is the older version with a plain 2 mm plate. From front (facing the user) to back:
 
 1. Screen half, sliding up along its short side
 2. CardKB
@@ -42,9 +42,8 @@ Modelled in `archive/cyberdeck-layout-v2.sc`, which uses the prototype's keyboar
   - `print/`: print files for the case, already in print orientation. **Only finished parts, the rail options and an up-to-date `all-parts.3mf` belong here (the user, 2026-12-29)**; put test plates and old versions somewhere else.
   - `parts/`: editable SolidCraft designs (`.sc`), one per component
   - `step/`: STEP files of the components for other CAD programs
-  - `tests/`: rail test prints
   - `reference/`: source drawings; `reference/prototype/`: STEP files of the first prototype
-  - `archive/`: superseded designs: `cyberdeck-case-v2.sc` (base with flexible arms), `cyberdeck-case-v3-clamp.sc` (clamp, 49 travel), `cyberdeck-case-assembly-v1.sc` (before the M2 screw change), `cyberdeck-layout-v1.sc` (plain 2 mm plate) and `cyberdeck-layout-v2.sc` (prototype's keyboard base as plate)
+  - Removed on 2026-12-29 at the user's request: `tests/` (rail test pieces) and `archive/` (superseded designs). Where these notes name files in them, get them from the tag: `git show "cad-v3.0.0:hardware/tests/rail-test.sc" > rail-test.sc`. The archive had `cyberdeck-case-v2.sc` (base with flexible arms), `cyberdeck-case-v3-clamp.sc` (clamp, 49 travel), `cyberdeck-case-assembly-v1.sc` (before the M2 screw change), `cyberdeck-layout-v1.sc` (plain 2 mm plate) and `cyberdeck-layout-v2.sc` (prototype's keyboard base as plate)
 - Paths below without `software/` are inside `hardware/`.
 
 ## Components
@@ -277,14 +276,14 @@ Rules for every change to the 3D models. Follow them without asking, except wher
 - `cyberdeck-case.sc` is the source of the printed parts. `cyberdeck-case-assembly.sc` holds its own copy of the same parts plus the components: **make every case change in both files**, then check that each part's volume is the same in both.
 - The slide works differently in the two files. The case file has a `Slide` move feature. The assembly has two components, `Base half` (grounded) and `Screen half` (with `Display` fixed to it), and a slider joint `Slide`, limits 0 to 53, whose value follows `travel`. New moving parts go into `Screen half`, fixed ones into `Base half`. The motion study `Open and close` plays the slide.
 - **Dragging the screen half or playing the study cuts the joint's link to `travel`.** If that gets saved, `--param travel=` no longer moves anything and the collision checks test one position only. Before checking, confirm that `Screen shell` moves in the report when `travel` changes; if not, restore the file from Git or set the joint's value to `travel` again.
-- `parts/*.sc` are the component models, `tests/*.sc` the test pieces.
+- `parts/*.sc` are the component models.
 - STEP, STL and 3MF files made from these are exports. Never edit them by hand; change the source and export again.
 - Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/all-parts.3mf` (all current parts on one plate, with the user's print profile) is the user's own file: never change, regenerate or release it without asking. `all-parts.3mf` contains the user's Bambu account ID, and so may the deleted Bambu projects in the Git history (`full print(0.2mm, PLA silk).3mf` does): deal with all of them before making the repo public.
 
 ### File names
 
 - Keep names stable. No `_v2`, `-new` or `_final`: Git holds the history.
-- `archive/` predates this rule. Leave it as it is and add nothing to it.
+- No archive folder: old designs stay in Git only.
 
 ### Version numbers
 
