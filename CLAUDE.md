@@ -201,7 +201,17 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 
 **After some use (2026-12-27, the user):** the click is too soft; held upright while open, the screen half slides shut after a while. Fingers made 1.4 thick (`click_finger`) and 1 shorter, about 2.6 times as stiff by calculation. Not printed yet. If still too soft: raise `click_finger` (at most 1.5, the gap below is then 0.4) before raising `click`, which needs a new base.
 
-**Tighter rails, an option (2026-12-27, printed):** the user now sees a little swing after all. `print/7-left-rail-tight.3mf` and `print/8-right-rail-tight.3mf` have `rail_gap` 0.05 instead of 0.10; only the rails differ. `print/rails-tight.3mf` has both on one plate, the right one moved 20 in x. The design stays at 0.10: export these with `--param rail_gap=0.05`, and again whenever a rail changes. **Result (2026-12-28, the user): 0.05 slides easily**; whether it still swings was not said. The user wants less clearance, so `print/rails-zero-gap.3mf` has both rails at `rail_gap` 0.00, not printed yet.
+**Tighter rails (2026-12-28, printed):** the user saw a little swing after all, so rails with `rail_gap` 0.05 and then 0.00 were made. **The user: 0.05 slides easily**, and later "this clearance works great", without saying which of the two. These rails had no key and no marks.
+
+**Assembly keys and clearance marks (2026-12-29, not printed yet):**
+
+- **Rail key:** on top of the right rail, x 50 to 53.4, y 42 to 48, 1 tall, with a 45° slope on the side facing the print bed. It goes through a hole in the slide frame. The screw holes are symmetric, so before this a rail turned 180° fitted the wrong side, with its stops about 2.8 off. Only the right rail has a key: it is the fixed one, and the left one has to move sideways. A left rail alone still fits on the right.
+- **Shell key:** a post inside the shell's rear wall, x -20 to -14, reaching 0.9 into a pocket in the frame above the rear stiffener. It stops the shell going on turned 180°, which happened once.
+- **`key_gap`** 0.3 on every side: the keys only prevent mistakes, the screws and lips still set the position.
+- **Fit:** the old rails and shell fit the new frame. The new right rail and new shell don't fit the old frame.
+- **Clearance marks:** on the underside of both rails, 0.6 deep, readable with the case assembled. The user's idea: a bar for the decimal point, then a row of dots for tenths, then one for hundredths. The dots follow `rail_gap` through `mark_tenths` and `mark_hundredths`, so never set those by hand. A row with zero dots gives the warning "the cut removes no material"; that is expected.
+- **Options:** `print/rails-gap-0.00.3mf`, `-0.05`, `-0.10` and `-0.15`, both rails on one plate, the right one moved 20 in x. The design stays at 0.10. Export all four again whenever a rail changes (`--param rail_gap=0.05` and so on).
+- **`print/new-parts-plate.3mf`** (the user asked for it, 2026-12-29): slide frame, screen shell and the 0.00 and 0.05 rails on one A1 mini plate. Merged from the separate print files, 6 apart. Test-sliced at 0.2 mm, 3 walls, gyroid, no supports: 1 h 15 min, 34 g.
 
 The user's design, after the left rail test piece worked well: symmetrical, with the stop slots in the rails instead of the base. Where older sections disagree, this one is right.
 
@@ -287,7 +297,7 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
 ### Every CAD change
 
 1. Check that no `.~name.sc.lock` file exists for the design, and that `git status` shows no changes you didn't make.
-2. Change the source files. In the assembly, editing a rail feature (SolidCraft 0.73.0) drops the frame, shell, spacers, base and clamp out of their components, so they stop moving with `travel`. Put them back with `component.move_bodies` (`Base half`, `Screen half`) in the same script, then check that the parts move.
+2. Change the source files. In the assembly, editing a rail feature (SolidCraft 0.73.0) drops the frame, shell, spacers, base and clamp out of their components, so they stop moving with `travel`. Put them back with `component.move_bodies` (`Base half`, `Screen half`) in the same script, then check that the parts move. Any edit before the `BodyTransfer` features can do this, and not always to the same parts: check all ten. Each part needs exactly one `BodyTransfer`: a second one fails on a full rebuild. If parts drop out, run `timeline.compute_all` first; that alone put them back on 2026-12-29.
 3. Rebuild and check for errors. Exit status 1 means a feature failed. Exit status 0 only means that it built, so also compare volumes and sizes in the report with what you expected.
    ```bash
    solidcraft-cli eval cyberdeck-case.sc --quiet --json-out /tmp/case.json
@@ -295,12 +305,12 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
    ```
 4. Check interference at travel 0, 12, 25, 37, 49 and 53 (about 20 s each; run them one at a time). `--param` does not change the file.
    ```bash
-   echo '[{"command":"inspect.interference","params":{"bodies":["Base","Slide frame","Screen shell","Spacer 1","Spacer 2","Spacer 3","Spacer 4","Keyboard clamp","Left rail","Right rail"],"against":"*"}}]' > /tmp/interference.json
+   echo '[{"command":"timeline.compute_all","params":{}},{"command":"inspect.interference","params":{"bodies":["Base","Slide frame","Screen shell","Spacer 1","Spacer 2","Spacer 3","Spacer 4","Keyboard clamp","Left rail","Right rail"],"against":"*"}}]' > /tmp/interference.json
    solidcraft-cli run /tmp/interference.json --in cyberdeck-case-assembly.sc --param travel=0 --results --quiet --json-out /tmp/interference-0.json
    ```
-   The check is complete only if `unchecked` is empty and `truncated` is false. Add new parts to the list. Known overlaps, in mm³ (anything else, or a larger one, is a problem):
+   Keep `timeline.compute_all` first: with `--param rail_gap=` the spacers otherwise stay at travel 0 and give false overlaps with the shell. The check is complete only if `unchecked` is empty and `truncated` is false. Add new parts to the list. Known overlaps, in mm³ (anything else, or a larger one, is a problem):
    - Base and `Part 1` (keyboard plate) 1.01, and Keyboard clamp and `PCB` (CardKB) 0.85: intended press
-   - Slide frame 3.93, Right rail 3.38, and Base up to 0.39, with `pin_header_awl254-dg-g08d`: display header that is not fitted
+   - Slide frame 3.93, Right rail 3.38 (3.82 at `rail_gap` 0.00, 3.60 at 0.05, 3.16 at 0.15), and Base up to 0.39, with `pin_header_awl254-dg-g08d`: display header that is not fitted
    - Base and each rail 0.06 at travel 0 and 53: click finger resting against its ridge
 5. Export the affected print files again, in print orientation. The slide frame and screen shell are turned 180 degrees about Y, the left rail -90 and the right rail +90 (outer face down); the other parts are exported as modelled. Nothing here saves the design. Keep only the entries for parts that changed:
    ```bash

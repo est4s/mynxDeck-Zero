@@ -42,13 +42,26 @@ Print files are in [`hardware/print/`](hardware/print), already turned for print
 | `5-fourth-spacer.3mf` | The fourth spacer, with a flat side, for the front left |
 | `6-keyboard-clamp.3mf` | Clamp bar that screws down behind the keyboard |
 | `7-left-rail.3mf`, `8-right-rail.3mf` | The rails, screwed to the slide frame and shell |
-| `7-left-rail-tight.3mf`, `8-right-rail-tight.3mf` | Optional replacements for both rails, with half the gap (0.05 instead of 0.10) |
-| `rails-tight.3mf` | Both tighter rails on one plate |
-| `rails-zero-gap.3mf` | Both rails on one plate with no gap (0.00), a tighter option still to be tried |
+| `rails-gap-0.00.3mf`, `rails-gap-0.05.3mf`, `rails-gap-0.10.3mf`, `rails-gap-0.15.3mf` | Both rails on one plate, in four clearances. 0.10 is the same as files 7 and 8 |
+| `new-parts-plate.3mf` | Slide frame, screen shell and two pairs of rails (0.00 and 0.05) on one A1 mini plate |
 | `9-keyboard-plate.3mf` | The plate that carries the keyboard, X306 and Pi |
-| `all-parts.3mf` | Bambu Studio project with all the current parts on one A1 mini plate, about 1 mm apart. Supports are on for the base, and the spacers have a brim; don't add brims to the other parts |
+| `all-parts.3mf` | Bambu Studio project with all the current parts on one A1 mini plate, about 1 mm apart. Its slide frame, screen shell and rails are older than the files above. Supports are on for the base, and the spacers have a brim; don't add brims to the other parts |
 
 Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and rails, and two hold the keyboard clamp. The X306 standoffs have machine threads: fix the keyboard plate to them with machine screws, never self-tapping ones.
+
+### Rail clearance marks
+
+If the slide is too loose or too tight, try rails with another clearance. Always use two rails with the same mark. It is on the underside, so you can read it with the case assembled:
+
+- **The bar** is the decimal point.
+- **The row next to the bar** is tenths, and **the far row** is hundredths. An empty row is a zero.
+
+| Clearance (mm) | Row next to the bar | Far row |
+|---|---|---|
+| 0.00 | none | none |
+| 0.05 | none | 5 dots |
+| 0.10 | 1 dot | none |
+| 0.15 | 1 dot | 5 dots |
 
 ### Assembly
 
@@ -61,7 +74,7 @@ Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and
 7. Set both rails on the base from the sides, lined up with each other, and lower the screen half onto them.
 8. Tighten the two screws on the right. Push the left rail snug against the base, then tighten its two screws.
 
-The screen shell fits either way round. Its notch for the keyboard connector goes at the front left, the side facing you when the deck is open.
+Two small keys stop you from mixing up the parts: one on top of the right rail and one inside the screen shell, each with its own opening in the slide frame. If a part doesn't sit flat, it is turned around or on the wrong side; don't force it with the screws. The shell's notch for the keyboard connector goes at the front left, the side facing you when the deck is open.
 
 ## Software
 
