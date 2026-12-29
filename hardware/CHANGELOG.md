@@ -6,7 +6,11 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
-Proposed version: `cad-v3.0.0` (was 2.1.0). The new right rail and screen shell don't fit slide frames printed before, so this is a major version.
+Nothing yet.
+
+## cad-v3.0.0 (2026-12-29)
+
+Major version: the new right rail and screen shell don't fit slide frames printed before.
 
 - **Why:** the rails could be mounted on the wrong side and the shell the wrong way round; pairs of rails with different clearances looked the same; and in use the click was too soft, so held upright while open, the screen half slid shut after a while
 - **Right rail:** new key on top, 3.4 x 6 x 1
@@ -15,14 +19,13 @@ Proposed version: `cad-v3.0.0` (was 2.1.0). The new right rail and screen shell 
 - **Both rails:** clearance mark on the underside, 0.6 deep: a bar for the decimal point, then dots for tenths and hundredths of `rail_gap`
 - **Both rails:** click fingers 1.1 -> 1.4 thick (new parameter `click_finger`) and 1 shorter: about 2.6 times as stiff (calculated, not tested). The lift stays 0.5
 - **Clearance options:** both rails on one plate with `rail_gap` 0.00, 0.05, 0.10 and 0.15. The design itself stays at 0.10
-- **Added print file:** `print/new-parts-plate.3mf`, slide frame, screen shell and the 0.00 and 0.05 rails on one plate. Test-sliced without supports, then printed
 - **Assembly file:** removed eight leftover `BodyTransfer` features that failed on every rebuild
 - **Added print file:** `print/9-keyboard-plate.3mf`, the first prototype's keyboard plate, unchanged
-- **Added print file:** `print/all-parts.3mf`, all 11 parts on one A1 mini plate, with the user's print profile. **Out of date:** its slide frame, screen shell and rails are from before the keys and marks
+- **Added print file:** `print/all-parts.3mf`, all 11 parts on one A1 mini plate, with the user's print profile and the 0.00 rails. Test-sliced, not printed in this form
 - **Reprint needed:** slide frame and both rails. Screen shell optional: the old one still fits, but can be mounted the wrong way round. The old rails also fit the new frame. Everything else: no
 - **Compatible software version:** TBD
-- **Result (2026-12-29, confirmed by the user):** printed from `new-parts-plate.3mf`. The keys drop in easily, the screen half stays open, and the 0.00 rails are the best on the user's printer
-- **Removed print files:** `full print(0.2mm, PLA silk).3mf`, replaced by `all-parts.3mf`; `7-left-rail-tight.3mf`, `8-right-rail-tight.3mf`, `rails-tight.3mf` and `rails-zero-gap.3mf`, replaced by the `rails-gap` files. The 0.05 rails without key and marks were printed and slid easily
+- **Result (2026-12-29, confirmed by the user):** printed from a temporary plate with the frame, shell and the 0.00 and 0.05 rails. The keys drop in easily, the screen half stays open, and the 0.00 rails are the best on the user's printer
+- **Removed print files:** `full print(0.2mm, PLA silk).3mf`, replaced by `all-parts.3mf`; `cyberdeck-case-assembly-m2 bambu project.3mf`, which held parts from 2026-12-19; `7-left-rail-tight.3mf`, `8-right-rail-tight.3mf`, `rails-tight.3mf` and `rails-zero-gap.3mf`, replaced by the `rails-gap` files. The 0.05 rails without key and marks were printed and slid easily
 
 | Part | Print file | Print status |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 A pocket cyberdeck: Raspberry Pi Zero 2 W, e-paper screen, small keyboard, and a single 18650 battery, in a custom sliding case.
 
-**Status (2026-12-20):** the base and slide frame of case version 1 are printed and tried. All case parts are printed. Version 2 of the base and frame is printed too. The screwed keyboard clamp is printed and works very well. The base and slide frame with 4 more travel and the shell with the taller notch are printed and in use. Only open issue: it swings when fully open.
+**Status (2026-12-29):** case `cad-v3.0.0` is printed, assembled and works well, with the 0.00 rails. Not confirmed yet: that the swing when fully open is gone with those rails.
 
 ## Case concept
 
@@ -39,7 +39,7 @@ Modelled in `archive/cyberdeck-layout-v2.sc`, which uses the prototype's keyboar
 - `hardware/`: everything for the case and the components
   - `cyberdeck-case.sc`: case parts only, current design (53 travel, keyboard clamp, two separate rails)
   - `cyberdeck-case-assembly.sc`: the same case with all the components, for collision checks (`travel` 0 to 53). The slide is a working joint
-  - `print/`: print files for the case, already in print orientation. Version 2; the base, slide frame and both rails are printed and confirmed (2026-12-27). Not known yet whether the version 2 shell (1.8 pilots) was printed or the old one reused. `cyberdeck-case-assembly-m2 bambu project.3mf` is the user's own Bambu Studio project and holds older versions of some parts.
+  - `print/`: print files for the case, already in print orientation. **Only finished parts, the rail options and an up-to-date `all-parts.3mf` belong here (the user, 2026-12-29)**; put test plates and old versions somewhere else.
   - `parts/`: editable SolidCraft designs (`.sc`), one per component
   - `step/`: STEP files of the components for other CAD programs
   - `tests/`: rail test prints
@@ -213,7 +213,7 @@ Base and slide frame with 53 travel and tighter rail ends are printed and assemb
 - **Fit:** the old rails and shell fit the new frame. The new right rail and new shell don't fit the old frame.
 - **Clearance marks:** on the underside of both rails, 0.6 deep, readable with the case assembled. The user's idea: a bar for the decimal point, then a row of dots for tenths, then one for hundredths. The dots follow `rail_gap` through `mark_tenths` and `mark_hundredths`, so never set those by hand. A row with zero dots gives the warning "the cut removes no material"; that is expected.
 - **Options:** `print/rails-gap-0.00.3mf`, `-0.05`, `-0.10` and `-0.15`, both rails on one plate, the right one moved 20 in x. The design stays at 0.10. Export all four again whenever a rail changes (`--param rail_gap=0.05` and so on).
-- **`print/new-parts-plate.3mf`** (the user asked for it, 2026-12-29): slide frame, screen shell and the 0.00 and 0.05 rails on one A1 mini plate. Merged from the separate print files, 6 apart. Test-sliced at 0.2 mm, 3 walls, gyroid, no supports: 1 h 15 min, 34 g.
+- The first print used a temporary plate, `new-parts-plate.3mf` (frame, shell, 0.00 and 0.05 rails). It was removed on 2026-12-29 and is in the Git history.
 
 The user's design, after the left rail test piece worked well: symmetrical, with the stop slots in the rails instead of the base. Where older sections disagree, this one is right.
 
@@ -279,7 +279,7 @@ Rules for every change to the 3D models. Follow them without asking, except wher
 - **Dragging the screen half or playing the study cuts the joint's link to `travel`.** If that gets saved, `--param travel=` no longer moves anything and the collision checks test one position only. Before checking, confirm that `Screen shell` moves in the report when `travel` changes; if not, restore the file from Git or set the joint's value to `travel` again.
 - `parts/*.sc` are the component models, `tests/*.sc` the test pieces.
 - STEP, STL and 3MF files made from these are exports. Never edit them by hand; change the source and export again.
-- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/cyberdeck-case-assembly-m2 bambu project.3mf` and `print/all-parts.3mf` (all current parts on one plate, with the user's print profile) are the user's own files: never change, regenerate or release them without asking. `all-parts.3mf` contains the user's Bambu account ID, and so does the deleted `full print(0.2mm, PLA silk).3mf` in the Git history: deal with both before making the repo public.
+- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/all-parts.3mf` (all current parts on one plate, with the user's print profile) is the user's own file: never change, regenerate or release it without asking. `all-parts.3mf` contains the user's Bambu account ID, and so may the deleted Bambu projects in the Git history (`full print(0.2mm, PLA silk).3mf` does): deal with all of them before making the repo public.
 
 ### File names
 
@@ -330,7 +330,7 @@ If unsure between two levels, propose the higher one and say why. "Version 1" to
     {"command":"file.export_3mf","params":{"path":"print/8-right-rail.3mf","bodies":["Right rail"]}}]
    JSON
    ```
-   `print/all-parts.3mf` is a Bambu Studio project made from the other print files (0.2 mm, 3 walls, gyroid, textured PEI), then adjusted by the user: supports on the base, brim on the spacers (set per part, so the project-wide settings still say off). When any part changes it is out of date: tell the user and ask before replacing it, and keep their settings. Some parts are only 1 mm apart, but the base needs about 13 behind it for its supports (at 1 mm they ran into the slide frame), so keep the positions and check the gaps and a test slice.
+   `print/all-parts.3mf` is a Bambu Studio project made from the other print files (0.2 mm, 3 walls, gyroid, textured PEI), then adjusted by the user: supports on the base, brim on the spacers (set per part, so the project-wide settings still say off). When any part changes it is out of date: tell the user and ask before replacing it, and keep their settings. Some parts are only 1 mm apart, but the base needs about 13 behind it for its supports (at 1 mm they ran into the slide frame), so keep the positions and check the gaps and a test slice. Updated 2026-12-29 with the user's approval: new frame, shell and the 0.00 rails, put into the existing project so its settings stayed. The wider right rail needed room, so the clamp, left rail and spacers moved 1 mm. Test slice passed: 2 h 42 min, 61 g. Its preview picture is still the old one until it is saved in Bambu Studio. The Bambu Studio on the Windows PC (2.6) is older than the file (2.8), so slicing from the command line needs `--allow-newer-file`.
 6. Update `CHANGELOG.md`, and `bom.csv` if parts changed.
 7. Commit source, exports, changelog and BOM together.
 
@@ -373,7 +373,7 @@ Checks: rebuild passed, interference passed at travel 0/12/25/37/49/53
 1. Propose the version number with a reason, and **wait for the user's approval before tagging or pushing.**
 2. After approval, move `Unreleased` in the changelog to the new version, commit, tag it (`git tag -a cad-vX.Y.Z`) and push.
 3. Make the STEP file from the tagged source, outside the repo: `solidcraft-cli run --in cyberdeck-case.sc --out /tmp/cyberdeck-case-X.Y.Z.step --quiet`
-4. Create the GitHub release with that STEP file and `print/1-*.3mf` to `print/6-*.3mf`. Don't attach the assembly or the Pi model: the Pi board model has no stated licence.
+4. Create the GitHub release with that STEP file and `print/1-*.3mf` to `print/9-*.3mf`, and `print/rails-gap-*.3mf`. Don't attach `all-parts.3mf` (account ID), the assembly or the Pi model: the Pi board model has no stated licence.
 
 ## Working notes
 

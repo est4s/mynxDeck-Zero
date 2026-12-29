@@ -41,11 +41,10 @@ Print files are in [`hardware/print/`](hardware/print), already turned for print
 | `4-spacers.3mf` | Three spacers that press the display forward |
 | `5-fourth-spacer.3mf` | The fourth spacer, with a flat side, for the front left |
 | `6-keyboard-clamp.3mf` | Clamp bar that screws down behind the keyboard |
-| `7-left-rail.3mf`, `8-right-rail.3mf` | The rails, screwed to the slide frame and shell |
+| `7-left-rail.3mf`, `8-right-rail.3mf` | The rails, screwed to the slide frame and shell. 0.10 mm clearance |
 | `rails-gap-0.00.3mf`, `rails-gap-0.05.3mf`, `rails-gap-0.10.3mf`, `rails-gap-0.15.3mf` | Both rails on one plate, in four clearances. 0.10 is the same as files 7 and 8 |
-| `new-parts-plate.3mf` | Slide frame, screen shell and two pairs of rails (0.00 and 0.05) on one A1 mini plate |
 | `9-keyboard-plate.3mf` | The plate that carries the keyboard, X306 and Pi |
-| `all-parts.3mf` | Bambu Studio project with all the current parts on one A1 mini plate, about 1 mm apart. Its slide frame, screen shell and rails are older than the files above. Supports are on for the base, and the spacers have a brim; don't add brims to the other parts |
+| `all-parts.3mf` | Bambu Studio project with all the current parts on one A1 mini plate, about 1 mm apart, with the 0.00 rails. About 2 h 40 min and 61 g of PLA. Supports are on for the base, and the spacers have a brim; don't add brims to the other parts |
 
 Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and rails, and two hold the keyboard clamp. The X306 standoffs have machine threads: fix the keyboard plate to them with machine screws, never self-tapping ones.
 
@@ -62,6 +61,8 @@ If the slide is too loose or too tight, try rails with another clearance. Always
 | 0.05 | none | 5 dots |
 | 0.10 | 1 dot | none |
 | 0.15 | 1 dot | 5 dots |
+
+On our A1 mini, 0.00 works best. That depends on the printer: if the rails are too tight on yours, go up one step.
 
 ### Assembly
 
@@ -101,7 +102,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 | `hardware/` | `cyberdeck-case.sc` (case parts) and `cyberdeck-case-assembly.sc` (case with all components), SolidCraft CAD files |
 | `hardware/print/` | Print files |
 | `hardware/parts/`, `hardware/step/` | Component models, as SolidCraft designs and STEP files |
-| `hardware/tests/` | Rail test prints, used to choose the 0.1 mm rail gap |
+| `hardware/tests/` | Rail test prints from earlier versions |
 | `hardware/reference/` | X306 drawing and the first prototype |
 | `hardware/archive/` | Earlier versions of the case |
 | `software/` | The deck's software |
@@ -110,7 +111,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 
 ## Status
 
-The case is printed and works well: fully open, the screen half no longer swings, and it clicks and stops firmly at both ends.
+Case version 3.0.0 is printed and works well: the keys drop in easily, the screen half stays open, and it stops firmly at both ends. Changes per version are in [`hardware/CHANGELOG.md`](hardware/CHANGELOG.md).
 
 ## Credits
 
