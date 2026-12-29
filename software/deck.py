@@ -27,6 +27,7 @@ import wifi
 CLEAN_EVERY, CLEAN_IDLE = 120, 4.0  # full refresh after this many updates, in a pause
 SLEEP_AFTER = 120.0                 # panel to deep sleep between updates
 STAND_BY_AFTER = 300.0
+BOOT_HOLD = 2.0                     # extra time for the boot screen, once it is drawn
 SYNC_EVERY, SYNC_RETRY = 3600.0, 300.0
 
 
@@ -192,6 +193,7 @@ class Deck:
         last_key, minute, drawn = time.monotonic(), None, time.monotonic()
         try:
             self.panel.show(apps.Boot(self).draw(), full=True)
+            self.stop.wait(BOOT_HOLD)
         except Exception:
             logging.exception("boot screen")
         self.panel.show(self.screens[-1].draw(), full=True)
