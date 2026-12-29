@@ -52,8 +52,6 @@ Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and
 
 ### Assembly
 
-In short, below. The step-by-step guide, with a picture for every step, is in [`docs/assembly.md`](docs/assembly.md).
-
 1. Screw the X306 to the keyboard plate, and the Pi onto the X306's standoffs. Connect the wiring.
 2. Feed the keyboard wires through the opening on the left of the base.
 3. Lower the keyboard, plate and X306 into the base about 1 mm back from the front wall, then slide them forward under the front lip.
@@ -94,7 +92,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 | `hardware/reference/` | X306 drawing and the first prototype |
 | `hardware/archive/` | Earlier versions of the case |
 | `software/` | The deck's software |
-| `docs/` | Assembly instructions, renders and screen pictures |
+| `docs/` | Renders and screen pictures for this README |
 | `CLAUDE.md` | Detailed design notes and the print-test history |
 
 ## Status
