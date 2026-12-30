@@ -43,7 +43,8 @@ Modelled in `archive/cyberdeck-layout-v2.sc` (removed, see Folder layout), which
   - `parts/`: editable SolidCraft designs (`.sc`), one per component
   - `step/`: STEP files of the components for other CAD programs
   - `reference/`: source drawings; `reference/prototype/`: STEP files of the first prototype
-  - Removed on 2026-12-29 at the user's request: `tests/` (rail test pieces) and `archive/` (superseded designs). Where these notes name files in them, get them from the tag: `git show "cad-v3.0.0:hardware/tests/rail-test.sc" > rail-test.sc`. The archive had `cyberdeck-case-v2.sc` (base with flexible arms), `cyberdeck-case-v3-clamp.sc` (clamp, 49 travel), `cyberdeck-case-assembly-v1.sc` (before the M2 screw change), `cyberdeck-layout-v1.sc` (plain 2 mm plate) and `cyberdeck-layout-v2.sc` (prototype's keyboard base as plate)
+  - `tests/`: test pieces. `keyboard-plate-fit-test.sc` and `-print.3mf` (2026-12-30, not printed yet): the bottom 1.2 of the keyboard plate, to check its holes on the X306
+  - Removed on 2026-12-29 at the user's request: the old `tests/` (rail test pieces) and `archive/` (superseded designs). Where these notes name files in them, get them from the tag: `git show "cad-v3.0.0:hardware/tests/rail-test.sc" > rail-test.sc`. The archive had `cyberdeck-case-v2.sc` (base with flexible arms), `cyberdeck-case-v3-clamp.sc` (clamp, 49 travel), `cyberdeck-case-assembly-v1.sc` (before the M2 screw change), `cyberdeck-layout-v1.sc` (plain 2 mm plate) and `cyberdeck-layout-v2.sc` (prototype's keyboard base as plate)
 - Paths below without `software/` are inside `hardware/`.
 
 ## Components
