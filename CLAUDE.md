@@ -2,7 +2,7 @@
 
 A pocket cyberdeck: Raspberry Pi Zero 2 W, e-paper screen, small keyboard, and a single 18650 battery, in a custom sliding case.
 
-**Status (2026-12-29):** case `cad-v3.0.0` is printed, assembled and works well, with the 0.00 rails. Not confirmed yet: that the swing when fully open is gone with those rails.
+**Status (2026-12-30):** case `cad-v3.0.0` is printed, assembled and works well, with the 0.00 rails. Fully open, the screen no longer swings (confirmed by the user).
 
 ## Case concept
 
@@ -78,7 +78,7 @@ All sizes in mm, taken from the models unless noted.
 ### CardKB
 - PCB 1 thick, key tops 1.8 above it. The Grove connector, 5 above the PCB, is the tallest part and exits on the short left side.
 - One hole in the top left corner; no other mounting holes.
-- I2C address 0x5F, powered from the Grove 5V pin. Logic level not confirmed, so check before wiring it to the Pi's 3.3V pins.
+- I2C address 0x5F. Powered from the Pi's 3.3V (pin 1), never 5V (the user, 2026-12-30). All wiring is in `docs/BUILD.md`.
 - **Size conflict:** the model is 84 x 54, but M5Stack lists 88 x 54 x 5. The prototype's base and case were drawn for 84 x 54, and the real keyboard fitted (a bit snug), so 84 x 54 is right. Add a little more clearance.
 
 ### X306

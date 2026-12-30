@@ -37,7 +37,7 @@ Major version: the new right rail and screen shell don't fit slide frames printe
 - **Added print file:** `print/all-parts.3mf`, all 11 parts on one A1 mini plate, with the user's print profile and the 0.00 rails. Test-sliced, not printed in this form
 - **Reprint needed:** slide frame and both rails. Screen shell optional: the old one still fits, but can be mounted the wrong way round. The old rails also fit the new frame. Everything else: no
 - **Compatible software version:** TBD
-- **Result (2026-12-29, confirmed by the user):** printed from a temporary plate with the frame, shell and the 0.00 and 0.05 rails. The keys drop in easily, the screen half stays open, and the 0.00 rails are the best on the user's printer
+- **Result (2026-12-29, confirmed by the user):** printed from a temporary plate with the frame, shell and the 0.00 and 0.05 rails. The keys drop in easily, the screen half stays open, and the 0.00 rails are the best on the user's printer. With them the screen no longer swings when fully open (2026-12-30)
 - **Removed print files:** `full print(0.2mm, PLA silk).3mf`, replaced by `all-parts.3mf`; `cyberdeck-case-assembly-m2 bambu project.3mf`, which held parts from 2026-12-19; `7-left-rail-tight.3mf`, `8-right-rail-tight.3mf`, `rails-tight.3mf` and `rails-zero-gap.3mf`, replaced by the `rails-gap` files. The 0.05 rails without key and marks were printed and slid easily
 
 | Part | Print file | Print status |
