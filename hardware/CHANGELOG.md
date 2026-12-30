@@ -13,12 +13,13 @@ Print status: `untested`, `printed` or `fit confirmed`.
   - **Why:** the old holes were 0.85 to 1.3 off centre, and the plate was breaking the pegs
   - Clearance in the model: at least 1.0 around the pegs and 1.45 around the solder pads
 - **New source file:** `parts/keyboard-plate.sc`
-- **Test piece:** `tests/keyboard-plate-fit-test-print.3mf`, the bottom 1.2 of the new plate, to check the holes on the X306. Untested
-- **Reprint needed:** keyboard plate only. `print/all-parts.3mf` still has the old plate
+- **Test piece:** `tests/keyboard-plate-fit-test-print.3mf`, the bottom 1.2 of the new plate, to check the holes on the X306. **Fit confirmed by the user (2026-12-30)**
+- **Reprint needed:** keyboard plate only
+- **`print/all-parts.3mf`:** has the new plate; positions and print settings unchanged. Test-sliced, not printed in this form
 
 | Part | Print file | Print status |
 |---|---|---|
-| Keyboard plate | `print/9-keyboard-plate.3mf` | untested |
+| Keyboard plate | `print/9-keyboard-plate.3mf` | untested, its fit test piece fits |
 
 ## cad-v3.0.0 (2026-12-29)
 
