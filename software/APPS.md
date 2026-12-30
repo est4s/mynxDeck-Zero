@@ -1,7 +1,7 @@
 # Making an app for the deck
 
 An app is one Python file. Put it in `~/deck-apps/` on the Pi and restart the deck
-(System > Restart, or `systemctl --user restart deck`). It then appears in the home screen's
+(`systemctl --user restart deck`, or System > Restart, which restarts the whole Pi). It then appears in the home screen's
 menu, in the Apps folder (or the folder its `FOLDER` names), and can be moved from there.
 
 A bigger app can be a folder instead: `~/deck-apps/NAME/app.py`, with its other files beside it.

@@ -5,7 +5,11 @@ for the WeAct 3.7" e-paper and the M5Stack CardKB. Runs on the Pi from `~/deck` 
 
 ## Install or update
 
-From this folder, on the PC (Git Bash):
+To set up a new deck, follow the [build guide](../docs/BUILD.md#4-install-the-software-and-test): it
+installs the packages below on the Pi, downloads this folder from GitHub, runs `setup.sh` and
+starts the deck at boot.
+
+To copy your own changes over from a PC instead, from this folder (Git Bash):
 
     tar cz --exclude=__pycache__ . | ssh <user>@raspi.local 'mkdir -p ~/deck && cd ~/deck && tar xz && sh install.sh'
 
@@ -14,16 +18,21 @@ Once, on the Pi, so the deck may manage Wi-Fi, set the clock and power off witho
 
     sudo sh ~/deck/setup.sh
 
+It also installs a small device tree overlay, `deck-poweroff.dts`, so that power off really halts
+the Pi. Restart the Pi once after the first run. For the deck to start at boot without a login, also
+run `sudo loginctl enable-linger $USER` once.
+
 Not in this folder: `~/deck/lib`, the pip packages `segno`, `recurring-ical-events` and `pyte`
-(pure Python; `pip install --target lib ...` on any computer, then copy the folder over).
-`python3-dateutil`, `python3-pil`, `python3-smbus2`, `python3-spidev` and `python3-lgpio` come
-from the system. The fonts are in `fonts/`, each with its licence (SIL OFL 1.1).
+(pure Python; `python3 -m pip install --target ~/deck/lib ...` on the Pi, or `--target lib` on any
+computer and copy the folder over). `python3-dateutil`, `python3-pil`, `python3-smbus2`,
+`python3-spidev` and `python3-lgpio` come from the system (`apt`), and `setup.sh` needs
+`device-tree-compiler`. The fonts are in `fonts/`, each with its licence (SIL OFL 1.1).
 
 ## The menu
 
 The home screen's menu starts as Notes, Journal, Calendar, To-do, the folders Apps (Shell,
 Timer) and Games (Letters, Blocks, Star Guard), and System, which holds Wi-Fi, Settings, the battery,
-Restart and Power off.
+Clean the screen (a full refresh), Restart (the Pi) and Power off.
 
 **Tab** on the home screen edits the menu, like a file manager:
 

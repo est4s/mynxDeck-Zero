@@ -16,7 +16,7 @@ X306 V1.5 UPS board,1,Geekworm,parts/geekworm-x306-v1.5.sc
 "BT2 x 8 (M2) socket head self-tapping screw (rails and frame to shell)",4,Bambu Lab,n/a
 "BT2 x 8 (M2) socket head self-tapping screw (keyboard clamp)",2,Bambu Lab,n/a
 "M2.5 x 5 flat head machine screw, FHCS (keyboard plate to X306)",4,Bambu Lab,n/a
-"M2.5 x 5 flat head machine screw, FHCS (Pi to X306 standoffs)",4,included with the X306,n/a
+"M2.5 x 5 machine screw (Pi to X306 standoffs)",4,included with the X306,n/a
 Display cable,1,included with the e-paper module,n/a
 Keyboard cable (one end cut and soldered to the Dupont cables),1,included with the CardKB,n/a
 Dupont cable (keyboard cable to Pi header),4,on hand,n/a

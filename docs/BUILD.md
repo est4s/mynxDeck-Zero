@@ -171,7 +171,7 @@ The home screen should appear after the restart, and the keys should move the se
 
 | Problem | Check |
 |---|---|
-| Nothing on the display | `ls /dev/spidev0.0` should find the file. If it does, check the display's wires |
+| Nothing on the display | `ls /dev/spidev0.0` should find the file. If not, SPI is off: run the first install command again. If it does, check the display's wires |
 | Log says "the e-paper stays busy" | The display's wires, purple (BUSY, pin 18) first |
 | Keys do nothing | `i2cdetect -y 1` should show `5f`. If not, check yellow (pin 3), white (pin 5) and the keyboard's power |
 | The Pi never joins your Wi-Fi, or the deck says "Wrong password?" for a right password | The router may use mixed WPA2/WPA3 security. Our Pi got no answer from a router like that, but joined a WPA2-only network. Set its 2.4 GHz Wi-Fi to WPA2 only, or use another WPA2-only network. If you can't log in yet, write the card again with that network, and connect your computer to it too. Some guest networks keep devices apart, and then the login can't work |
@@ -217,7 +217,7 @@ Front is the side facing you when you type. Left and right are seen from there.
 
    ![The wired stack above the base](build/lower.png)
 
-7. **Keyboard clamp.** Fit it behind the keyboard with two **BT2 x 8** screws, without pinching the display cable. Tighten them a little at a time, in turn, until nothing moves.
+7. **Keyboard clamp.** Fit it behind the keyboard, with its short end on the right beside the display cable, using two **BT2 x 8** screws. Don't pinch the cable. Tighten the screws a little at a time, in turn, until nothing moves.
 
    ![Keyboard clamp and two screws above the base](build/clamp.png)
 

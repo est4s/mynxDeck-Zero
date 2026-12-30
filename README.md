@@ -12,7 +12,7 @@ A pocket computer with an e-paper screen and a tiny keyboard. The screen slides 
 |---|---|
 | ![Open, seen from the front](docs/renders/open-top.png) | ![From behind](docs/renders/back.png) |
 
-*Renders of the CAD model, with the printed parts in nebula purple. The screen content was added to the renders afterwards, drawn by the deck's software: the logo, slightly enlarged, in the first picture, and the real home screen in the others.*
+*Renders of the CAD model, with the printed parts in nebula purple. The screen content was added to the renders afterwards, drawn by the deck's software: the logo, slightly enlarged, in the first picture, and the home screen in the others, from an earlier version of the software that still had Wi-Fi in the main menu.*
 
 ## What's inside
 
@@ -60,7 +60,7 @@ Start with the [illustrated build guide](https://est4s.github.io/mynxDeck-Zero/)
 
 A small "operating system" for the deck: a shell with apps, written in Python, on top of Raspberry Pi OS. It runs as a user service and draws straight to the e-paper. See [`software/README.md`](software/README.md) for installing, keys and files.
 
-Apps: notes, a daily journal, a calendar that can sync online calendars, a to-do list, Wi-Fi, and system settings with a battery estimate. Notes can be sent to a phone as a QR code, with no network needed.
+Apps: notes, a daily journal, a calendar that can sync online calendars, a to-do list, a shell, a timer, three games (Letters, Blocks and Star Guard), and System, with Wi-Fi, settings and a battery estimate. You can add your own apps: see [`software/APPS.md`](software/APPS.md). Notes can be sent to a phone as a QR code, with no network needed.
 
 | | |
 |---|---|
@@ -72,7 +72,7 @@ Apps: notes, a daily journal, a calendar that can sync online calendars, a to-do
 | ![Wi-Fi password](docs/screens/password.png) Joining a network | ![System](docs/screens/system.png) System |
 | ![Shown while the deck is off](docs/screens/off.png) Left on the screen when the deck is off | |
 
-The screens are drawn by the real software with sample content, on a PC instead of the Pi: [`software/tests/demo.py`](software/tests/demo.py). To make them again, put `CourierPrime-Bold.ttf` in `software/`, install Pillow, segno, python-dateutil and recurring-ical-events, and run `python software/tests/demo.py <output folder>`.
+The screens are drawn by the real software with sample content, on a PC instead of the Pi: [`software/tests/demo.py`](software/tests/demo.py). To make them again, install Pillow, segno, python-dateutil, recurring-ical-events and pyte, and run `python software/tests/demo.py <output folder>`.
 
 ## Folder layout
 
