@@ -145,6 +145,7 @@ def main():
         meshes()
     for name in ("fig.html", "scenes.js", "cables.js"):
         shutil.copy(HERE / name, WORK / name)
+    shutil.copy(HERE.parents[1] / "screens" / "home.png", WORK / "screen.png")
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(WORK)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     with ThreadPoolExecutor(4) as pool:

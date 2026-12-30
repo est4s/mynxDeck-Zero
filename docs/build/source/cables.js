@@ -31,6 +31,8 @@ const DC={
  loose(i,zt,h=0){const [n]=dC[i],d=i-3.5,[px,py]=pin(n),r=dOut[n];
   return [[62+d*1.5,102,zt],[61.6+d*1.5,98,zt],[60+d*1.5,82,zt],[57+d*1.4,66,zt],[50+d*.9,50,-14],[px+10,38+d*.4,-28-r*.5-h*.5],[px+3,31.5,-33.4-r*.3-h],[px+.2,py+.8,-32-h],[px,py,-29.4-h],[px,py,-26.4-h]]},
  apart(i,zt){const d=i-3.5,x=27-d*3.6;return [[62+d*1.5,102,zt],[61.6+d*1.5,98,zt],[60+d*1.5,84,zt],[52+d*1.2,72-d,zt],[x+4,64-d*.3,zt-1],[x+.4,58,zt-1.5],[x,53,zt-1.5],[x,49,zt-1.5]]},
+ // on the table, to the back of a display that lies face up
+ bench(i,zt){const d=i-3.5;return [[-12,79+d*1.5,zt],[-8,79+d*1.5,zt],[30,80+d*1.5,zt],[66,81+d*1.3,zt],[74-d*.6,72+d*.6,zt],[62-d*.5,62+d*.5,zt-2],...DC.tail(i).slice(2)]},
  // in the screen half: from the socket, around the loop of spare cable
  loop(i){const d=i-3.5,y=17+d*1.5,R=11-d*1.5,yR=28+R;return [[25.3,y,7.4],[20,y,7.4],[12,y,5.8],[12-R*.72,28-R*.7,5.6],[12-R,28,5.6],[12-R*.72,28+R*.7,5.6],[12,yR,5.6],[27,yR,5.6]]},
  slot(i){const yR=39-(i-3.5)*1.5;return [[34,yR-.3,5.4],[38.6,yR-.6,2],[39.6,yR-1,-8],[39.8,37+(yR-37)*.85,-26],[41,38+(yR-38)*.8,-42]]},

@@ -54,7 +54,7 @@ The rails come in four clearances, marked with dots on the underside. The build 
 
 ### Building one
 
-The [build guide](docs/BUILD.md) covers the parts and screws, wiring, software setup and assembly, step by step.
+Start with the [illustrated build guide](https://est4s.github.io/mynxDeck-Zero/). The [text version](docs/BUILD.md) covers the parts and screws, wiring, software setup and assembly, step by step.
 
 ## Software
 

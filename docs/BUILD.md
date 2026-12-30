@@ -132,39 +132,38 @@ There is no power cable. The X306 feeds the Pi through spring pins that press on
 
 ## 4. Install the software and test
 
+New to this? The [build guide page](https://est4s.github.io/mynxDeck-Zero/#software) has the same steps with every choice, what you should see, and copy buttons.
+
 ### Set up the Pi
 
-1. Write **Raspberry Pi OS Lite (64-bit)** to the microSD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/). In its settings, set the host name to `raspi`, choose a user name and password, enter your Wi-Fi and turn on SSH.
-2. Put the card in the Pi. Connect all 12 wires as shown under [Wiring](#3-wiring), then screw the Pi onto the X306's standoffs with the four screws that came with it.
-3. Plug in the keyboard and the display, put the cell in and press the X306's button once.
-4. Log in from your computer. Replace `<user>` with your user name, here and below:
+1. Write **Raspberry Pi OS Lite (64-bit)** to the microSD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/). It is under **Raspberry Pi OS (other)**. In the next screens, set the host name to `raspi`, choose a user name and password, enter your Wi-Fi (2.4 GHz), and turn on SSH with password authentication.
+2. Put the card in the Pi.
+
+   ![microSD card in front of the Pi's card slot](build/sdcard.png)
+
+3. Connect all 12 wires as shown under [Wiring](#3-wiring), then screw the Pi onto the X306's standoffs with the four screws that came with it. Plug in the keyboard and the display, put the cell in and press the X306's button once. The display stays blank until the deck is installed.
+
+   ![Everything connected on the table](build/bench.png)
+
+4. Wait about five minutes for the first start, then log in from your computer. Replace `<user>` with your user name:
 
        ssh <user>@raspi.local
 
-5. On the Pi, turn on SPI (display) and I2C (keyboard), and install what the deck needs:
-
-       sudo raspi-config nonint do_spi 0
-       sudo raspi-config nonint do_i2c 0
-       sudo apt update
-       sudo apt install python3-dateutil python3-pil python3-smbus2 python3-spidev python3-lgpio python3-pip device-tree-compiler i2c-tools
-       python3 -m pip install --target ~/deck/lib segno recurring-ical-events pyte
-       sudo reboot
-
-   The `0` in the first two lines means "on".
-
 ### Install the deck
 
-1. On your computer, in this repo's `software` folder (on Windows, use Git Bash):
+Run these three commands on the Pi, one at a time.
 
-       tar cz --exclude=__pycache__ . | ssh <user>@raspi.local 'mkdir -p ~/deck && cd ~/deck && tar xz && sh install.sh'
+1. Turn on SPI (display) and I2C (keyboard), and install what the deck needs:
 
-2. On the Pi, once:
+       sudo raspi-config nonint do_spi 0 && sudo raspi-config nonint do_i2c 0 && sudo apt update && sudo apt install -y python3-dateutil python3-pil python3-smbus2 python3-spidev python3-lgpio python3-pip device-tree-compiler i2c-tools && python3 -m pip install --target ~/deck/lib segno recurring-ical-events pyte
 
-       sudo sh ~/deck/setup.sh
-       sudo loginctl enable-linger $USER
-       sudo reboot
+2. Download the deck and start it:
 
-   `setup.sh` lets the deck manage Wi-Fi, the clock and power off. The second line starts the deck at boot, without anyone logging in.
+       curl -fL https://github.com/est4s/mynxDeck-Zero/archive/refs/heads/main.tar.gz | tar xz -C ~/deck --strip-components=2 mynxDeck-Zero-main/software && sh ~/deck/install.sh && echo "Deck installed"
+
+3. Let the deck manage Wi-Fi, the clock and power off, and start it at boot. Then the Pi restarts:
+
+       sudo sh ~/deck/setup.sh && sudo loginctl enable-linger $USER && sudo reboot
 
 ### Test before you build it in
 
@@ -212,6 +211,8 @@ Front is the side facing you when you type. Left and right are seen from there.
    ![Keyboard above the plate, its plug pushed in](build/kb.png)
 
 6. **Into the base.** Bring the white plug up through the base's rear right corner. Lower the stack about 1 mm back from the front wall, with the battery at the rear and the ports at the front, and guide the keyboard wires into the opening in the left wall. Then slide it forward under the front lip.
+
+   **Careful with the power button.** It sticks out on the right side of the X306. Don't let it catch on the base, and don't force the stack in. We haven't tested the button in this case yet: ours arrived broken. Before you go on, check that it clicks when you press the tab on the base's right side.
 
    ![The wired stack above the base](build/lower.png)
 
