@@ -9,7 +9,8 @@ From this folder, on the PC (Git Bash):
 
     tar cz --exclude=__pycache__ . | ssh est4s@raspi.local 'mkdir -p ~/deck && cd ~/deck && tar xz && sh install.sh'
 
-Once, on the Pi, so the deck may manage Wi-Fi and power off without a password:
+Once, on the Pi, so the deck may manage Wi-Fi, set the clock and power off without a password
+(run it again after an update that changes `setup.sh`):
 
     sudo sh ~/deck/setup.sh
 
@@ -42,7 +43,12 @@ New app files appear in the Apps folder (see [APPS.md](APPS.md) for your own).
 ## Settings
 
 System > Settings chooses the font (Courier Prime or JetBrains Mono) and turns the picture
-upside down. The choices are kept in `~/deck/data/settings.txt`, which can also be edited by hand.
+upside down. These choices are kept in `~/deck/data/settings.txt`, which can also be edited by hand.
+
+It also has the clock. With "Automatic time" on, the Pi takes the time from the internet. "Date and
+time" sets it by hand (`2026-12-30 14:05`, or only `14:05`); if automatic time is on, the internet
+corrects it at the next connection. The Pi has no clock chip, so without internet the time must be
+set again after the power was off. The time zone is the Pi's own: `sudo raspi-config` changes it.
 
 ## Online calendar
 
@@ -60,7 +66,7 @@ Anyone with that address can read the calendar, so treat it like a password.
 | Accents | Fn + a q o u s g i c e = ä å ö ü ş ğ ı ç é |
 | Notes list | type to search, Tab = QR code for your phone, Backspace deletes (to `~/notes/.trash`) |
 | Calendar | arrows day/week, `,` `.` month, t today, n new, Enter day, j journal, s sync |
-| Shell | Fn + a letter = Ctrl + it (Fn+C stops a command), Esc goes to the program, Fn+Esc leaves (the shell keeps running), Fn+Up/Down scroll back, `exit` ends it |
+| Shell | Fn + a letter = Ctrl + it (Fn+C stops a command), Esc goes to the program, Fn+Esc leaves (the shell keeps running), Up/Down bring back earlier commands, Fn+Up/Down scroll, `exit` ends it |
 | Timer | Up/Down minutes, Enter start/pause, Backspace reset |
 | Letters | type a five-letter word, Enter guesses; black = right place, grey frame = elsewhere, no tile = not in it; Tab = practice word when done |
 | Blocks | Left/Right move, Up turn (z the other way), Down one row, Space/Enter drop, Tab pause, Esc leaves (the game is kept) |

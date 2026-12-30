@@ -25,7 +25,7 @@ class App(kit.Screen):
 """)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-import apps, deck, store, ui, wifi
+import apps, clock, deck, store, ui, wifi
 from apps import *
 
 SHOTS = "/tmp/deck-shots"
@@ -98,6 +98,21 @@ def new(n, pw):
     if pw == "bad": raise wifi.WifiError("Wrong password?")
 wifi.connect_new, wifi.connect_known = new, lambda u: calls.append(u)
 wifi.forget = lambda u: calls.append("forget " + u)
+now = datetime(2026, 12, 30, 9, 0)
+assert clock.parse("14:05", now) == datetime(2026, 12, 30, 14, 5) == clock.parse(" 2026.12.30 14.05", now)
+assert not any(clock.parse(t, now) for t in ("", "25:00", "2026-02-30 10:00", "1999-01-01 10:00", "14:5", "soon"))
+ticks = {"auto": True, "busy": 2, "log": []}
+def fake_timedatectl(*args):
+    ticks["log"].append(args[0])
+    if args[0] == "show": return "yes\n" if ticks["auto"] else "no\n"
+    if args[0] == "set-ntp": ticks["auto"] = args[1] == "true"
+    if args[0] == "set-time":
+        assert not ticks["auto"]
+        ticks["busy"] -= 1
+        if ticks["busy"] >= 0: raise clock.ClockError("Automatic time synchronization is enabled")
+        ticks["time"] = args[1]
+    return ""
+clock.timedatectl = fake_timedatectl  # never the real clock
 keys, stop, errors = queue.Queue(), threading.Event(), []
 d = deck.Deck(panel, keys, stop)
 def app():
@@ -172,6 +187,11 @@ send(RIGHT); assert ui.face == "jetbrains" and "font = jetbrains" in store.read(
 assert "theme" not in store.read(store.Settings.PATH) and "app." not in store.read(store.Settings.PATH)
 shot("settings-jetbrains"); send(LEFT); assert ui.face == "courier"; send(RIGHT)
 send(DOWN, ENTER); assert panel.angle == 270 and d.flipped(); send(ENTER); assert panel.angle == 90
+until(lambda: top().auto is True, "automatic time"); send(DOWN, ENTER); until(lambda: type(top()) is apps.Settings and top().auto is False, "automatic off")
+send(ENTER); until(lambda: type(top()) is apps.Settings and top().auto is True, "automatic on"); shot("settings-clock")
+send(DOWN, ENTER); is_(Prompt); send(DELETE, "25:00", ENTER); is_(Prompt); assert "Not a time" in top().label; shot("set-clock")
+send(DELETE, "2026-12-30 14:05", ENTER); until(lambda: type(top()) is apps.Settings, "clock set")
+assert ticks["time"].startswith("2026-12-30 14:05:0") and ticks["auto"], ticks
 send(DOWN); assert top().at == 0
 send(ESC, ESC); is_(Home); shot("home-jetbrains")
 
@@ -286,7 +306,7 @@ send("u"); a = top(); assert a.state == "paused" and a.game.score == saved["game
 send(ENTER); a.game.rng.random = lambda: 1.0; a.game.shot = None; a.game.drops = [(a.game.x + 12, sg.PY - 10)]
 until(lambda: a.state != "playing", "hit"); assert a.state == "paused" and a.flash.startswith("Hit") and a.game.lives == 2
 shot("starguard-hit"); send(ENTER); a.game.lives = 1; a.game.shot = None; a.game.drops = [(a.game.x + 12, sg.PY - 10)]
-until(lambda: a.state == "over", "game over"); assert json.load(open(sg.App.PATH))["game"] is None
+until(lambda: a.state == "over", "game over"); done(); assert json.load(open(sg.App.PATH))["game"] is None
 send(ENTER); assert a.state == "over", "no restart straight after"; shot("starguard-over"); send(ESC); is_(Home)
 
 # the shell: a real bash
@@ -294,6 +314,8 @@ send(ESC, "a", "x"); sh = sys.modules["deck_app_shell"]
 def term(): 
     with sh.session.lock: return "\n".join(sh.session.screen.display)
 send("echo hi-$((6*7))\r"); until(lambda: "hi-42" in term(), "shell output"); shot("shell")
+assert ui.font("term").getlength("M" * sh.COLS) == sh.COLS * sh.CELL_W, "letters must match the cursor's grid"
+n = term().count("echo hi-"); send(UP); until(lambda: term().count("echo hi-") == n + 1, "up brings back the last command"); send(LEFT, RIGHT, DOWN, 0x93)  # Fn+U clears
 send("sleep 30\r"); time.sleep(.5); send(0xA8, "echo after-$((1+1))\r")  # Fn+C stops sleep
 until(lambda: "after-2" in term(), "ctrl-c", 10)
 send("seq 1 40\r"); until(lambda: "40" in term().split(), "seq"); send(FN_UP); assert sh.session.scrolled()

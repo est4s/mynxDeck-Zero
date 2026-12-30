@@ -2,7 +2,8 @@
 
 The CardKB has no Ctrl key, so here Fn + a letter is Ctrl + that letter.
 Esc goes to the program (vim, less); Fn+Esc leaves the shell, which keeps
-running until you come back or type `exit`. Fn+Up/Down scroll back.
+running until you come back or type `exit`. Up/Down bring back earlier commands,
+Fn+Up/Down scroll.
 """
 import atexit
 import fcntl
@@ -30,8 +31,9 @@ ICON = """
 ##########
 """
 
-COLS, ROWS = 52, 13          # 8 x 16 px cells: JetBrains Mono 14
-CELL_W, CELL_H = 8, 16
+COLS, ROWS = 51, 13          # 8 x 16 px cells: JetBrains Mono 14
+CELL_W, CELL_H, LEFT = 8, 16, 4
+DECCKM = 1 << 5              # arrow-key mode, as pyte stores it; pyte has no name for it
 KEYS = {kit.ENTER: b"\r", kit.BACKSPACE: b"\x7f", kit.TAB: b"\t", kit.ESC: b"\x1b",
         kit.DELETE: b"\x1b[3~", kit.FN_LEFT: b"\x1b[H", kit.FN_RIGHT: b"\x1b[F",
         0x8B: b"\x17"}  # Fn+Backspace: delete the word before
@@ -45,7 +47,6 @@ class Session:
 
     def __init__(self, changed):
         import pyte
-        self.pyte = pyte
         self.screen = pyte.HistoryScreen(COLS, ROWS, history=1000, ratio=0.5)
         self.stream = pyte.ByteStream(self.screen)
         self.lock = threading.Lock()
@@ -96,7 +97,7 @@ class Session:
 
     def cursor_keys(self):
         """Programs such as less ask for the other arrow-key codes."""
-        return self.pyte.modes.DECCKM in self.screen.mode  # stored shifted, as the constant is
+        return DECCKM in self.screen.mode
 
     def close(self):
         if self.alive:
@@ -162,7 +163,7 @@ class App(kit.Screen):
                     while end < COLS and line[end].reverse == rev:
                         end += 1
                     text = "".join(line[i].data or " " for i in range(x, end))
-                    left = 2 + x * CELL_W
+                    left = LEFT + x * CELL_W
                     if rev:
                         p.d.rectangle((left, base - 12, left + (end - x) * CELL_W - 1, base + 3), fill=0)
                     if text.strip():
@@ -170,14 +171,14 @@ class App(kit.Screen):
                     x = end
             c = screen.cursor
             if not c.hidden and not s.scrolled() and c.y < ROWS and c.x < COLS:
-                left, base = 2 + c.x * CELL_W, 13 + c.y * CELL_H
+                left, base = LEFT + c.x * CELL_W, 13 + c.y * CELL_H
                 p.d.rectangle((left, base - 12, left + CELL_W - 1, base + 3), fill=0)
                 ch = screen.buffer[c.y][c.x].data
                 if ch.strip():
                     p.d.text((left, base), ch, font=f, fill=1, anchor="ls")
             scrolled = s.scrolled()
         p.d.line((0, 212, kit.W, 212), fill=0)
-        hints = [("fn+c", "ctrl-c"), ("fn+d", "ctrl-d"), ("fn+up/dn", "scroll"), ("fn+esc", "leave")]
+        hints = [("fn+c", "ctrl-c"), ("fn+up/dn", "scroll"), ("fn+esc", "leave")]
         if scrolled:
             hints = [("fn+down", "back down"), ("any key", "type")]
         x = 6

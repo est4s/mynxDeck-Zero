@@ -33,10 +33,10 @@ face = "courier"
 _fonts = {}
 
 
-def load(file, size, weight=None):
-    key = (file, size, weight)
+def load(file, size, weight=None, **how):
+    key = (file, size, weight, *how.values())
     if key not in _fonts:
-        f = ImageFont.truetype(os.path.join(FONTS, file), size)
+        f = ImageFont.truetype(os.path.join(FONTS, file), size, **how)
         if weight:
             f.set_variation_by_axes([weight])
         _fonts[key] = f
@@ -55,7 +55,9 @@ def label():
 
 def font(role):
     if role == "term":  # the shell's cells: always JetBrains, for its box-drawing characters
-        return load(JETBRAINS, 14, 600)
+        # Basic layout: letters exactly 8 wide. Raqm, the default on the Pi, makes them
+        # 8.4, so text would run past the cursor and off the screen.
+        return load(JETBRAINS, 14, 600, layout_engine=ImageFont.Layout.BASIC)
     _, file, weight = FACES[face]
     return load(file, SIZES[role], weight)
 

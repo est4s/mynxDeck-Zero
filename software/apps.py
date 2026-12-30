@@ -10,6 +10,7 @@ import time
 from calendar import Calendar as MonthGrid
 from datetime import date, datetime, timedelta
 
+import clock
 import menu as menu_
 import store
 import ui
@@ -942,33 +943,77 @@ def wifi_state():
 
 
 class Settings(Screen):
-    """The font, and which way up the screen is."""
-    ROWS = ["Font", "Screen"]
+    """The font, which way up the screen is, and the clock."""
+    ROWS = ["Font", "Screen", "Automatic time", "Date and time"]
 
     def __init__(self, deck):
         super().__init__(deck)
         self.at = 0
+        self.auto = None  # not known yet
+        self.look()
+
+    def look(self):
+        def found(auto, error):
+            self.auto = None if error else auto
+        self.deck.background(clock.is_auto, found)
 
     def draw(self):
-        p = Page()
+        p, now = Page(), datetime.now()
         p.header("Settings", self.deck.status(), "settings")
-        p.row(0, "Font", f"‹ {ui.label()} ›", self.at == 0)
-        p.row(1, "Screen", "‹ upside down ›" if self.deck.flipped() else "‹ normal ›", self.at == 1)
-        p.paragraph(MARGIN, 110, "The quick brown fox jumps over the lazy dog. 0123456789",
-                    W - 2 * MARGIN, "text", 3)
-        p.footer("left/right: change")
+        auto = {None: "…", True: "‹ on ›", False: "‹ off ›"}[self.auto]
+        for i, right in enumerate([f"‹ {ui.label()} ›",
+                                   "‹ upside down ›" if self.deck.flipped() else "‹ normal ›",
+                                   auto, f"{now:%Y-%m-%d %H:%M}"]):
+            p.row(i, self.ROWS[i], right, i == self.at)
+        if self.at < 2:
+            p.paragraph(MARGIN, 160, "The quick brown fox jumps over the lazy dog. 0123456789",
+                        W - 2 * MARGIN, "text", 3)
+        else:
+            p.paragraph(MARGIN, 160, "Automatic time needs internet. Offline, set the clock "
+                        "after each start.", W - 2 * MARGIN, "text", 3)
+        p.footer("enter: set the clock" if self.at == 3 else "left/right: change")
         return p.img
 
     def key(self, key):
         if key == ESC:
             self.deck.close()
         elif key in (UP, DOWN):
-            self.at = 1 - self.at
-        elif key in (LEFT, RIGHT, ENTER) and self.at == 0:
+            self.at = (self.at + (1 if key == DOWN else -1)) % len(self.ROWS)
+        elif self.at == 3:
+            if key in (ENTER, RIGHT):
+                self.ask(f"{datetime.now():%Y-%m-%d %H:%M}")
+        elif key not in (LEFT, RIGHT, ENTER):
+            pass
+        elif self.at == 0:
             names = list(ui.FACES)
             self.deck.set_font(names[(names.index(ui.face) + (-1 if key == LEFT else 1)) % len(names)])
-        elif key in (LEFT, RIGHT, ENTER):
+        elif self.at == 1:
             self.deck.set_flip(not self.deck.flipped())
+        elif self.auto is not None:
+            on = not self.auto
+            self.work(lambda: clock.set_auto(on))
+
+    def ask(self, value, label="Year-month-day hour:minute, or only 14:05"):
+        self.deck.open(Prompt(self.deck, "Date and time", label, self.set_time,
+                              "enter: set  shift+bksp: clear  esc: cancel", value))
+
+    def set_time(self, text):
+        when = clock.parse(text, datetime.now())
+        if when:
+            self.work(lambda: clock.set_time(when))
+        else:
+            self.ask(text, "Not a time. Try 2026-12-30 14:05 or 14:05")
+
+    def work(self, job):
+        busy = Busy(self.deck, "Date and time", "Changing the clock…")
+        self.deck.open(busy)
+
+        def done(_, error):
+            self.deck.close(busy)
+            if error and self in self.deck.screens:
+                self.deck.open(Message(self.deck, "Date and time", str(error)))
+            self.look()
+        self.deck.background(job, done)
 
 
 def address():

@@ -1,0 +1,20 @@
+/*
+ * Lets the Pi really power off. Without this the kernel has no power-off
+ * handler on the Zero 2 W: "power off" stops the CPU, and Raspberry Pi OS's
+ * hardware watchdog restarts the Pi a minute later. With it, the watchdog
+ * driver hands power-off to the firmware, which halts the Pi.
+ * Installed by setup.sh as /boot/firmware/overlays/deck-poweroff.dtbo.
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2835";
+
+	fragment@0 {
+		target = <&watchdog>;
+		__overlay__ {
+			system-power-controller;
+		};
+	};
+};
