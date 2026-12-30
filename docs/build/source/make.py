@@ -33,7 +33,7 @@ ONE = {"Part 1": "plate", "Base": "base", "Keyboard clamp": "clamp", "Slide fram
        "Right rail": "rrail", "Screen shell": "shell", "Epaper_Panel": "panel", "Board": "dboard",
        "PinHeader_2x20_P254mm_Vertical": "header", "FCHM": "pipcb", "PCB (2)": "xpcb", "Battery_holder": "holder",
        "Cell_18650": "cell", "PCB": "kpcb", "Grove Connector (flat) v1": "grove", "Mini HDMI.stp": "metal",
-       "USB_C": "metal", "Dupont_plugs": None, "pin_header_awl254-dg-g08d": None}  # None: not drawn
+       "USB_C": "xmetal", "Dupont_plugs": None, "pin_header_awl254-dg-g08d": None}  # None: not drawn
 
 
 def group(body):
@@ -47,7 +47,7 @@ def group(body):
     if name.startswith("Spacer"):
         return "spacers"
     if name.startswith("Standoff"):
-        return "metal"
+        return "xmetal"
     if "smd-button" in name:
         return "keys"
     if name.startswith("COMPOUND"):
@@ -143,7 +143,7 @@ def main():
     libraries()
     if "--keep" not in sys.argv:
         meshes()
-    for name in ("fig.html", "scenes.js"):
+    for name in ("fig.html", "scenes.js", "cables.js"):
         shutil.copy(HERE / name, WORK / name)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(WORK)))
     threading.Thread(target=server.serve_forever, daemon=True).start()

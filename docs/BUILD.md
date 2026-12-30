@@ -69,6 +69,14 @@ Which one to use:
 - If the slide is too tight, go up one step. If it is too loose, go down one.
 - Always use two rails with the same marks.
 
+### Which rail goes on the right
+
+The right rail has a small raised key on top. It fits into a hole in the slide frame, on the right side. The left rail has no key.
+
+![The key on top of the right rail, below the matching hole in the slide frame](build/railkey.png)
+
+The key keeps the right rail from going on turned around or on the left side. If the frame doesn't sit flat on the rails, check the key first. A left rail can still be put on the right by mistake, so look for the key before you start.
+
 ## 2. Prepare the keyboard cable
 
 The display's cable plugs onto the Pi as it is. The keyboard's cable needs Dupont ends:
@@ -127,8 +135,8 @@ There is no power cable. The X306 feeds the Pi through spring pins that press on
 ### Set up the Pi
 
 1. Write **Raspberry Pi OS Lite (64-bit)** to the microSD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/). In its settings, set the host name to `raspi`, choose a user name and password, enter your Wi-Fi and turn on SSH.
-2. Put the card in the Pi. Screw the Pi onto the X306's standoffs with the four screws that came with it.
-3. Connect the wires as in step 3, then put the cell in and press the X306's button once.
+2. Put the card in the Pi. Connect all 12 wires as shown under [Wiring](#3-wiring), then screw the Pi onto the X306's standoffs with the four screws that came with it.
+3. Plug in the keyboard and the display, put the cell in and press the X306's button once.
 4. Log in from your computer. Replace `<user>` with your user name, here and below:
 
        ssh <user>@raspi.local
@@ -175,33 +183,43 @@ More about the software: [`software/README.md`](../software/README.md).
 
 ## 5. Assemble the case
 
+[Watch the assembly as an animation](build/assembly.mp4) (1:58, no sound). Its step numbers match the steps below.
+
 ![All the parts, pulled apart from top to bottom](build/hero.png)
 
 Front is the side facing you when you type. Left and right are seen from there.
 
 ### Base
 
-1. **X306 to the keyboard plate.** Lay the flat side of the X306, with the Pi already on it, against the underside of the plate. The battery holder's pegs must sit freely in the plate's large holes. Fix it with the four **M2.5 x 5** Bambu screws, from the keyboard side.
+1. **Wires onto the Pi.** Push all 12 Dupont plugs onto the Pi's pins first, while the Pi is still loose: see [Wiring](#3-wiring). They are hard to reach later. Leave both white plugs loose. If you tested the electronics, steps 1 and 2 are already done.
 
-   ![Plate, X306 and Pi pulled apart, with their eight screws](build/x306.png)
+   ![The Pi on a table with all 12 wires on its pins](build/piwires.png)
 
-2. **Keyboard.** Plug the cable into the CardKB and lay the keyboard on the plate, with the peg in its corner hole.
+2. **Pi onto the X306.** Set the Pi on the four standoffs, header pins facing away from the X306. Fix it with the four M2.5 x 5 screws from the X306 box.
 
-   ![Keyboard above the plate, its cable plugged in](build/kb.png)
+   ![The Pi with its wires above the four standoffs of the X306](build/x306.png)
 
-3. **Wires.** All 12 Dupont plugs must be on the Pi before it goes into the case. Lead the keyboard wires around the left end of the battery holder and the display wires around the right end. No wire crosses the battery, so the cell can always come out. Leave the display cable's white plug loose.
+3. **Wires into the gap.** Lead the keyboard wires around the left end of the battery holder and the display wires around the right end. Then press all of them into the narrow gap between the Pi's header and the battery holder. It is tight, but it keeps them tidy. No wire crosses the battery, so the cell can always come out.
 
-   ![Back of the stack, with the wires going around both ends of the battery holder](build/wires.png)
+   ![The wires go around both ends of the battery holder and lie in the gap beside the Pi](build/wires.png)
 
-4. **Into the base.** Bring the white plug up through the base's rear right corner. Lower the stack about 1 mm back from the front wall, with the battery at the rear and the ports at the front, and guide the keyboard wires into the opening in the left wall. Then slide it forward under the front lip.
+4. **Keyboard plate.** Turn the stack over and lay the plate on the flat side of the X306. The battery holder's pegs must sit freely in the plate's large holes. Fix it with the four **M2.5 x 5** Bambu screws, from the keyboard side.
+
+   ![Keyboard plate and four screws above the X306](build/plate.png)
+
+5. **Keyboard.** Push the white plug all the way into the CardKB. Then lay the keyboard on the plate, with the peg in its corner hole.
+
+   ![Keyboard above the plate, its plug pushed in](build/kb.png)
+
+6. **Into the base.** Bring the white plug up through the base's rear right corner. Lower the stack about 1 mm back from the front wall, with the battery at the rear and the ports at the front, and guide the keyboard wires into the opening in the left wall. Then slide it forward under the front lip.
 
    ![The wired stack above the base](build/lower.png)
 
-5. **Keyboard clamp.** Fit it behind the keyboard with two **BT2 x 8** screws, without pinching the display cable. Tighten them a little at a time, in turn, until nothing moves.
+7. **Keyboard clamp.** Fit it behind the keyboard with two **BT2 x 8** screws, without pinching the display cable. Tighten them a little at a time, in turn, until nothing moves.
 
    ![Keyboard clamp and two screws above the base](build/clamp.png)
 
-6. **Check the wires** from the open back: no loose plugs, right colours, nothing across the battery.
+8. **Check the wires** from the open back: no loose plugs, right colours, all wires in the gap, nothing across the battery.
 
    ![Back of the base, with nothing across the battery holder](build/kbroute.png)
 
@@ -209,32 +227,32 @@ Front is the side facing you when you type. Left and right are seen from there.
 
 From here on, everything lies face down on the table, front edge away from you. Left and right stay the same.
 
-7. **Display.** Lay the screen shell face down, on a soft cloth. Set the display on its four pins, screen down, with its white socket on the right. Put the four spacers on top. The one with the flat side goes at the front left, beside the notch for the keyboard connector.
+9. **Display.** Lay the screen shell face down, on a soft cloth. Set the display on its four pins, screen down, with its white socket on the right. Put the four spacers on top. The one with the flat side goes at the front left, beside the notch for the keyboard connector.
 
    ![Shell face down on a table, with the display and four spacers above it](build/shell.png)
 
 ### Joining the halves
 
-8. **Rails.** Turn the base over, keyboard facing the table. Set both rails against its sides, lined up with each other.
+10. **Rails.** Turn the base over, keyboard facing the table. Set both rails against its sides, lined up with each other.
 
-   ![Base upside down with a rail on either side](build/rails.png)
+    ![Base upside down with a rail on either side](build/rails.png)
 
-9. **Display cable.** Put the base to the right of the screen half. Bring the white plug through the slot in the slide frame and push it into the display's socket, from the left. Feed the spare cable into the gap behind the display, in a flat loop beside the plug. Then lay the frame flat on the shell, with no wire trapped under its edges.
+11. **Display cable.** Put the base to the right of the screen half. Bring the white plug through the slot in the slide frame and push it all the way into the display's socket, from the left. Feed the spare cable into the gap behind the display, in a flat loop beside the plug. Then lay the frame flat on the shell, with no wire trapped under its edges.
 
-   ![Display cable going through the slot of the slide frame](build/slot.png)
+    ![Display cable going through the slot of the slide frame](build/slot.png)
 
-   ![Close-up without the frame: plug in from the left, spare cable behind the display](build/slotzoom.png)
+    ![Close-up without the frame: plug in from the left, spare cable behind the display](build/slotzoom.png)
 
-10. **Base onto the screen half.** Leave the screen half on the table. Hold both rails against the base and lower it from above, still upside down. Guide the cable from the slot into the base's rear right corner.
+12. **Base onto the screen half.** Leave the screen half on the table. Hold both rails against the base and lower it from above, still upside down. Guide the cable from the slot into the base's rear right corner.
 
     ![Base with rails above the screen half](build/join.png)
 
-11. **Screws.** Drive the four **BT2 x 8** screws down through the rails. Tighten the two on the right first. Then push the left rail snug against the base and tighten its two. Turn the deck over.
+13. **Screws.** Drive the four **BT2 x 8** screws down through the rails. Tighten the two on the right first. Then push the left rail snug against the base and tighten its two. Turn the deck over.
 
     ![Deck face down with a screw above each corner](build/screws.png)
 
-12. **Slide test.** Open and close it slowly. It should move 53 mm, click near each end and stop firmly, and the display cable should never pull tight.
-13. **Battery.** Put the cell in and press the power button on the right.
+14. **Slide test.** Open and close it slowly. It should move 53 mm, click near each end and stop firmly, and the display cable should never pull tight.
+15. **Battery.** Put the cell in and press the power button on the right.
 
 **If a part doesn't sit flat, don't force it with the screws.** It is turned around or on the wrong side: keys on the right rail and in the shell only fit one way. The shell's notch goes at the front left.
 
