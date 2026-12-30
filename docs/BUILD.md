@@ -44,9 +44,30 @@ Hex keys for the screws, a soldering iron, solder, heat-shrink tube, and a wire 
 
 For another printer, use the separate files in [`hardware/print/`](../hardware/print). They are already turned for printing. Only the base needs supports.
 
-The project has the rails with 0.00 mm clearance, which work best on our printer. If they are too tight on yours, print the next step up: see [Rail clearance marks](../README.md#rail-clearance-marks).
+The project has the rails with 0.00 mm clearance, which work best on our printer. If they are too tight on yours, print the next step up: see below.
 
 PLA softens at about 55 to 60 °C, so don't leave the deck in a hot car.
+
+### Rail clearance marks
+
+The clearance is the gap between a rail and the base, on each sliding face. A smaller gap means less wobble but a tighter slide. There are four versions, `rails-gap-0.00.3mf` to `rails-gap-0.15.3mf`, that look the same except for small marks on the underside. You can read them with the deck assembled.
+
+![Undersides of four right rails with their marks: 0.00, 0.05, 0.10 and 0.15 mm](build/marks.png)
+
+Read the marks like a decimal number, starting at the bar:
+
+- **The bar** is the decimal point. Every rail has it.
+- **The row next to the bar** is the tenths: count the dots.
+- **The far row** is the hundredths.
+- **A row without dots** is a zero.
+
+So one dot next to the bar and five dots in the far row is 0.15 mm, and a bar alone is 0.00 mm. The picture shows right rails. On a left rail the marks are mirrored, so always start at the bar.
+
+Which one to use:
+
+- Start with 0.00.
+- If the slide is too tight, go up one step. If it is too loose, go down one.
+- Always use two rails with the same marks.
 
 ## 2. Prepare the keyboard cable
 

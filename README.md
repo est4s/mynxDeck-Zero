@@ -48,21 +48,7 @@ Print files are in [`hardware/print/`](hardware/print), already turned for print
 
 Screws: six BT2 x 8 self-tapping (M2) and four M2.5 x 5 flat head, plus the four that come with the X306. See the [build guide](docs/BUILD.md#screws).
 
-### Rail clearance marks
-
-If the slide is too loose or too tight, try rails with another clearance. Always use two rails with the same mark. It is on the underside, so you can read it with the case assembled:
-
-- **The bar** is the decimal point.
-- **The row next to the bar** is tenths, and **the far row** is hundredths. An empty row is a zero.
-
-| Clearance (mm) | Row next to the bar | Far row |
-|---|---|---|
-| 0.00 | none | none |
-| 0.05 | none | 5 dots |
-| 0.10 | 1 dot | none |
-| 0.15 | 1 dot | 5 dots |
-
-On our A1 mini, 0.00 works best. That depends on the printer: if the rails are too tight on yours, go up one step.
+The rails come in four clearances, marked with dots on the underside. The build guide explains [how to read the marks](docs/BUILD.md#rail-clearance-marks) and which rails to pick.
 
 ### Building one
 
@@ -95,7 +81,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 | `hardware/parts/`, `hardware/step/` | Component models, as SolidCraft designs and STEP files |
 | `hardware/reference/` | X306 drawing and the first prototype |
 | `software/` | The deck's software |
-| `docs/` | [Build guide](docs/BUILD.md), wiring diagram, renders and screen pictures |
+| `docs/` | [Build guide](docs/BUILD.md), wiring diagram, renders and screen pictures. The scripts that draw the guide's pictures are in [`docs/build/source/`](docs/build/source) |
 | `CLAUDE.md` | Detailed design notes and the print-test history |
 
 ## Status
