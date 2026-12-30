@@ -174,6 +174,7 @@ The home screen should appear after the restart, and the keys should move the se
 | Nothing on the display | `ls /dev/spidev0.0` should find the file. If it does, check the display's wires |
 | Log says "the e-paper stays busy" | The display's wires, purple (BUSY, pin 18) first |
 | Keys do nothing | `i2cdetect -y 1` should show `5f`. If not, check yellow (pin 3), white (pin 5) and the keyboard's power |
+| The Pi never joins your Wi-Fi, or the deck says "Wrong password?" for a right password | The router may use mixed WPA2/WPA3 security. Our Pi got no answer from a router like that, but joined a WPA2-only network. Set its 2.4 GHz Wi-Fi to WPA2 only, or use another WPA2-only network. If you can't log in yet, write the card again with that network, and connect your computer to it too. Some guest networks keep devices apart, and then the login can't work |
 | Anything else | The log: `journalctl _SYSTEMD_USER_UNIT=deck.service` |
 
 When it works, choose System > Power off. Once the Pi is off, hold the X306's button for 3 seconds, then take the cell out. Unplug the cables from the keyboard and the display, but leave the Dupont plugs on the Pi: the pins are hard to reach once it is in the case.
