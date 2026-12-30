@@ -7,13 +7,15 @@ Spacer 4 (flat side),1,PLA,cyberdeck-case.sc
 Keyboard clamp,1,PLA,cyberdeck-case.sc
 Left rail,1,PLA,cyberdeck-case.sc
 Right rail,1,PLA,cyberdeck-case.sc
-Keyboard plate (first prototype's plate with larger X306 holes),1,TBD,parts/keyboard-plate.sc
+Keyboard plate (first prototype's plate with larger X306 holes),1,PLA,parts/keyboard-plate.sc
 Raspberry Pi Zero 2 W with 2x20 pin header,1,Raspberry Pi,parts/pi-zero-2w-with-header.sc
 "E-paper module 3.7"", 416 x 240, black and white",1,WeAct Studio,parts/epaper-3.7.sc
 CardKB keyboard,1,M5Stack,parts/cardkb.sc
 X306 V1.5 UPS board,1,Geekworm,parts/geekworm-x306-v1.5.sc
-18650 Li-ion cell,1,TBD,parts/geekworm-x306-v1.5.sc
-"M2 x 8 self-tapping screw (rails and frame to shell)",4,TBD,n/a
-"M2 x 8 self-tapping screw (keyboard clamp)",2,TBD,n/a
-"Machine screw (keyboard plate to X306 standoffs, size TBD)",TBD,TBD,n/a
-Dupont cables (display and keyboard),TBD,TBD,n/a
+18650 Li-ion cell (A28M1CB27-010891),1,Aspilsan,parts/geekworm-x306-v1.5.sc
+"M2 x 8 self-tapping screw (rails and frame to shell)",4,AliExpress assortment kit,n/a
+"M2 x 8 self-tapping screw (keyboard clamp)",2,AliExpress assortment kit,n/a
+"M2.5 x 4 machine screw, countersunk, Phillips (keyboard plate to X306 standoffs)",4,on hand,n/a
+Display cable,1,included with the e-paper module,n/a
+Keyboard cable (one end cut and soldered to the Dupont cables),1,included with the CardKB,n/a
+Dupont cable (keyboard cable to Pi header),4,on hand,n/a
