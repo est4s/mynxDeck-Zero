@@ -37,6 +37,7 @@ Modelled in `archive/cyberdeck-layout-v2.sc` (removed, see Folder layout), which
 - Named **mynxDeck Zero** (2026-12-30), before that "mini cyberdeck". The repo is `mynxDeck-Zero`. File names such as `cyberdeck-case.sc` stay as they are.
 - It is made to be public: never commit email addresses, account IDs, Wi-Fi names, passwords, calendar addresses or paths with a user name. Commits are made as `est4s` with GitHub's no-reply address.
 - The build guide page is `docs/index.html`, served by GitHub Pages from `docs/` at https://est4s.github.io/mynxDeck-Zero/. Its setup steps match `docs/BUILD.md`: change both together. Its install command downloads `software/` from `main`, so what is pushed there is what people install.
+- **`main` is protected (2026-12-31)** by the ruleset "Protect main": changes go in through a pull request (no approval needed), and force pushes and deleting `main` are blocked. Work on a branch and open a PR. The repo admin (the user) can bypass it; don't push to `main` directly unless the user asks. `main` has a straight history: merge PRs with a rebase merge. `gh pr edit` and `gh pr merge` can fail with a "Projects (classic)" GraphQL error; use `gh api` on `repos/est4s/mynxDeck-Zero/pulls/N` instead.
 - MIT licence for our own work. The component models keep their own terms (see the README).
 - The older repo, `mini-cyberdeck`, is a private backup with the uncleaned history. **Never push it, or its tags or branches, here.**
 
