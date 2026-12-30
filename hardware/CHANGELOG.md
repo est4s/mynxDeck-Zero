@@ -7,6 +7,17 @@ Print status: `untested`, `printed` or `fit confirmed`.
 ## Unreleased
 
 - **Removed folders:** `tests/` (rail test pieces) and `archive/` (superseded designs). Both are in the tag `cad-v3.0.0`. No part changed, no reprint needed
+- **Keyboard plate:** larger holes for the X306's battery holder, now centred on the positions in Geekworm's drawing. The four screw holes are unchanged
+  - Pegs: 4 -> 6.6 (right) and 4 -> 5.7 (left, limited by the plate's edge)
+  - Solder joints: 4 -> 6.5, both
+  - **Why:** the old holes were 0.85 to 1.3 off centre, and the plate was breaking the pegs
+  - Clearance in the model: at least 1.0 around the pegs and 1.45 around the solder pads
+- **New source file:** `parts/keyboard-plate.sc`
+- **Reprint needed:** keyboard plate only. `print/all-parts.3mf` still has the old plate
+
+| Part | Print file | Print status |
+|---|---|---|
+| Keyboard plate | `print/9-keyboard-plate.3mf` | untested |
 
 ## cad-v3.0.0 (2026-12-29)
 

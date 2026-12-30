@@ -90,7 +90,7 @@ STEP files in `reference/prototype/`. The assembly leaves out the X306, Pi, disp
 
 - **Keyboard base** (`keyboard-base.step`): 84.3 x 54.2 plate, 2.5 thick, 3.5 with the peg for the CardKB's corner hole. It has no side walls.
   - Four 3 mm countersunk holes, 58 x 23 apart, line up with the X306 standoffs when `x306_shift` = -1.05.
-  - Four 4 mm holes sit near the X306 battery holder's peg and pin holes, but 0.85 to 1.3 off the DXF positions. The real X306 fitted, so keep them as they are.
+  - Four 4 mm holes sit near the X306 battery holder's peg and pin holes, but 0.85 to 1.3 off the DXF positions. **They broke the holder's pegs (the user, 2026-12-30)**, so the current plate, `parts/keyboard-plate.sc`, has larger holes on the DXF positions: pegs 6.6 (right) and 5.7 (left, limited by the plate's edge), solder joints 6.5. Not printed yet. The assembly has the same cuts (`X306 peg hole` and `X306 solder hole` features): change both files together. Export the plate as modelled.
 - **Lower case:** 88.3 x 58.2 x 24 outside, 2 thick walls, with port cutouts and an open back at the battery.
 - **Screen lid:** 102 x 59 x 17 outside, plus two tabs with 4.2 holes and hex nut pockets. **Too short for the 105.79 wide 3.7" display.**
 - **Reuse:** the keyboard base can be the slider's inner plate. The lower case is a reference for cutouts only, as it has no rails. The lid must be redesigned.
@@ -245,7 +245,7 @@ The user's design, after the left rail test piece worked well: symmetrical, with
 
 - X306 total height with cell: 21 (model 21.1).
 - X306 board thickness: 2. The X306 part and the case assembly use it. The two archived `cyberdeck-layout` files still have 1.6.
-- X306 battery holder pegs stick out 1.5 to 2 on the flat side, so the plate needs holes for them. The X306 fitted the prototype's keyboard base, so keep its four 4 mm holes where they are.
+- X306 battery holder pegs stick out 1.5 to 2 on the flat side, so the plate needs holes for them. The prototype plate's four 4 mm holes were too tight and broke the pegs; see First prototype for the new ones.
 - Display: about 3 including the board (model 2.64). Use 3 for the case.
 - Display cable connector with cable plugged in: 4 from the back of the board (model 3.6).
 - Dupont plugs with cable bend: 20 to 22 from the Pi board.

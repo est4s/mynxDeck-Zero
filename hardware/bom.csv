@@ -7,7 +7,7 @@ Spacer 4 (flat side),1,PLA,cyberdeck-case.sc
 Keyboard clamp,1,PLA,cyberdeck-case.sc
 Left rail,1,PLA,cyberdeck-case.sc
 Right rail,1,PLA,cyberdeck-case.sc
-Keyboard plate (from the first prototype),1,TBD,reference/prototype/keyboard-base.step
+Keyboard plate (first prototype's plate with larger X306 holes),1,TBD,parts/keyboard-plate.sc
 Raspberry Pi Zero 2 W with 2x20 pin header,1,Raspberry Pi,parts/pi-zero-2w-with-header.sc
 "E-paper module 3.7"", 416 x 240, black and white",1,WeAct Studio,parts/epaper-3.7.sc
 CardKB keyboard,1,M5Stack,parts/cardkb.sc
