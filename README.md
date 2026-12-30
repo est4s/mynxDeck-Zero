@@ -12,7 +12,7 @@ A pocket computer with an e-paper screen and a tiny keyboard. The screen slides 
 |---|---|
 | ![Open, seen from the front](docs/renders/open-top.png) | ![From behind](docs/renders/back.png) |
 
-*Renders of the CAD model, with the printed parts in nebula purple. The screen content was added to the renders afterwards, drawn by the deck's software: the logo, slightly enlarged, in the first picture, and the home screen in the others, from an earlier version of the software that still had Wi-Fi in the main menu.*
+*Renders of the CAD model, with the printed parts in nebula purple. The screen content was added to the renders afterwards, drawn by the deck's software: the logo, slightly enlarged, in the first picture, and the real home screen in the others.*
 
 ## What's inside
 
