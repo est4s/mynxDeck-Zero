@@ -1,5 +1,7 @@
 # mynxDeck Zero
 
+![mynxDeck Zero open, with its logo on the screen](docs/renders/logo.png)
+
 A pocket computer with an e-paper screen and a tiny keyboard. The screen slides up to reveal the keys. Inside: a Raspberry Pi Zero 2 W and a single 18650 battery, in a 3D-printed case.
 
 ![mynxDeck Zero closed](docs/renders/closed.png)
@@ -10,7 +12,7 @@ A pocket computer with an e-paper screen and a tiny keyboard. The screen slides 
 |---|---|
 | ![Open, seen from the front](docs/renders/open-top.png) | ![From behind](docs/renders/back.png) |
 
-*Renders of the CAD model, with the printed parts in nebula purple. The screen content was added to the renders afterwards: it is the real home screen, drawn by the software.*
+*Renders of the CAD model, with the printed parts in nebula purple. The screen content was added to the renders afterwards, drawn by the deck's software: the logo, slightly enlarged, in the first picture, and the real home screen in the others.*
 
 ## What's inside
 
