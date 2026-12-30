@@ -12,7 +12,8 @@ import time
 
 os.environ.setdefault("LG_WD", "/tmp")  # lgpio puts a pipe file in its work dir
 
-RST, DC, BUSY, PWR = 17, 25, 24, 18  # BCM numbers; CS is SPI0 CE0 (GPIO 8)
+RST, DC, BUSY, PWR = 17, 25, 24, 18  # BCM GPIO numbers, not header pins; CS is SPI0 CE0 (GPIO 8)
+# Nothing is wired to PWR (GPIO 18, header pin 12) on this deck. Header pin 18 is BUSY (GPIO 24).
 KB_ADDR = 0x5F
 
 

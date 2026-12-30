@@ -6,7 +6,7 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
-- **Removed folders:** `tests/` (rail test pieces) and `archive/` (superseded designs). Both are in the tag `cad-v3.0.0`. No part changed, no reprint needed
+- **Removed folders:** the old `tests/` (rail test pieces) and `archive/` (superseded designs). Both are in the tag `cad-v3.0.0`. No part changed, no reprint needed. `tests/` now holds only the new keyboard plate test piece, below
 - **Keyboard plate:** larger holes for the X306's battery holder, now centred on the positions in Geekworm's drawing. The four screw holes are unchanged
   - Pegs: 4 -> 6.6 (right) and 4 -> 5.7 (left, limited by the plate's edge)
   - Solder joints: 4 -> 6.5, both
