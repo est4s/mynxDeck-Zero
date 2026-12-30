@@ -46,7 +46,7 @@ Print files are in [`hardware/print/`](hardware/print), already turned for print
 | `9-keyboard-plate.3mf` | The plate that carries the keyboard, X306 and Pi |
 | `all-parts.3mf` | Bambu Studio project with all the current parts on one A1 mini plate, about 1 mm apart, with the 0.00 rails. About 2 h 40 min and 61 g of PLA. Supports are on for the base, and the spacers have a brim; don't add brims to the other parts |
 
-Screws: M2 self-tapping. Six M2 x 8: four join the screen shell, slide frame and rails, and two hold the keyboard clamp. The X306 standoffs have machine threads: fix the keyboard plate to them with machine screws, never self-tapping ones.
+Screws: six BT2 x 8 self-tapping (M2) and four M2.5 x 5 flat head, plus the four that come with the X306. See the [build guide](docs/BUILD.md#screws).
 
 ### Rail clearance marks
 
@@ -64,18 +64,9 @@ If the slide is too loose or too tight, try rails with another clearance. Always
 
 On our A1 mini, 0.00 works best. That depends on the printer: if the rails are too tight on yours, go up one step.
 
-### Assembly
+### Building one
 
-1. Screw the X306 to the keyboard plate, and the Pi onto the X306's standoffs. Connect the wiring.
-2. Feed the keyboard wires through the opening on the left of the base.
-3. Lower the keyboard, plate and X306 into the base about 1 mm back from the front wall, then slide them forward under the front lip.
-4. Fit the keyboard clamp with two M2 x 8 screws. Tighten them a little at a time until nothing moves.
-5. Put the display in the screen shell, on its four pins, then the spacers: the flat-sided one at the front left, beside the notch for the keyboard connector.
-6. Run the display cable through the slot on the right of the slide frame, and lay the frame on the back of the shell.
-7. Set both rails on the base from the sides, lined up with each other, and lower the screen half onto them.
-8. Tighten the two screws on the right. Push the left rail snug against the base, then tighten its two screws.
-
-Two small keys stop you from mixing up the parts: one on top of the right rail and one inside the screen shell, each with its own opening in the slide frame. If a part doesn't sit flat, it is turned around or on the wrong side; don't force it with the screws. The shell's notch for the keyboard connector goes at the front left, the side facing you when the deck is open.
+The [build guide](docs/BUILD.md) covers the parts and screws, wiring, software setup and assembly, step by step.
 
 ## Software
 
@@ -104,7 +95,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 | `hardware/parts/`, `hardware/step/` | Component models, as SolidCraft designs and STEP files |
 | `hardware/reference/` | X306 drawing and the first prototype |
 | `software/` | The deck's software |
-| `docs/` | Renders and screen pictures for this README |
+| `docs/` | [Build guide](docs/BUILD.md), wiring diagram, renders and screen pictures |
 | `CLAUDE.md` | Detailed design notes and the print-test history |
 
 ## Status

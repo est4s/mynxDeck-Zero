@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Wiring of the keyboard and display to the Raspberry Pi header">
+<rect width="1000" height="860" fill="#fff"/>
+<text x="500" y="38" font-size="22" text-anchor="middle" font-weight="600" fill="#1a1a1a">SD card end</text>
+<text x="400" y="68" font-size="16" text-anchor="end" font-weight="400" fill="#555">Board middle</text>
+<text x="600" y="68" font-size="16" text-anchor="start" font-weight="400" fill="#555">Board edge</text>
+<rect x="436" y="76" width="128" height="712" rx="8" fill="#2b2b2b"/>
+<path d="M468 108H330" stroke="#777" stroke-width="14"/><path d="M468 108H330" stroke="#d92b3a" stroke-width="10"/>
+<text x="318" y="106" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">Red – VCC</text>
+<text x="318" y="126" font-size="15" text-anchor="end" font-weight="400" fill="#555">3.3V</text>
+<rect x="60" y="94" width="100" height="28" rx="14" fill="#e1f3ec" stroke="#0b6b50"/>
+<text x="110" y="113" font-size="15" text-anchor="middle" font-weight="600" fill="#0b6b50">Keyboard</text>
+<circle cx="468" cy="108" r="22" fill="#d92b3a" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="114" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">1</text>
+<circle cx="532" cy="108" r="22" fill="#5e5e5e"/>
+<text x="532" y="114" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">2</text>
+<path d="M468 162H330" stroke="#777" stroke-width="14"/><path d="M468 162H330" stroke="#f5c518" stroke-width="10"/>
+<text x="318" y="160" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">Yellow – SDA</text>
+<text x="318" y="180" font-size="15" text-anchor="end" font-weight="400" fill="#555">GPIO 2</text>
+<rect x="60" y="148" width="100" height="28" rx="14" fill="#e1f3ec" stroke="#0b6b50"/>
+<text x="110" y="167" font-size="15" text-anchor="middle" font-weight="600" fill="#0b6b50">Keyboard</text>
+<circle cx="468" cy="162" r="22" fill="#f5c518" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="168" font-size="17" text-anchor="middle" font-weight="600" fill="#111">3</text>
+<circle cx="532" cy="162" r="22" fill="#5e5e5e"/>
+<text x="532" y="168" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">4</text>
+<path d="M468 216H330" stroke="#777" stroke-width="14"/><path d="M468 216H330" stroke="#ffffff" stroke-width="10"/>
+<text x="318" y="214" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">White – SCL</text>
+<text x="318" y="234" font-size="15" text-anchor="end" font-weight="400" fill="#555">GPIO 3</text>
+<rect x="60" y="202" width="100" height="28" rx="14" fill="#e1f3ec" stroke="#0b6b50"/>
+<text x="110" y="221" font-size="15" text-anchor="middle" font-weight="600" fill="#0b6b50">Keyboard</text>
+<circle cx="468" cy="216" r="22" fill="#ffffff" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="222" font-size="17" text-anchor="middle" font-weight="600" fill="#111">5</text>
+<path d="M532 216H670" stroke="#777" stroke-width="14"/><path d="M532 216H670" stroke="#111111" stroke-width="10"/>
+<text x="682" y="214" font-size="19" text-anchor="start" font-weight="600" fill="#1a1a1a">Black – GND</text>
+<text x="682" y="234" font-size="15" text-anchor="start" font-weight="400" fill="#555">Ground</text>
+<rect x="840" y="202" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="890" y="221" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="532" cy="216" r="22" fill="#111111" stroke="#fff" stroke-width="2.5"/>
+<text x="532" y="222" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">6</text>
+<circle cx="468" cy="270" r="22" fill="#5e5e5e"/>
+<text x="468" y="276" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">7</text>
+<circle cx="532" cy="270" r="22" fill="#5e5e5e"/>
+<text x="532" y="276" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">8</text>
+<path d="M468 324H330" stroke="#777" stroke-width="14"/><path d="M468 324H330" stroke="#111111" stroke-width="10"/>
+<text x="318" y="322" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">Black – GND</text>
+<text x="318" y="342" font-size="15" text-anchor="end" font-weight="400" fill="#555">Ground</text>
+<rect x="60" y="310" width="100" height="28" rx="14" fill="#e1f3ec" stroke="#0b6b50"/>
+<text x="110" y="329" font-size="15" text-anchor="middle" font-weight="600" fill="#0b6b50">Keyboard</text>
+<circle cx="468" cy="324" r="22" fill="#111111" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="330" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">9</text>
+<circle cx="532" cy="324" r="22" fill="#5e5e5e"/>
+<text x="532" y="330" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">10</text>
+<path d="M468 378H330" stroke="#777" stroke-width="14"/><path d="M468 378H330" stroke="#f36c21" stroke-width="10"/>
+<text x="318" y="376" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">Orange – RES</text>
+<text x="318" y="396" font-size="15" text-anchor="end" font-weight="400" fill="#555">GPIO 17</text>
+<rect x="60" y="364" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="110" y="383" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="468" cy="378" r="22" fill="#f36c21" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="384" font-size="17" text-anchor="middle" font-weight="600" fill="#111">11</text>
+<circle cx="532" cy="378" r="22" fill="#5e5e5e"/>
+<text x="532" y="384" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">12</text>
+<circle cx="468" cy="432" r="22" fill="#5e5e5e"/>
+<text x="468" y="438" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">13</text>
+<circle cx="532" cy="432" r="22" fill="#5e5e5e"/>
+<text x="532" y="438" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">14</text>
+<circle cx="468" cy="486" r="22" fill="#5e5e5e"/>
+<text x="468" y="492" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">15</text>
+<circle cx="532" cy="486" r="22" fill="#5e5e5e"/>
+<text x="532" y="492" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">16</text>
+<path d="M468 540H330" stroke="#777" stroke-width="14"/><path d="M468 540H330" stroke="#d92b3a" stroke-width="10"/>
+<text x="318" y="538" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">Red – VCC</text>
+<text x="318" y="558" font-size="15" text-anchor="end" font-weight="400" fill="#555">3.3V</text>
+<rect x="60" y="526" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="110" y="545" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="468" cy="540" r="22" fill="#d92b3a" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="546" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">17</text>
+<path d="M532 540H670" stroke="#777" stroke-width="14"/><path d="M532 540H670" stroke="#5b4190" stroke-width="10"/>
+<text x="682" y="538" font-size="19" text-anchor="start" font-weight="600" fill="#1a1a1a">Purple – BUSY</text>
+<text x="682" y="558" font-size="15" text-anchor="start" font-weight="400" fill="#555">GPIO 24</text>
+<rect x="840" y="526" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="890" y="545" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="532" cy="540" r="22" fill="#5b4190" stroke="#fff" stroke-width="2.5"/>
+<text x="532" y="546" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">18</text>
+<path d="M468 594H330" stroke="#777" stroke-width="14"/><path d="M468 594H330" stroke="#f5c518" stroke-width="10"/>
+<text x="318" y="592" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">Yellow – SDA</text>
+<text x="318" y="612" font-size="15" text-anchor="end" font-weight="400" fill="#555">GPIO 10</text>
+<rect x="60" y="580" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="110" y="599" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="468" cy="594" r="22" fill="#f5c518" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="600" font-size="17" text-anchor="middle" font-weight="600" fill="#111">19</text>
+<circle cx="532" cy="594" r="22" fill="#5e5e5e"/>
+<text x="532" y="600" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">20</text>
+<circle cx="468" cy="648" r="22" fill="#5e5e5e"/>
+<text x="468" y="654" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">21</text>
+<path d="M532 648H670" stroke="#777" stroke-width="14"/><path d="M532 648H670" stroke="#ffffff" stroke-width="10"/>
+<text x="682" y="646" font-size="19" text-anchor="start" font-weight="600" fill="#1a1a1a">White – D/C</text>
+<text x="682" y="666" font-size="15" text-anchor="start" font-weight="400" fill="#555">GPIO 25</text>
+<rect x="840" y="634" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="890" y="653" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="532" cy="648" r="22" fill="#ffffff" stroke="#fff" stroke-width="2.5"/>
+<text x="532" y="654" font-size="17" text-anchor="middle" font-weight="600" fill="#111">22</text>
+<path d="M468 702H330" stroke="#777" stroke-width="14"/><path d="M468 702H330" stroke="#0f8a67" stroke-width="10"/>
+<text x="318" y="700" font-size="19" text-anchor="end" font-weight="600" fill="#1a1a1a">Green – SCL</text>
+<text x="318" y="720" font-size="15" text-anchor="end" font-weight="400" fill="#555">GPIO 11</text>
+<rect x="60" y="688" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="110" y="707" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="468" cy="702" r="22" fill="#0f8a67" stroke="#fff" stroke-width="2.5"/>
+<text x="468" y="708" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">23</text>
+<path d="M532 702H670" stroke="#777" stroke-width="14"/><path d="M532 702H670" stroke="#1f55b5" stroke-width="10"/>
+<text x="682" y="700" font-size="19" text-anchor="start" font-weight="600" fill="#1a1a1a">Blue – CS</text>
+<text x="682" y="720" font-size="15" text-anchor="start" font-weight="400" fill="#555">GPIO 8</text>
+<rect x="840" y="688" width="100" height="28" rx="14" fill="#e8ecfa" stroke="#2f4aa0"/>
+<text x="890" y="707" font-size="15" text-anchor="middle" font-weight="600" fill="#2f4aa0">Display</text>
+<circle cx="532" cy="702" r="22" fill="#1f55b5" stroke="#fff" stroke-width="2.5"/>
+<text x="532" y="708" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">24</text>
+<circle cx="468" cy="756" r="22" fill="#5e5e5e"/>
+<text x="468" y="762" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">25</text>
+<circle cx="532" cy="756" r="22" fill="#5e5e5e"/>
+<text x="532" y="762" font-size="17" text-anchor="middle" font-weight="600" fill="#fff">26</text>
+<text x="500" y="818" font-size="16" text-anchor="middle" font-weight="400" fill="#555">Pins 27 to 40 continue below, not used</text>
+</svg>
