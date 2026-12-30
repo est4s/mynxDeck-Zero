@@ -1,4 +1,4 @@
-# Mini cyberdeck
+# mynxDeck Zero
 
 A pocket cyberdeck: Raspberry Pi Zero 2 W, e-paper screen, small keyboard, and a single 18650 battery, in a custom sliding case.
 
@@ -31,6 +31,13 @@ Modelled in `archive/cyberdeck-layout-v2.sc` (removed, see Folder layout), which
 - The Grove connector is taller than the keys, so the floor of the screen half needs a slot along the slide direction on the left.
 - Rail overlap: uncovering all the keys takes about 49 of travel, which leaves about 19 of overlap with the 68 deep base.
 - Keyboard mounting: in the prototype it pushed in past lips on all four sides, which held the lower assembly together without extra hardware. If snap lips are used again, put them on two sides only. Snap lips are optional in the new design.
+
+## Public repo
+
+- Named **mynxDeck Zero** (2026-12-30), before that "mini cyberdeck". The repo is `mynxDeck-Zero`. File names such as `cyberdeck-case.sc` stay as they are.
+- It is made to be public: never commit email addresses, account IDs, Wi-Fi names, passwords, calendar addresses or paths with a user name. Commits are made as `est4s` with GitHub's no-reply address.
+- MIT licence for our own work. The component models keep their own terms (see the README).
+- The older repo, `mini-cyberdeck`, is a private backup with the uncleaned history. **Never push it, or its tags or branches, here.**
 
 ## Folder layout
 
@@ -279,7 +286,7 @@ Rules for every change to the 3D models. Follow them without asking, except wher
 - **Dragging the screen half or playing the study cuts the joint's link to `travel`.** If that gets saved, `--param travel=` no longer moves anything and the collision checks test one position only. Before checking, confirm that `Screen shell` moves in the report when `travel` changes; if not, restore the file from Git or set the joint's value to `travel` again.
 - `parts/*.sc` are the component models.
 - STEP, STL and 3MF files made from these are exports. Never edit them by hand; change the source and export again.
-- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/all-parts.3mf` (all current parts on one plate, with the user's print profile) is the user's own file: never change, regenerate or release it without asking. `all-parts.3mf` contains the user's Bambu account ID, and so may the deleted Bambu projects in the Git history (`full print(0.2mm, PLA silk).3mf` does): deal with all of them before making the repo public.
+- Exceptions, which are inputs and not exports: everything in `reference/`, and supplier models in `step/`. `print/all-parts.3mf` (all current parts on one plate, with the user's print profile) is the user's own file: never change, regenerate or release it without asking. Saving it in Bambu Studio can put the user's Bambu account ID back into it: before each commit, check that `DesignerUserId` in `3D/3dmodel.model` is empty, and ask the user before blanking it.
 
 ### File names
 
@@ -373,7 +380,7 @@ Checks: rebuild passed, interference passed at travel 0/12/25/37/49/53
 1. Propose the version number with a reason, and **wait for the user's approval before tagging or pushing.**
 2. After approval, move `Unreleased` in the changelog to the new version, commit, tag it (`git tag -a cad-vX.Y.Z`) and push.
 3. Make the STEP file from the tagged source, outside the repo: `solidcraft-cli run --in cyberdeck-case.sc --out /tmp/cyberdeck-case-X.Y.Z.step --quiet`
-4. Create the GitHub release with that STEP file and `print/1-*.3mf` to `print/9-*.3mf`, and `print/rails-gap-*.3mf`. Don't attach `all-parts.3mf` (account ID), the assembly or the Pi model: the Pi board model has no stated licence.
+4. Create the GitHub release with that STEP file and `print/1-*.3mf` to `print/9-*.3mf`, and `print/rails-gap-*.3mf`. Don't attach `all-parts.3mf` (the user's own file), the assembly or the Pi model: the Pi board model has no stated licence.
 
 ## Working notes
 

@@ -7,7 +7,7 @@ for the WeAct 3.7" e-paper and the M5Stack CardKB. Runs on the Pi from `~/deck` 
 
 From this folder, on the PC (Git Bash):
 
-    tar cz --exclude=__pycache__ . | ssh est4s@raspi.local 'mkdir -p ~/deck && cd ~/deck && tar xz && sh install.sh'
+    tar cz --exclude=__pycache__ . | ssh <user>@raspi.local 'mkdir -p ~/deck && cd ~/deck && tar xz && sh install.sh'
 
 Once, on the Pi, so the deck may manage Wi-Fi, set the clock and power off without a password
 (run it again after an update that changes `setup.sh`):

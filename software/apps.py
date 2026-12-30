@@ -373,7 +373,7 @@ class Boot(Screen):
     def draw(self):
         p = Page()
         w, h = p.logo((W - 404 * 0.5) / 2, 42, 0.5)
-        p.text(W // 2, 42 + h + 30, "deck mini", "day", anchor="ms")
+        p.text(W // 2, 42 + h + 30, "mynxDeck Zero", "day", anchor="ms")
         version = store.read("/etc/debian_version").strip().split(".")[0]
         s = os.statvfs(store.HERE)
         parts = [f"Debian {version}" if version else "", f"{s.f_bavail * s.f_frsize / 1e9:.0f} GB free",

@@ -1,10 +1,10 @@
-# Mini cyberdeck
+# mynxDeck Zero
 
 A pocket computer with an e-paper screen and a tiny keyboard. The screen slides up to reveal the keys. Inside: a Raspberry Pi Zero 2 W and a single 18650 battery, in a 3D-printed case.
 
-![The cyberdeck closed](docs/renders/closed.png)
+![mynxDeck Zero closed](docs/renders/closed.png)
 
-![The cyberdeck open, showing the keyboard](docs/renders/open.png)
+![mynxDeck Zero open, showing the keyboard](docs/renders/open.png)
 
 | Open, seen from the front | From behind: battery and Pi header |
 |---|---|
@@ -116,5 +116,13 @@ Case version 3.0.0 is printed and works well: the keys drop in easily, the scree
 - E-paper module model: [WeActStudio.EpaperModule](https://github.com/WeActStudio/WeActStudio.EpaperModule)
 - X306 board drawing: [Geekworm](https://wiki.geekworm.com/X306)
 - Pi Zero 2 W board model: [AndrewK0val/CAD-Models](https://github.com/AndrewK0val/CAD-Models) (no licence stated); pin header from the [KiCad 3D library](https://gitlab.com/kicad/libraries/kicad-packages3D)
-- Font: [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime), SIL Open Font License
+- Fonts: [Courier Prime](https://github.com/quoteunquoteapps/CourierPrime) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), SIL Open Font License
+- Word lists in the Letters game: SCOWL, see [`LICENSE-SCOWL.txt`](software/plugins/letters/LICENSE-SCOWL.txt)
+- Logo: [mynx](https://github.com/est4s/mynx), MIT
 - Inspired in part by the Ohsnap MCON sliding phone controller
+
+## Licence
+
+[MIT](LICENSE) for the software and the case design. It does not cover other people's work in this repo, which keeps its own terms: the component models and drawings (Raspberry Pi, e-paper module, CardKB, pin header, X306 drawing), the fonts and the word lists. The Pi and e-paper models came from repos that state no licence, so ask their authors before reusing those.
+
+This is a hobby project, not made or endorsed by the makers of these parts.
