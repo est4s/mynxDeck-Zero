@@ -1,4 +1,4 @@
-// The drawings of docs/BUILD.md. Each scene: camera (eye, at, up, fov), parts as [name, offset, opacity],
+// The drawings of docs/BUILD.md, and of the README (around_...). Each scene: camera (eye, at, up, fov), parts as [name, offset, opacity],
 // kb / dc: the keyboard and display cables, screws as [x, y, z, direction, kind], arrows and labels.
 // Labels: [text, point on the model, x and y of the box as a share of the picture, 'end' = box ends at x].
 const st=[[35.5,27.45],[35.5,4.45],[-22.5,27.45],[-22.5,4.45]],rl=[[51.9,1.2],[51.9,62.4],[-51.9,1.2],[-51.9,62.4]];
@@ -6,6 +6,15 @@ const low=[['base'],['plate'],['x306'],['pi'],['kb'],['clamp']],up=t=>[['frame',
 const B=[0,1,0];
 const railAt=(g,k)=>['rail-'+g,[k*12.5-51.1,0,0]];
 const scenes={
+ // the deck from outside, for the README
+ around_front:{fov:21,eye:[-70,-190,420],at:[0,46,4],parts:[...low,...up(53)],screen:[-2.75,84.8,12],faceup:1,
+  labels:[['E-paper screen',[-42,107,12],.03,.08],['Screen half,|slides up 53 mm',[50,62,14],.97,.1,'end'],['Power button',[47.5,10.4,-5.5],.97,.72,'end'],['Keyboard',[-10,20,3],.03,.52],['Ports',[-24.5,-2.2,-7],.03,.84]]},
+ around_ports:{fov:15,eye:[0,-440,-70],at:[0,0,-3],parts:[...low,['cell'],...up(0)],
+  labels:[['USB-C:|charging',[-31.8,-1,-6.1],.03,.76],['Micro USB, power:|don’t use',[-15,0,-11.3],.24,.84],['Micro USB, data:|USB devices',[-2.4,0,-11.3],.56,.84],['Mini HDMI:|monitor',[26.6,.9,-11.6],.97,.76,'end'],['Notch for the|keyboard’s plug',[-39,-2,5],.03,.08],['Screen half',[20,-2,10],.97,.08,'end']]},
+ around_button:{fov:11.5,eye:[400,-190,-40],at:[46,24,-4],parts:[...low,['cell'],...up(0)],
+  labels:[['Power button: press|the tab in this hollow',[43.3,10.4,-9],.03,.8],['Front, with|the ports',[20,-2.2,-9],.03,.08],['Right rail',[53,40,0],.97,.08,'end']]},
+ around_back:{fov:16,up:[0,1,0],eye:[-30,-20,-420],at:[0,32,-12],parts:[...low,['cell'],...up(0)],kb:{mode:'pins'},dc:{},
+  labels:[['Battery: one|18650 cell',[0,43,-23],.03,.06],['Pi header with|12 wires on it',[18,28,-33],.03,.5],['Free pins',[-14,27.5,-18.6],.97,.46,'end'],['Charge lights, partly|behind the case',[-36.5,26,-5.3],.97,.86,'end']]},
  marks:{fov:4.4,up:[0,-1,0],eye:[27,32,-600],at:[27,32,0],parts:[railAt('0.00',0),railAt('0.05',1),railAt('0.10',2),railAt('0.15',3)],
   labels:[['0.00 mm',[0,46,-4.4],.075,.87],['0.05 mm',[12.5,46,-4.4],.245,.87],['0.10 mm',[25,46,-4.4],.415,.87],['0.15 mm',[37.5,46,-4.4],.585,.87],
    ['Bar: the|decimal point',[36,38,-4.4],.98,.6,'end'],['Next row:|tenths',[37.9,23.8,-3.8],.98,.12,'end'],['Far row:|hundredths',[39.8,29.8,-3.8],.98,.35,'end']]},
