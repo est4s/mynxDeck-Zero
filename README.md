@@ -4,6 +4,8 @@
 
 A pocket computer with an e-paper screen and a tiny keyboard. The screen slides up to reveal the keys. Inside: a Raspberry Pi Zero 2 W and a single 18650 battery, in a 3D-printed case.
 
+[Build guide](https://est4s.github.io/mynxDeck-Zero/) | [MakerWorld](https://makerworld.com/models/3985967)
+
 ![mynxDeck Zero closed](docs/renders/closed.png)
 
 ![mynxDeck Zero open, showing the keyboard](docs/renders/open.png)
@@ -76,7 +78,7 @@ The button hasn't been tested in this case yet: ours arrived broken.
 
 A slider: the screen half runs on V-shaped rails along the base and opens 53 mm, enough to uncover all the keys and their labels. It stops on both sides and clicks near each end. The rails are separate parts, and the left one can be set snug against the base.
 
-Print files are in [`hardware/print/`](hardware/print), already turned for printing. Printed in PLA on a Bambu Lab A1 mini. Only the base was printed with supports turned on.
+Print files are in [`hardware/print/`](hardware/print), already turned for printing. The case is also on [MakerWorld](https://makerworld.com/models/3985967). Printed in PLA on a Bambu Lab A1 mini. Only the base was printed with supports turned on.
 
 | File | Part |
 |---|---|
