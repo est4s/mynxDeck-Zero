@@ -1,6 +1,6 @@
 # Drawings of the build guide
 
-These scripts make the pictures in `docs/build/` and the wiring diagram, `docs/wiring.svg`. The parts come from the CAD files in `hardware/`, so run them again when the case changes.
+These scripts make the pictures in `docs/build/` (also used by "Around the deck" in the main README) and the wiring diagram, `docs/wiring.svg`. The parts come from the CAD files in `hardware/`, so run them again when the case changes.
 
 Needed: Python 3.10 or newer, `solidcraft-cli`, Google Chrome (or set `CHROME` to its path), and internet the first time, for three.js.
 

@@ -268,6 +268,8 @@ The cable always enters the base at the rear right corner, and the screen slides
 
 ## Everyday use
 
+[Around the deck](../README.md#around-the-deck) shows where every port, the button and the lights are.
+
 - **On:** press the button once.
 - **Off:** choose System > Power off first. Then hold the button for 3 seconds, which cuts the power.
 - **Charging:** USB-C on the X306. The four blue lights show the charge.

@@ -27,7 +27,50 @@ A pocket computer with an e-paper screen and a tiny keyboard. The screen slides 
 
 Size closed: about 110 x 68 x 30 mm, or 37 mm deep at the battery. The Dupont plugs stick out of the open back.
 
-USB-C charging, both micro USB ports and mini HDMI can be reached with the case closed.
+## Around the deck
+
+Left and right are as seen by the person typing. All the ports can be reached with the case closed.
+
+### Front
+
+![The open deck, with its screen, keyboard, ports and power button marked](docs/build/around_front.png)
+
+Push the screen half up to uncover the keyboard, and pull it down to close the deck.
+
+### Ports, on the front edge
+
+![The front edge, with its four ports marked](docs/build/around_ports.png)
+
+From left to right:
+
+| Port | On | What it is for |
+|---|---|---|
+| USB-C | X306 | Charging the battery |
+| Micro USB, power | Pi | Leave it empty. The X306 already powers the Pi |
+| Micro USB, data | Pi | USB devices, such as a keyboard or a USB stick, with a micro USB OTG adapter. The deck's apps don't need it |
+| Mini HDMI | Pi | A monitor, for the Pi's own text screen. The deck's apps only show on the e-paper |
+
+### Power button, on the right side
+
+![The right side, with the power button's tab marked](docs/build/around_button.png)
+
+The button is on the X306, behind a flexible tab in the case.
+
+- **On:** press it once.
+- **Off:** choose System > Power off first. Then hold the button for 3 seconds, which cuts the power.
+
+The button hasn't been tested in this case yet: ours arrived broken.
+
+### Back
+
+![The open back, with the battery, the Pi header and the charge lights marked](docs/build/around_back.png)
+
+- **Battery:** one 18650 cell. It comes out without opening the case. Switch the deck off first, and match **+** and **-** on the holder when you put a cell in.
+- **Charge lights:** four blue lights on the X306 show the charge. The case covers part of the row, so look in at an angle.
+- **Pi header:** all 40 pins face out of the back. The keyboard and display use 12 of them: see the [wiring](docs/BUILD.md#3-wiring).
+- **Pins for your own additions:** 7, 8, 10, 13, 15, 16, 29, 31, 32, 33, 35, 36, 37, 38 and 40 are free. Pins 2 and 4 carry 5V, and 14, 20, 25, 30, 34 and 39 are ground. Leave pin 12 alone: nothing is wired to it, but the deck's software drives it.
+
+**The microSD card can't be reached from outside.** To take it out, you have to take the deck apart, so set up the card before you build the case.
 
 ## The case
 
