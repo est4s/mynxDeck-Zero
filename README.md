@@ -133,7 +133,7 @@ The screens are drawn by the real software with sample content, on a PC instead 
 
 ## Status
 
-Case version 3.0.0 is printed and works well: the keys drop in easily, the screen half stays open, and it stops firmly at both ends. Changes per version are in [`hardware/CHANGELOG.md`](hardware/CHANGELOG.md).
+Case version 3.0.1 is printed and works well: the keys drop in easily, the screen half stays open, and it stops firmly at both ends. Changes per version are in [`hardware/CHANGELOG.md`](hardware/CHANGELOG.md).
 
 ## Credits
 

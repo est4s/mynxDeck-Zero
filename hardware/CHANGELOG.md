@@ -6,6 +6,12 @@ Print status: `untested`, `printed` or `fit confirmed`.
 
 ## Unreleased
 
+Nothing yet.
+
+## cad-v3.0.1 (2027-01-01)
+
+Patch version: only the holes in the keyboard plate changed, and everything still fits together.
+
 - **Removed folders:** the old `tests/` (rail test pieces) and `archive/` (superseded designs). Both are in the tag `cad-v3.0.0`. No part changed, no reprint needed. `tests/` now holds only the new keyboard plate test piece, below
 - **Keyboard plate:** larger holes for the X306's battery holder, now centred on the positions in Geekworm's drawing. The four screw holes are unchanged
   - Pegs: 4 -> 6.6 (right) and 4 -> 5.7 (left, limited by the plate's edge)
@@ -15,11 +21,13 @@ Print status: `untested`, `printed` or `fit confirmed`.
 - **New source file:** `parts/keyboard-plate.sc`
 - **Test piece:** `tests/keyboard-plate-fit-test-print.3mf`, the bottom 1.2 of the new plate, to check the holes on the X306. **Fit confirmed by the user (2026-12-30)**
 - **Reprint needed:** keyboard plate only
+- **Compatible software version:** TBD
+- **Result (2027-01-01, confirmed by the user):** the full plate is printed and fits
 - **`print/all-parts.3mf`:** has the new plate; positions and print settings unchanged. Test-sliced, not printed in this form
 
 | Part | Print file | Print status |
 |---|---|---|
-| Keyboard plate | `print/9-keyboard-plate.3mf` | untested, its fit test piece fits |
+| Keyboard plate | `print/9-keyboard-plate.3mf` | fit confirmed |
 
 ## cad-v3.0.0 (2026-12-29)
 
