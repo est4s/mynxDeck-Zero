@@ -2,7 +2,7 @@
 
 A pocket cyberdeck: Raspberry Pi Zero 2 W, e-paper screen, small keyboard, and a single 18650 battery, in a custom sliding case.
 
-**Status (2026-12-30):** case `cad-v3.0.0` is printed, assembled and works well, with the 0.00 rails. Fully open, the screen no longer swings (confirmed by the user).
+**Status (2027-01-01):** case `cad-v3.0.1` is printed, assembled and works well, with the 0.00 rails. Fully open, the screen no longer swings (confirmed by the user).
 
 ## Case concept
 
@@ -101,7 +101,7 @@ STEP files in `reference/prototype/`. The assembly leaves out the X306, Pi, disp
 
 - **Keyboard base** (`keyboard-base.step`): 84.3 x 54.2 plate, 2.5 thick, 3.5 with the peg for the CardKB's corner hole. It has no side walls.
   - Four 3 mm countersunk holes, 58 x 23 apart, line up with the X306 standoffs when `x306_shift` = -1.05.
-  - Four 4 mm holes sit near the X306 battery holder's peg and pin holes, but 0.85 to 1.3 off the DXF positions. **They broke the holder's pegs (the user, 2026-12-30)**, so the current plate, `parts/keyboard-plate.sc`, has larger holes on the DXF positions: pegs 6.6 (right) and 5.7 (left, limited by the plate's edge), solder joints 6.5. The fit test piece fits (the user, 2026-12-30); the full plate is not confirmed yet. The assembly has the same cuts (`X306 peg hole` and `X306 solder hole` features): change both files together. Export the plate as modelled.
+  - Four 4 mm holes sit near the X306 battery holder's peg and pin holes, but 0.85 to 1.3 off the DXF positions. **They broke the holder's pegs (the user, 2026-12-30)**, so the current plate, `parts/keyboard-plate.sc`, has larger holes on the DXF positions: pegs 6.6 (right) and 5.7 (left, limited by the plate's edge), solder joints 6.5. The fit test piece fits (the user, 2026-12-30); the full plate is printed and fits too (the user, 2027-01-01). The assembly has the same cuts (`X306 peg hole` and `X306 solder hole` features): change both files together. Export the plate as modelled.
 - **Lower case:** 88.3 x 58.2 x 24 outside, 2 thick walls, with port cutouts and an open back at the battery.
 - **Screen lid:** 102 x 59 x 17 outside, plus two tabs with 4.2 holes and hex nut pockets. **Too short for the 105.79 wide 3.7" display.**
 - **Reuse:** the keyboard base can be the slider's inner plate. The lower case is a reference for cutouts only, as it has no rails. The lid must be redesigned.
