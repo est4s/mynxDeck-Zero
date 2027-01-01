@@ -7,7 +7,7 @@ import logging
 import os
 import re
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 HOME = os.path.expanduser("~")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -196,11 +196,14 @@ class Calendar:
         self.load()
         return self.days.get(day.isoformat(), [])
 
-    def upcoming(self, now, count):
-        """The next events as (date, time, title), today's finished ones left out."""
+    def upcoming(self, now, count, days=None):
+        """The next events as (date, time, title), today's finished ones left out.
+
+        With days, only those at most that many days ahead."""
         self.load()
         today, found = now.date().isoformat(), []
-        for key in sorted(k for k in self.days if k >= today):
+        last = (now.date() + timedelta(days=days)).isoformat() if days is not None else "9999"
+        for key in sorted(k for k in self.days if today <= k <= last):
             for at, title, _ in self.days[key]:
                 if key == today and at and at < f"{now:%H:%M}":
                     continue

@@ -222,13 +222,13 @@ class Home(Screen):
         p.text(MARGIN + 2, 102, f"{now.day} {now:%B %Y}", "date")
         p.rule(MARGIN, 114, split - 14)
         y, step, gap = 133, 42, 19
-        events = self.deck.calendar.upcoming(now, 2)
+        events = self.deck.calendar.upcoming(now, 2, days=7)
         for day, at, title in events:
             p.text(MARGIN, y, when(day, at, now.date()), "small")
             p.text(MARGIN, y + gap, title, "title", width=split - 22)
             y += step
         if not events:
-            p.text(MARGIN, y, "Nothing coming up", "small")
+            p.text(MARGIN, y, "Nothing this week", "small")
         left = sum(not done for done, _ in store.todos())
         p.text(MARGIN, H - 6, f"{left} to do" if left else "All done", "small")
         p.status(split - 12, H - 6, dict(self.deck.status(), clock=""), 0)
@@ -352,13 +352,13 @@ class StandBy(Screen):
         p.text(W // 2, 92, f"{now:%H:%M}", "huge", anchor="ms")
         p.text(W // 2, 124, store.long_date(now), "day", anchor="ms")
         p.rule(60, 138, W - 60)
-        y, events = 161, self.deck.calendar.upcoming(now, 3)
+        y, events = 161, self.deck.calendar.upcoming(now, 3, days=7)
         for day, at, title in events:
             p.text(MARGIN, y, when(day, at, now.date()), "small")
             p.text(160, y, title, "title", width=W - 160 - MARGIN)
             y += 23
         if not events:
-            p.text(W // 2, y + 10, "Nothing coming up", "title", anchor="ms")
+            p.text(W // 2, y + 10, "Nothing this week", "title", anchor="ms")
         p.status(W - MARGIN, H - 5, dict(self.deck.status(), clock=""), 0)
         p.text(MARGIN, H - 5, "any key: wake", "small")
         return p.img
