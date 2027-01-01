@@ -178,6 +178,13 @@ send(ESC); is_(System); send(ESC); is_(Home)
 
 send("s", DOWN, DOWN, ENTER, DOWN, *[RIGHT] * 16); assert d.battery.life == 8; d.battery.used = 3 * 3600; d.battery.save(); shot("system")
 assert d.battery.percent() in (62, 63); send(DOWN, ENTER); done(); assert not d.clean; send(ESC)
+# home and stand-by look 7 days ahead, the power-off screen has no limit
+_cal, _now = store.Calendar(), datetime(2031, 5, 6, 12, 0)
+_cal.load = lambda: None
+_cal.days = {"2031-05-06": [("09:00", "Done", None), ("15:00", "Dentist", None)],
+             "2031-05-13": [("", "Trip", None)], "2031-05-14": [("", "Birthday", None)]}
+assert [e[2] for e in _cal.upcoming(_now, 4, days=7)] == ["Dentist", "Trip"]
+assert [e[2] for e in _cal.upcoming(_now, 4)] == ["Dentist", "Trip", "Birthday"]
 shot("home"); send(ESC); is_(StandBy); shot("standby"); send("x"); is_(Home); assert type(top()) is Home
 b = store.Battery(); assert b.cut > 3 * 3600 - 5 and b.percent() in (62, 63)  # as after a power cut
 
